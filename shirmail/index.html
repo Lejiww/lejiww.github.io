@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shirmail · A private, open-source email client for your desktop</title>
+<meta name="description" content="Shirmail is a free, open-source email client for Windows, macOS and Linux. Your mail stays between your computer and your provider: tracking pixels blocked, no account, no cloud.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://lejiww.github.io/shirmail/">
+<link rel="alternate" hreflang="en" href="https://lejiww.github.io/shirmail/">
+<link rel="alternate" hreflang="fr" href="https://lejiww.github.io/shirmail/fr.html">
+<link rel="alternate" hreflang="x-default" href="https://lejiww.github.io/shirmail/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shirmail">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://lejiww.github.io/shirmail/">
+<meta property="og:title" content="Shirmail · A private, open-source email client for your desktop">
+<meta property="og:description" content="Shirmail is a free, open-source email client for Windows, macOS and Linux. Your mail stays between your computer and your provider: tracking pixels blocked, no account, no cloud.">
+<meta property="og:image" content="https://lejiww.github.io/shirmail/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="shirmail.css">
+<script src="shirmail.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="./" aria-label="Shirmail home"><img src="img/shirmail-icon.png" width="32" height="32" alt=""><span>Shirmail</span></a>
+    <nav class="nav" aria-label="Sections"><a href="#privacy">Privacy</a><a href="#features">Features</a><a href="#calendar">Calendar</a><a href="#download">Download</a></nav>
+    <div class="top__end">
+      <a class="lang" href="fr.html" hreflang="fr" lang="fr">Français</a>
+      <a class="btn btn--ghost" href="https://github.com/Lejiww/Shirmail">Source code</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__text">
+      <h1>Your email.<br>Your computer.<br><span>Nobody in between.</span></h1>
+      <p class="lead">Shirmail is a free and open-source email client for Windows, macOS and Linux. It connects directly to your provider, blocks tracking by default and keeps your mail on your own device.</p>
+      <ul class="badges"><li>Free and open source (AGPL-3.0)</li><li>Windows · macOS · Linux</li><li>No account, no cloud, no telemetry</li></ul>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://github.com/Lejiww/Shirmail/releases/latest"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download</a>
+        <a class="btn btn--light" href="#features">Discover the features</a>
+        <a class="btn btn--light" href="https://github.com/Lejiww/Shirmail"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8l-5 4 5 4"/><path d="M15 8l5 4-5 4"/></svg>Source code</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="duo">
+        <figure class="window duo__back"><div class="window__bar" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" class="zoom shot--dark" data-full="img/mailbox-dark.webp" aria-label="Enlarge: The same window in the dark theme." aria-haspopup="dialog"><img class="shot" src="img/mailbox-dark.webp" srcset="img/mailbox-dark-m.webp 1048w, img/mailbox-dark.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="The same window in the dark theme." fetchpriority="high" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button></figure>
+        <figure class="window duo__front"><div class="window__bar" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" class="zoom shot--light" data-full="img/mailbox-light.webp" aria-label="Enlarge: Shirmail main window: folders on the left, the message list, and a message open with its attachments." aria-haspopup="dialog"><img class="shot" src="img/mailbox-light.webp" srcset="img/mailbox-light-m.webp 1048w, img/mailbox-light.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="Shirmail main window: folders on the left, the message list, and a message open with its attachments." fetchpriority="high" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="privacy">
+    <div class="wrap split__in">
+      <div class="split__text">
+        <p class="kicker">Privacy, by default</p>
+        <h2>Read your mail without being read.</h2>
+        <p>Many emails contain invisible tracking pixels that tell the sender when, where and how often you open them. Shirmail spots them before anything is downloaded and keeps them blocked.</p>
+        <ul class="ticks"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg><span>Tracking pixels detected and blocked, even when you choose to show images.</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Remote images load only if you agree, for one message or for good.</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>Sign-in to Google and Microsoft happens in your browser: Shirmail never sees those passwords.</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span>Your local mail cache is encrypted; its key, your passwords and sign-in tokens stay in your system&#x27;s secure storage.</span></li></ul>
+        <p><a href="privacy.html">Read the privacy policy</a></p>
+      </div>
+      <figure class="window" data-mode="light">
+        <div class="window__bar"><span aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="modes" role="group" aria-label="Theme of the screenshot">
+            <button type="button" data-mode="light" aria-pressed="true">Light</button>
+            <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+          </span>
+        </div>
+        <button type="button" class="zoom shot--light" data-full="img/trackers-light.webp" aria-label="Enlarge: A newsletter open in Shirmail: two remote images and one tracking pixel blocked, with buttons to load them anyway. (light theme)" aria-haspopup="dialog"><img class="shot" src="img/trackers-light.webp" srcset="img/trackers-light-m.webp 1048w, img/trackers-light.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="A newsletter open in Shirmail: two remote images and one tracking pixel blocked, with buttons to load them anyway. (light theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        <button type="button" class="zoom shot--dark" data-full="img/trackers-dark.webp" aria-label="Enlarge: A newsletter open in Shirmail: two remote images and one tracking pixel blocked, with buttons to load them anyway. (dark theme)" aria-haspopup="dialog"><img class="shot" src="img/trackers-dark.webp" srcset="img/trackers-dark-m.webp 1048w, img/trackers-dark.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="A newsletter open in Shirmail: two remote images and one tracking pixel blocked, with buttons to load them anyway. (dark theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        <figcaption class="detail"><span>Close-up: what you see when a message tries to track you.</span><button type="button" class="zoom zoom--detail shot--light" data-full="img/trackers-detail-light.webp" aria-label="Enlarge: Close-up of the notice: 2 remote images were blocked to protect your privacy; 1 tracking pixel was blocked, with Load anyway and Keep blocked." aria-haspopup="dialog"><img class="shot" src="img/trackers-detail-light.webp" width="852" height="100" alt="Close-up of the notice: 2 remote images were blocked to protect your privacy; 1 tracking pixel was blocked, with Load anyway and Keep blocked." loading="lazy" decoding="async"></button><button type="button" class="zoom zoom--detail shot--dark" data-full="img/trackers-detail-dark.webp" aria-label="Enlarge: Close-up of the notice: 2 remote images were blocked to protect your privacy; 1 tracking pixel was blocked, with Load anyway and Keep blocked." aria-haspopup="dialog"><img class="shot" src="img/trackers-detail-dark.webp" width="852" height="100" alt="Close-up of the notice: 2 remote images were blocked to protect your privacy; 1 tracking pixel was blocked, with Load anyway and Keep blocked." loading="lazy" decoding="async"></button></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrap">
+      <p class="kicker">Everything you need, nothing you don&#x27;t</p>
+      <h2>Built for the inbox you really have.</h2>
+      <div class="grid"><article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 20l2-7h6l2 7"/><path d="M12 13V4"/></svg><h3>Clean-up in a few clicks</h3><p>See which senders fill your mailbox, unsubscribe from several lists at once, then archive or delete all their messages. Old and large mail too, with a report and optional daily cleaning.</p></article><article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2-8h12l2 8v6H4v-6z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg><h3>All your accounts, one inbox</h3><p>Several accounts side by side, or merged in a unified inbox with a colour per account. Conversations are grouped, and read as a single page.</p></article><article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><h3>Search that finds</h3><p>Instant search on your computer, with from:, to:, subject:, exclusions, exact phrases and wildcards. Need more? Search the server too, in one click.</p></article><article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l1-4L16 5l3 3L9 18l-4 1z"/><path d="M14 7l3 3"/></svg><h3>Comfortable writing</h3><p>Rich text editor, templates, recipient suggestions, a reminder when you forget an attachment, drafts saved as you type and sending at a later time.</p></article><article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><h3>Know who really wrote</h3><p>Message details show SPF, DKIM and DMARC results, the route through each server and the full headers: a useful second look before trusting a message.</p></article><article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7l-7.5 7.5a2.1 2.1 0 003 3L19 10a4 4 0 00-5.7-5.7L5.8 11.8a6 6 0 008.5 8.5L20 14.5"/></svg><h3>Attachments without risk</h3><p>Preview PDFs, images and text right in the reading pane, in an isolated view. Programs and documents with macros come with a clear warning.</p></article><article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg><h3>Instant, even offline</h3><p>New mail appears as soon as the server announces it. Actions are instant, with an Undo button; offline, your changes wait and are sent later.</p></article><article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg><h3>Light, dark, your way</h3><p>Light and dark themes, adjustable text size, a full keyboard experience, and an interface available in English and French.</p></article></div>
+    </div>
+  </section>
+
+  <section class="split split--alt" id="cleanup">
+    <div class="wrap split__in">
+      <figure class="window" data-mode="light">
+        <div class="window__bar"><span aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="modes" role="group" aria-label="Theme of the screenshot">
+            <button type="button" data-mode="light" aria-pressed="true">Light</button>
+            <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+          </span>
+        </div>
+        <button type="button" class="zoom shot--light" data-full="img/cleanup-light.webp" aria-label="Enlarge: The Clean-up window: storage used on the server and senders ranked by number of messages, with Unsubscribe, Archive all and Delete all. (light theme)" aria-haspopup="dialog"><img class="shot" src="img/cleanup-light.webp" srcset="img/cleanup-light-m.webp 1048w, img/cleanup-light.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="The Clean-up window: storage used on the server and senders ranked by number of messages, with Unsubscribe, Archive all and Delete all. (light theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        <button type="button" class="zoom shot--dark" data-full="img/cleanup-dark.webp" aria-label="Enlarge: The Clean-up window: storage used on the server and senders ranked by number of messages, with Unsubscribe, Archive all and Delete all. (dark theme)" aria-haspopup="dialog"><img class="shot" src="img/cleanup-dark.webp" srcset="img/cleanup-dark-m.webp 1048w, img/cleanup-dark.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="The Clean-up window: storage used on the server and senders ranked by number of messages, with Unsubscribe, Archive all and Delete all. (dark theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        
+      </figure>
+      <div class="split__text">
+        <p class="kicker">Clean-up</p>
+        <h2>Take back a crowded mailbox.</h2>
+        <p>Shirmail reads the whole mailbox from the server, not just what is downloaded, and shows who takes up the space. Every action shows how many messages it affects and asks for confirmation; deleted mail goes to the Trash.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="calendar">
+    <div class="wrap split__in">
+      <div class="split__text">
+        <p class="kicker">Calendar</p>
+        <h2>Your calendar, next to your mail.</h2>
+        <p>Day, week and month views, events you can move with the mouse, reminders, and meeting invitations that work with any provider. It synchronizes with Google, Microsoft and CalDAV calendars.</p>
+      </div>
+      <figure class="window" data-mode="light">
+        <div class="window__bar"><span aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="modes" role="group" aria-label="Theme of the screenshot">
+            <button type="button" data-mode="light" aria-pressed="true">Light</button>
+            <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+          </span>
+        </div>
+        <button type="button" class="zoom shot--light" data-full="img/calendar-light.webp" aria-label="Enlarge: The week view of the Shirmail calendar, with meetings, a recurring stand-up and a two-day trip. (light theme)" aria-haspopup="dialog"><img class="shot" src="img/calendar-light.webp" srcset="img/calendar-light-m.webp 1048w, img/calendar-light.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="The week view of the Shirmail calendar, with meetings, a recurring stand-up and a two-day trip. (light theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        <button type="button" class="zoom shot--dark" data-full="img/calendar-dark.webp" aria-label="Enlarge: The week view of the Shirmail calendar, with meetings, a recurring stand-up and a two-day trip. (dark theme)" aria-haspopup="dialog"><img class="shot" src="img/calendar-dark.webp" srcset="img/calendar-dark-m.webp 1048w, img/calendar-dark.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="The week view of the Shirmail calendar, with meetings, a recurring stand-up and a two-day trip. (dark theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        
+      </figure>
+    </div>
+  </section>
+
+  <section class="more" id="more"><div class="wrap"><p class="kicker">And much more</p><h2>A closer look.</h2><div class="tiles"><article class="tile"><figure class="window" data-mode="light">
+        <div class="window__bar"><span aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="modes" role="group" aria-label="Theme of the screenshot">
+            <button type="button" data-mode="light" aria-pressed="true">Light</button>
+            <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+          </span>
+        </div>
+        <button type="button" class="zoom shot--light" data-full="img/invitation-light.webp" aria-label="Enlarge: Meeting invitations. An invitation shows as a card in the message: accept, decline or answer maybe in one click. The event goes into your calendar and the organizer receives your answer, whatever their provider. (light theme)" aria-haspopup="dialog"><img class="shot" src="img/invitation-light.webp" srcset="img/invitation-light-m.webp 1048w, img/invitation-light.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="Meeting invitations. An invitation shows as a card in the message: accept, decline or answer maybe in one click. The event goes into your calendar and the organizer receives your answer, whatever their provider. (light theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        <button type="button" class="zoom shot--dark" data-full="img/invitation-dark.webp" aria-label="Enlarge: Meeting invitations. An invitation shows as a card in the message: accept, decline or answer maybe in one click. The event goes into your calendar and the organizer receives your answer, whatever their provider. (dark theme)" aria-haspopup="dialog"><img class="shot" src="img/invitation-dark.webp" srcset="img/invitation-dark-m.webp 1048w, img/invitation-dark.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="Meeting invitations. An invitation shows as a card in the message: accept, decline or answer maybe in one click. The event goes into your calendar and the organizer receives your answer, whatever their provider. (dark theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        
+      </figure><h3>Meeting invitations</h3><p>An invitation shows as a card in the message: accept, decline or answer maybe in one click. The event goes into your calendar and the organizer receives your answer, whatever their provider.</p></article><article class="tile"><figure class="window" data-mode="light">
+        <div class="window__bar"><span aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="modes" role="group" aria-label="Theme of the screenshot">
+            <button type="button" data-mode="light" aria-pressed="true">Light</button>
+            <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+          </span>
+        </div>
+        <button type="button" class="zoom shot--light" data-full="img/details-light.webp" aria-label="Enlarge: Who really sent it?. SPF, DKIM and DMARC results, the route from server to server and the full headers, in plain words: a quick check before trusting a message. (light theme)" aria-haspopup="dialog"><img class="shot" src="img/details-light.webp" srcset="img/details-light-m.webp 1048w, img/details-light.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="Who really sent it?. SPF, DKIM and DMARC results, the route from server to server and the full headers, in plain words: a quick check before trusting a message. (light theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        <button type="button" class="zoom shot--dark" data-full="img/details-dark.webp" aria-label="Enlarge: Who really sent it?. SPF, DKIM and DMARC results, the route from server to server and the full headers, in plain words: a quick check before trusting a message. (dark theme)" aria-haspopup="dialog"><img class="shot" src="img/details-dark.webp" srcset="img/details-dark-m.webp 1048w, img/details-dark.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="Who really sent it?. SPF, DKIM and DMARC results, the route from server to server and the full headers, in plain words: a quick check before trusting a message. (dark theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        
+      </figure><h3>Who really sent it?</h3><p>SPF, DKIM and DMARC results, the route from server to server and the full headers, in plain words: a quick check before trusting a message.</p></article><article class="tile"><figure class="window" data-mode="light">
+        <div class="window__bar"><span aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="modes" role="group" aria-label="Theme of the screenshot">
+            <button type="button" data-mode="light" aria-pressed="true">Light</button>
+            <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+          </span>
+        </div>
+        <button type="button" class="zoom shot--light" data-full="img/compose-light.webp" aria-label="Enlarge: Writing made simple. Recipients as chips, invalid addresses shown in red, suggestions taken from your own mail, rich formatting and templates. (light theme)" aria-haspopup="dialog"><img class="shot" src="img/compose-light.webp" srcset="img/compose-light-m.webp 546w, img/compose-light.webp 820w" sizes="(max-width: 1160px) 100vw, 1100px" width="820" height="680" alt="Writing made simple. Recipients as chips, invalid addresses shown in red, suggestions taken from your own mail, rich formatting and templates. (light theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        <button type="button" class="zoom shot--dark" data-full="img/compose-dark.webp" aria-label="Enlarge: Writing made simple. Recipients as chips, invalid addresses shown in red, suggestions taken from your own mail, rich formatting and templates. (dark theme)" aria-haspopup="dialog"><img class="shot" src="img/compose-dark.webp" srcset="img/compose-dark-m.webp 546w, img/compose-dark.webp 820w" sizes="(max-width: 1160px) 100vw, 1100px" width="820" height="680" alt="Writing made simple. Recipients as chips, invalid addresses shown in red, suggestions taken from your own mail, rich formatting and templates. (dark theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        
+      </figure><h3>Writing made simple</h3><p>Recipients as chips, invalid addresses shown in red, suggestions taken from your own mail, rich formatting and templates.</p></article><article class="tile"><figure class="window" data-mode="light">
+        <div class="window__bar"><span aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="modes" role="group" aria-label="Theme of the screenshot">
+            <button type="button" data-mode="light" aria-pressed="true">Light</button>
+            <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+          </span>
+        </div>
+        <button type="button" class="zoom shot--light" data-full="img/subscriptions-light.webp" aria-label="Enlarge: Unsubscribe in bulk. Every mailing list in one place: preview their messages, unsubscribe from several at once and clear what they left behind. (light theme)" aria-haspopup="dialog"><img class="shot" src="img/subscriptions-light.webp" srcset="img/subscriptions-light-m.webp 1048w, img/subscriptions-light.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="Unsubscribe in bulk. Every mailing list in one place: preview their messages, unsubscribe from several at once and clear what they left behind. (light theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        <button type="button" class="zoom shot--dark" data-full="img/subscriptions-dark.webp" aria-label="Enlarge: Unsubscribe in bulk. Every mailing list in one place: preview their messages, unsubscribe from several at once and clear what they left behind. (dark theme)" aria-haspopup="dialog"><img class="shot" src="img/subscriptions-dark.webp" srcset="img/subscriptions-dark-m.webp 1048w, img/subscriptions-dark.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="Unsubscribe in bulk. Every mailing list in one place: preview their messages, unsubscribe from several at once and clear what they left behind. (dark theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        
+      </figure><h3>Unsubscribe in bulk</h3><p>Every mailing list in one place: preview their messages, unsubscribe from several at once and clear what they left behind.</p></article><article class="tile"><figure class="window" data-mode="light">
+        <div class="window__bar"><span aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="modes" role="group" aria-label="Theme of the screenshot">
+            <button type="button" data-mode="light" aria-pressed="true">Light</button>
+            <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+          </span>
+        </div>
+        <button type="button" class="zoom shot--light" data-full="img/unified-light.webp" aria-label="Enlarge: One inbox for every account. All your inboxes in a single list, with a colour for each account. Every action still goes to the right account. (light theme)" aria-haspopup="dialog"><img class="shot" src="img/unified-light.webp" srcset="img/unified-light-m.webp 1048w, img/unified-light.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="One inbox for every account. All your inboxes in a single list, with a colour for each account. Every action still goes to the right account. (light theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        <button type="button" class="zoom shot--dark" data-full="img/unified-dark.webp" aria-label="Enlarge: One inbox for every account. All your inboxes in a single list, with a colour for each account. Every action still goes to the right account. (dark theme)" aria-haspopup="dialog"><img class="shot" src="img/unified-dark.webp" srcset="img/unified-dark-m.webp 1048w, img/unified-dark.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="One inbox for every account. All your inboxes in a single list, with a colour for each account. Every action still goes to the right account. (dark theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        
+      </figure><h3>One inbox for every account</h3><p>All your inboxes in a single list, with a colour for each account. Every action still goes to the right account.</p></article><article class="tile"><figure class="window" data-mode="light">
+        <div class="window__bar"><span aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="modes" role="group" aria-label="Theme of the screenshot">
+            <button type="button" data-mode="light" aria-pressed="true">Light</button>
+            <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+          </span>
+        </div>
+        <button type="button" class="zoom shot--light" data-full="img/search-light.webp" aria-label="Enlarge: Search like a pro. from:, to:, subject:, -exclusions, &quot;exact phrases&quot; and wildcards, all combined. Results appear as you type. (light theme)" aria-haspopup="dialog"><img class="shot" src="img/search-light.webp" srcset="img/search-light-m.webp 1048w, img/search-light.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="Search like a pro. from:, to:, subject:, -exclusions, &quot;exact phrases&quot; and wildcards, all combined. Results appear as you type. (light theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        <button type="button" class="zoom shot--dark" data-full="img/search-dark.webp" aria-label="Enlarge: Search like a pro. from:, to:, subject:, -exclusions, &quot;exact phrases&quot; and wildcards, all combined. Results appear as you type. (dark theme)" aria-haspopup="dialog"><img class="shot" src="img/search-dark.webp" srcset="img/search-dark-m.webp 1048w, img/search-dark.webp 1572w" sizes="(max-width: 1160px) 100vw, 1100px" width="1572" height="1001" alt="Search like a pro. from:, to:, subject:, -exclusions, &quot;exact phrases&quot; and wildcards, all combined. Results appear as you type. (dark theme)" loading="lazy" decoding="async"><span class="zoom__hint" aria-hidden="true">Click to enlarge</span></button>
+        
+      </figure><h3>Search like a pro</h3><p>from:, to:, subject:, -exclusions, &quot;exact phrases&quot; and wildcards, all combined. Results appear as you type.</p></article></div></div></section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>Three steps, no account to create.</h2>
+      <ol class="steps"><li><span class="num" aria-hidden="true">1</span><h3>Enter your address</h3><p>Shirmail recognises your provider and finds its server settings on its own.</p></li><li><span class="num" aria-hidden="true">2</span><h3>Sign in at your provider</h3><p>Google and Microsoft in your browser; other providers with your password, tested at once.</p></li><li><span class="num" aria-hidden="true">3</span><h3>Your mail, on your computer</h3><p>Messages are kept locally for fast, offline reading. Nothing goes through us.</p></li></ol>
+      <p class="providers">Works with Gmail, Outlook.com, Microsoft 365 and other IMAP and SMTP providers.</p>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <div class="wrap download__in">
+      <div class="download__head">
+        <img src="img/shirmail-icon.png" width="72" height="72" alt="">
+        <div>
+          <p class="kicker kicker--light">Download</p>
+          <h2>Get Shirmail.</h2>
+          <p>Shirmail is free and open source. Packages for each system are published on GitHub, next to the source code.</p>
+        </div>
+      </div>
+      <ul class="platforms"><li class="platform"><h3>Windows</h3><p>Windows 10 and 11, 64-bit. Installer without admin rights, or a portable archive.</p><a class="btn btn--primary" href="https://github.com/Lejiww/Shirmail/releases/latest"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download for Windows</a></li><li class="platform"><h3>macOS <span class="tag">Experimental</span></h3><p>macOS 12 or later, Apple silicon and Intel.</p><a class="btn btn--primary" href="https://github.com/Lejiww/Shirmail/releases/latest"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download for macOS</a></li><li class="platform"><h3>Linux <span class="tag">Experimental</span></h3><p>x64 archive with an install script.</p><a class="btn btn--primary" href="https://github.com/Lejiww/Shirmail/releases/latest"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download for Linux</a></li></ul>
+      <p class="download__note">Preview builds are not code-signed yet: Windows SmartScreen and macOS Gatekeeper warn you on first launch. Each release lists the SHA-256 checksum of every package.</p>
+      <p class="download__note"><a href="https://github.com/Lejiww/Shirmail">Source code</a> · Questions? Write to <a href="mailto:lejiwwdev@gmail.com">lejiwwdev@gmail.com</a>.</p>
+    </div>
+  </section>
+
+  <section class="support" id="support">
+    <div class="wrap">
+      <p class="kicker">Support</p>
+      <h2>Support the project.</h2>
+      <p>Shirmail is free and will stay free, with no ads and no paid features. If it makes your days a little calmer and you want to help it grow, you can support its development.</p>
+      <ul><li><a class="btn btn--outline" href="https://github.com/sponsors/Lejiww"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>GitHub Sponsors</a></li><li><a class="btn btn--outline" href="https://liberapay.com/lejiww"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>Liberapay</a></li></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="foot__links" aria-label="Site information">
+      <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+      <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0-or-later</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://github.com/Lejiww/Shirmail">GitHub</a>
+      <a href="mailto:lejiwwdev@gmail.com">Contact</a>
+    </nav>
+    <p class="tm">Google, Gmail and Google Calendar are trademarks of Google LLC. Microsoft, Outlook and Microsoft 365 are trademarks of the Microsoft group of companies. Shirmail is not affiliated with, sponsored or endorsed by them. Screenshots show fictitious data.</p>
+  </div>
+</footer>
+<dialog class="lightbox" aria-label="Enlarged screenshot">
+  <button type="button" class="lightbox__close">Close</button>
+  <img class="lightbox__img" src="data:," alt="">
+</dialog>
+</body>
+</html>

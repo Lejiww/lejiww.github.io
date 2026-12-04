@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Shirmail</title>
+<meta name="description" content="How the Shirmail desktop email application handles your data, including Google and Microsoft user data.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://lejiww.github.io/shirmail/privacy.html">
+<link rel="alternate" hreflang="en" href="https://lejiww.github.io/shirmail/privacy.html">
+<link rel="alternate" hreflang="fr" href="https://lejiww.github.io/shirmail/privacy-fr.html">
+<link rel="alternate" hreflang="x-default" href="https://lejiww.github.io/shirmail/privacy.html">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shirmail">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://lejiww.github.io/shirmail/privacy.html">
+<meta property="og:title" content="Privacy policy · Shirmail">
+<meta property="og:description" content="How the Shirmail desktop email application handles your data, including Google and Microsoft user data.">
+<meta property="og:image" content="https://lejiww.github.io/shirmail/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="shirmail.css">
+<script src="shirmail.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="./" aria-label="Shirmail home"><img src="img/shirmail-icon.png" width="32" height="32" alt=""><span>Shirmail</span></a>
+    
+    <div class="top__end">
+      <a class="lang" href="privacy-fr.html" hreflang="fr" lang="fr">Français</a>
+      <a class="btn btn--ghost" href="https://github.com/Lejiww/Shirmail">Source code</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="slim">
+    <div class="wrap">
+      <p class="crumbs"><a href="./">Shirmail</a> › Privacy policy</p>
+      <h1>Privacy policy</h1>
+    </div>
+  </div>
+  <div class="wrap prose">
+<p>Last updated: 4 December 2026.</p>
+<p>This privacy policy applies to <strong>Shirmail</strong>, the desktop email application presented on the <a href="./">Shirmail page</a>. This website is hosted on GitHub Pages: it sets no cookies and uses no analytics or third-party resources. GitHub may process technical data, such as your IP address, to deliver it, under the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+<p>This document is available in English and French. For users in France, the French version prevails in the event of any discrepancy.</p>
+
+<h2>Publisher</h2>
+<p>Shirmail is developed and published by Lejiww, an independent developer (<a href="https://github.com/Lejiww">https://github.com/Lejiww</a>). Contact: <a href="mailto:lejiwwdev@gmail.com">lejiwwdev@gmail.com</a>.</p>
+<p>Hosting: GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.</p>
+
+<h2>Summary</h2>
+<p>Shirmail processes your email, calendar and account data locally, on your device. This data is exchanged with your service providers, and with the recipients you choose when you send a message or answer an invitation, only as necessary to provide the features you use. Lejiww operates no backend service for Shirmail and does not receive, host or remotely access your email, calendar or sign-in data through it. Shirmail contains no advertising, no analytics and no telemetry, and Lejiww does not sell personal data.</p>
+
+<h2>Data accessed, and why</h2>
+<ul>
+  <li><strong>Email.</strong> For Gmail accounts, Shirmail requests the <code>https://mail.google.com/</code> scope, because Google requires it for IMAP and SMTP access. This scope grants broad mailbox access, including the ability to read, modify, send and permanently delete messages. For Microsoft accounts, Shirmail requests IMAP and SMTP access. Shirmail uses this access only to provide its email client features and to carry out the mailbox operations you request.</li>
+  <li><strong>Calendar.</strong> Calendar permissions are used to display and manage your events, including answering invitations.</li>
+  <li><strong>Basic profile</strong> (email address, name, profile picture). Used to identify the connected account and show its name and picture.</li>
+</ul>
+<p>Shirmail requests only the permissions needed for the features it implements.</p>
+
+<h2>Storage on your device</h2>
+<ul>
+  <li>Cached messages, calendar events, contacts and account settings are kept on your device, for as long as the account remains configured in Shirmail. An attachment you open is copied to a temporary file, deleted when you return to the message.</li>
+  <li>Passwords and authentication tokens are stored in your operating system's credential storage (Windows Credential Manager, macOS Keychain or the Linux Secret Service). Shirmail is designed not to write authentication secrets to its database or to its log files.</li>
+  <li>The local cache is encrypted by Shirmail (SQLite3 Multiple Ciphers, ChaCha20-Poly1305) with a random 256-bit key kept only in your operating system's credential storage. If that storage is unavailable, the cache stays unencrypted until it can be encrypted at a later start. Account pictures and the settings file are not encrypted. Protecting your device and enabling disk encryption (for example BitLocker, FileVault or LUKS) remains recommended.</li>
+  <li>Removing an account from Shirmail deletes its cache and its stored credentials managed by Shirmail. It does not delete data held by your provider, nor copies kept in backups, exported files or other locations outside Shirmail's control.</li>
+  <li>To delete all local data, remove your accounts in Shirmail, then delete Shirmail's data folder: <code>%APPDATA%\Shirmail</code> on Windows, <code>~/Library/Application Support/Shirmail</code> on macOS, <code>~/.config/Shirmail</code> on Linux. Uninstalling the application alone may leave this folder in place.</li>
+  <li>Lejiww cannot access or delete data stored on your device.</li>
+</ul>
+
+<h2>Network connections</h2>
+<ul>
+  <li><strong>Your service providers</strong>: Shirmail connects to them over TLS-protected connections to synchronize your mail and calendar and to send your messages.</li>
+  <li><strong>Server settings discovery</strong>: when you add an account, Shirmail may perform DNS queries and request configuration files from your domain and from the public Thunderbird provider database, using the domain of your email address only.</li>
+  <li><strong>Remote content</strong>: remote images and other remote content in messages are blocked by default. If you choose to display them, for one message or in the settings, Shirmail connects to the servers hosting that content, which may receive your IP address and request details, including identifiers placed in the links. These services are governed by their own privacy policies.</li>
+  <li><strong>Gravatar</strong>: disabled by default, and not available for Google or Microsoft accounts. If you turn it on for another account, Shirmail sends a hash of that account's email address to Gravatar to retrieve a profile picture. Gravatar processes this request under its own privacy policy.</li>
+</ul>
+
+<h2>Google user data</h2>
+<p>Shirmail's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Google user data:</p>
+<ul>
+  <li>is used only to provide Shirmail's user-facing email, calendar and account identification features, as described in this policy;</li>
+  <li>is not transferred to Lejiww. Transfers to third parties are limited to those permitted by the Limited Use requirements and necessary to provide user-facing features: exchanges with your service providers, messages and invitation answers sent to the recipients you choose, and remote message content that you choose to display, as described in this policy;</li>
+  <li>is not sold, and is not used for advertising, for determining credit-worthiness or for lending purposes;</li>
+  <li>is not read by Lejiww or any other person, and is not used to develop, improve or train artificial intelligence or machine learning models.</li>
+</ul>
+<p>You can revoke Shirmail's authorization at any time in your Google Account, at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. When you remove a Google account from Shirmail, Shirmail asks Google to revoke its authorization, then deletes its locally stored credentials. If Google cannot be reached at that moment, you can revoke access yourself at the address above.</p>
+
+<h2>Microsoft user data</h2>
+<p>Data received from Microsoft is handled in the same way: it is used only to provide the features described above, on your device, and is not transferred to Lejiww. You can revoke Shirmail's authorization at <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a> for personal accounts, or at <a href="https://myapps.microsoft.com">myapps.microsoft.com</a> for work or school accounts. Microsoft offers no way for an application like Shirmail to revoke this authorization itself: removing a Microsoft account from Shirmail deletes its local credentials, and revoking access is done from these pages.</p>
+
+<h2>Personal data received by Lejiww</h2>
+<p>Shirmail is designed as a locally operated application: Lejiww does not receive, host or remotely access the data it processes, and therefore cannot retrieve, modify or delete it on your behalf. You manage local data in Shirmail, and provider-held data with your provider.</p>
+<p>If you write to <a href="mailto:lejiwwdev@gmail.com">lejiwwdev@gmail.com</a>, Lejiww is the data controller of your message. It is processed to answer your request and provide support, on the basis of Lejiww's legitimate interest or of pre-contractual measures, and, where necessary, to comply with legal obligations or to establish or defend legal claims. Providing personal information when contacting Lejiww is voluntary; without enough information to identify and understand your request, Lejiww may be unable to answer it. Your message is kept only as long as necessary for these purposes and is accessible only to Lejiww and to the provider of this mailbox (Gmail, Google). Subject to applicable law, you may request access to, rectification or erasure of your personal data, restriction of or objection to its processing, and its portability, by writing to <a href="mailto:lejiwwdev@gmail.com">lejiwwdev@gmail.com</a>. You may also lodge a complaint with the CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
+
+<h2>Changes</h2>
+<p>Changes to this policy are published on this page with an updated date. Where required by applicable law or by service provider policies, users will be informed of material changes and asked for any additional authorization before the processing concerned takes place.</p>
+
+<h2>Trademarks and affiliation</h2>
+<p>Google, Gmail and Google Calendar are trademarks of Google LLC. Microsoft, Outlook and Microsoft&nbsp;365 are trademarks of the Microsoft group of companies. All other trademarks and product names belong to their respective owners. These names are used only to identify compatible or referenced products and services. Shirmail is an independent application and is not affiliated with, sponsored, approved or endorsed by Google, Microsoft or any other third party.</p>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="foot__links" aria-label="Site information">
+      <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+      <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0-or-later</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://github.com/Lejiww/Shirmail">GitHub</a>
+      <a href="mailto:lejiwwdev@gmail.com">Contact</a>
+    </nav>
+    <p class="tm">Google, Gmail and Google Calendar are trademarks of Google LLC. Microsoft, Outlook and Microsoft 365 are trademarks of the Microsoft group of companies. Shirmail is not affiliated with, sponsored or endorsed by them. Screenshots show fictitious data.</p>
+  </div>
+</footer>
+</body>
+</html>
