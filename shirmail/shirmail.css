@@ -108,7 +108,10 @@ section h2{font-size:clamp(30px,3.8vw,44px);line-height:1.12;letter-spacing:-.02
 .download__head h2{font-size:clamp(28px,3vw,38px);margin:0 0 6px;color:#fff}
 .download__head p{margin:0;color:rgba(255,255,255,.86)}
 .kicker--light{color:#5eead4}
-.platforms{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.platforms{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,280px));justify-content:center;gap:32px;margin:0;padding:0;list-style:none}
+.lead--section{max-width:760px;margin:0 auto 40px;color:var(--ink-2)}
+.phones figure{margin:0;text-align:center}.phones .window{border-radius:22px}.phones figcaption{margin-top:14px;color:var(--ink-3);font-size:.95em}
 .platform{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px}
 .platform h3{margin:0;font-size:20px;display:flex;align-items:center;gap:10px}
 .platform p{margin:0 0 12px;color:rgba(255,255,255,.8);font-size:15px}
@@ -135,4 +138,4 @@ section h2{font-size:clamp(30px,3.8vw,44px);line-height:1.12;letter-spacing:-.02
 .prose code{font-size:.92em;background:var(--accent-soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
 .prose a{overflow-wrap:anywhere}
 @media (max-width:1020px){.tiles{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.split__in,.split--alt .split__in{grid-template-columns:1fr;gap:36px}.split--alt .window{order:2}.nav{display:none}}
-@media (max-width:700px){body{font-size:16px}.hero{padding-top:48px}.grid,.steps{grid-template-columns:1fr}.split,.features,.how,.more{padding:64px 0}.platforms{grid-template-columns:1fr}.download__in{padding:26px}.download__head{flex-direction:column;align-items:flex-start}.window__bar{padding:8px 12px}.top__in{gap:12px}.top__end{gap:10px}.btn--ghost{padding:6px 10px}.brand span{display:none}}
+@media (max-width:700px){body{font-size:16px}.hero{padding-top:48px}.grid,.steps{grid-template-columns:1fr}.split,.features,.how,.more{padding:64px 0}.platforms{grid-template-columns:1fr}.phones{grid-template-columns:minmax(0,300px)}.download__in{padding:26px}.download__head{flex-direction:column;align-items:flex-start}.window__bar{padding:8px 12px}.top__in{gap:12px}.top__end{gap:10px}.btn--ghost{padding:6px 10px}.brand span{display:none}}
