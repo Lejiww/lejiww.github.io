@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>BetterIncrust · L'incrustation vidéo de Firefox qui reste ouverte</title>
+<meta name="description" content="Extension Firefox gratuite : l&#x27;incrustation vidéo reste ouverte quand un site passe à l&#x27;épisode, au Short ou au reel suivant. Code ouvert, aucune donnée collectée.">
+<link rel="canonical" href="https://lejiww.github.io/betterincrust/fr.html">
+<link rel="alternate" hreflang="en" href="https://lejiww.github.io/betterincrust/">
+<link rel="alternate" hreflang="fr" href="https://lejiww.github.io/betterincrust/fr.html">
+<link rel="alternate" hreflang="de" href="https://lejiww.github.io/betterincrust/de.html">
+<link rel="alternate" hreflang="es" href="https://lejiww.github.io/betterincrust/es.html">
+<link rel="alternate" hreflang="it" href="https://lejiww.github.io/betterincrust/it.html">
+<link rel="alternate" hreflang="pt-BR" href="https://lejiww.github.io/betterincrust/pt-br.html">
+<link rel="alternate" hreflang="pt-PT" href="https://lejiww.github.io/betterincrust/pt-pt.html">
+<link rel="alternate" hreflang="x-default" href="https://lejiww.github.io/betterincrust/">
+<meta name="theme-color" content="#ffd12e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BetterIncrust">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://lejiww.github.io/betterincrust/fr.html">
+<meta property="og:title" content="BetterIncrust · L&#x27;incrustation vidéo de Firefox qui reste ouverte">
+<meta property="og:description" content="Extension Firefox gratuite : l&#x27;incrustation vidéo reste ouverte quand un site passe à l&#x27;épisode, au Short ou au reel suivant. Code ouvert, aucune donnée collectée.">
+<meta property="og:image" content="https://lejiww.github.io/betterincrust/media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icone.svg" type="image/svg+xml">
+<link rel="preload" href="polices/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
+<script type="application/json" id="textes">{"constat_debut": "La fenêtre est ouverte.", "constat_un": "1 changement de vidéo, toujours ouverte.", "constat_reste": "{n} changements de vidéo, toujours ouverte.", "constat_ferme": "La vidéo a changé : la fenêtre s'est fermée.", "pause": "Mettre en pause", "lecture": "Reprendre", "lire": "Lire", "mettre_pause": "Pause", "etat_ouverte": "Ouverte", "etat_fermee": "Fermée", "ext_oui": "Installée", "ext_non": "Non installée", "essai_video": "Lecteur d'essai", "avis_navigateur": "Pour faire l'essai, ouvrez cette page dans Firefox, sur un ordinateur."}</script>
+<script src="page.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="haut">
+  <a class="marque" href="fr.html"><img src="media/icone.svg" width="36" height="36" alt="">BetterIncrust</a>
+  <nav aria-label="Sections"><a href="#usage">Utilisation</a><a href="#sites">Sites</a><a href="#essai">Essayer</a><a href="#questions">Questions</a></nav>
+  <details class="langues"><summary><span class="sr">Langue : </span>Français</summary><ul><li><a href="index.html" hreflang="en" lang="en">English</a></li><li><a href="fr.html" hreflang="fr" lang="fr" aria-current=page>Français</a></li><li><a href="de.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="es.html" hreflang="es" lang="es">Español</a></li><li><a href="it.html" hreflang="it" lang="it">Italiano</a></li><li><a href="pt-br.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="pt-pt.html" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a></li></ul></details>
+</header>
+
+<main id="contenu">
+<section class="ouverture">
+  <div>
+    <h1><span>La vidéo change.</span> <span>La fenêtre reste.</span></h1>
+    <p class="lead">BetterIncrust garde l'incrustation vidéo de Firefox ouverte quand un site passe à l'épisode, au Short ou au reel suivant.</p>
+    <div class="actions"><a class="bouton" href="https://addons.mozilla.org/firefox/addon/betterincrust/">Ajouter à Firefox</a><a href="#essai">Essayer sur cette page</a></div>
+    <ul class="faits"><li>Gratuite</li><li>Code ouvert</li><li>Aucune donnée collectée</li><li>Firefox 140 ou plus récent, sur ordinateur</li></ul>
+  </div>
+  <div class="demo">
+    <div class="reglage">
+      <fieldset class="choix"><legend class="sr">Comparer</legend>
+        <label><input type="radio" name="mode" value="avec" checked>Avec BetterIncrust</label>
+        <label><input type="radio" name="mode" value="sans">Firefox seul</label></fieldset>
+      <button type="button" class="petit" id="demo-suivante">Vidéo suivante</button>
+      <button type="button" class="petit" id="demo-pause">Mettre en pause</button>
+    </div>
+    <div id="cadre">
+      <div class="nav">
+        <div class="nav__barre" aria-hidden="true"><i></i><i></i><i></i><span>un-site-de-vidéos.example</span></div>
+        <div class="ecran"><video id="demo-page" muted loop playsinline poster="media/spring.webp" aria-label="Démonstration : une page dont la vidéo change toutes les cinq secondes"></video>
+          <p class="prise" id="prise"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 52H14a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v14"/><path d="M20 24l12 12M32 25v11H21"/><rect x="40" y="42" width="18" height="13" rx="3" fill="currentColor"/></svg>Cette vidéo joue dans la fenêtre.</p></div>
+        <ol class="file"><li>Spring</li><li>Coffee Run</li><li>WING IT!</li></ol>
+      </div>
+    </div>
+    <p class="constat" id="constat"></p>
+  </div>
+</section>
+<div class="mire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<section class="partie" id="pourquoi"><h2>Pourquoi Firefox ferme la fenêtre</h2><div><p>L'incrustation, c'est la petite fenêtre vidéo de Firefox qui reste au-dessus des autres. Elle est attachée à un lecteur précis de la page. Pour passer à la vidéo suivante, beaucoup de sites retirent ce lecteur, le déplacent ou le vident. Firefox ferme alors la fenêtre, et il faut un clic pour la rouvrir.</p><p>BetterIncrust agit juste avant. Une image d'attente occupe la fenêtre pendant que le site change de vidéo, puis la nouvelle vidéo s'y affiche. Sur les sites essayés, le passage prend entre 0,2 et 0,6 seconde.</p></div></section>
+
+<section class="partie" id="usage"><h2>Utilisation</h2><div>
+  <ol class="etapes">
+    <li><h3>Cliquez sur l'icône à bordure jaune</h3><p>Elle apparaît à droite de l'image quand la souris passe sur une vidéo. Vous pouvez aussi appuyer sur <kbd>Alt</kbd> + <kbd>P</kbd>.</p><img src="media/usage-1.webp" width="1200" height="750" loading="lazy" alt="Une vidéo dans Firefox, avec l&#x27;icône à bordure jaune de BetterIncrust à droite de l&#x27;image"></li>
+    <li><h3>Regardez, naviguez, travaillez</h3><p>La vidéo suivante s'affiche dans la même fenêtre, à la même place.</p><img src="media/usage-2-fr.webp" width="1200" height="750" loading="lazy" alt="La page est passée à une autre vidéo, et la fenêtre d&#x27;incrustation l&#x27;affiche aussi"></li>
+    <li><h3>Refermez-la du même geste</h3><p>Ou avec la croix de la fenêtre.</p></li>
+  </ol>
+  <p>Pendant l'incrustation, la touche ⏭ du clavier passe à la vidéo suivante sur YouTube Shorts, Instagram Reels et Facebook Reels. Sur Netflix, elle passe à l'épisode suivant.</p>
+  <p>Une option, désactivée au départ, passe seule les intros et les génériques de Netflix, après un décompte de 5 secondes que vous pouvez annuler. Elle se trouve dans les réglages de l'extension.</p></div></section>
+
+<section class="partie" id="sites"><h2>Ce que devient la fenêtre, site par site</h2><div>
+  <div class="defile" tabindex="0" role="region" aria-label="Ce que devient la fenêtre, site par site"><table><caption>Quand le site passe à la vidéo suivante. Essais du 22 décembre 2026 avec Firefox 162 sous Windows, sans compte.</caption>
+  <thead><tr><th scope="col">Site</th><th scope="col">Firefox seul</th><th scope="col">Avec BetterIncrust</th></tr></thead>
+  <tbody>
+<tr><th scope="row">YouTube</th><td><span class="oui">Reste ouverte</span></td><td><span class="oui">Reste ouverte</span></td></tr>
+<tr><th scope="row">YouTube Shorts</th><td><span class="non">Se ferme</span></td><td><span class="oui">Reste ouverte</span></td></tr>
+<tr><th scope="row">Instagram Reels</th><td><span class="non">Reste bloquée sur l'ancien reel</span></td><td><span class="oui">Suit le reel affiché</span></td></tr>
+<tr><th scope="row">Facebook Reels</th><td><span class="non">Se ferme</span></td><td><span class="oui">Reste ouverte</span></td></tr>
+<tr><th scope="row">Twitch</th><td><span class="oui">Reste ouverte si le direct suivant arrive en moins d'une seconde</span></td><td><span class="oui">Reste ouverte</span></td></tr>
+<tr><th scope="row">Netflix</th><td><span class="non">Se ferme</span></td><td><span class="oui">Reste ouverte *</span></td></tr>
+  </tbody></table></div>
+  <p class="note">* Netflix demande un abonnement : l'essai a été fait sur un lecteur qui reproduit ses changements d'épisode.</p>
+  <p>Sur Vimeo, Dailymotion, X et les vidéos YouTube intégrées à d'autres pages, la fenêtre s'ouvre normalement. Le passage d'une vidéo à l'autre n'y a pas été essayé.</p>
+  <p>TikTok, Prime Video, Disney+ et Reddit ne sont pas encore vérifiés. Si vous les essayez, écrivez-moi ce que vous constatez.</p></div></section>
+
+<section class="essai" id="essai">
+  <h2>Essayez ici, avec un vrai lecteur</h2>
+  <div>
+    <div id="scene"><video src="media/spring.webm" poster="media/spring.webp" preload="none" playsinline aria-label="Lecteur d&#x27;essai"></video></div>
+    <div class="commandes"><button type="button" class="petit" id="lire">Lire</button><button type="button" class="bouton" id="suivante">Vidéo suivante</button></div>
+  </div>
+  <div>
+    <p class="avis" id="avis" hidden></p>
+    <p>Lancez la vidéo, ouvrez l'incrustation, puis demandez la vidéo suivante. Sans BetterIncrust, la fenêtre se ferme.</p>
+    <fieldset><legend>Comment cette page change de vidéo</legend>
+      <label><input type="radio" name="facon" value="remplace" checked>Elle remplace le lecteur, comme Facebook Reels</label>
+      <label><input type="radio" name="facon" value="deplace">Elle déplace le lecteur, comme YouTube Shorts</label>
+      <label><input type="radio" name="facon" value="vide">Elle vide le lecteur et met plus d'une seconde à charger la suite</label></fieldset>
+    <dl class="etat" aria-live="polite"><dt>BetterIncrust</dt><dd id="etat-extension">–</dd><dt>Incrustation</dt><dd id="etat-incrust">–</dd><dt>Changements réussis</dt><dd id="etat-passes">0</dd></dl>
+  </div>
+</section>
+
+<section class="partie questions" id="questions"><h2>Questions</h2><div><details><summary>Pourquoi demande-t-elle l'accès à tous les sites ?</summary><p>Une vidéo peut se trouver sur n'importe quelle page, ou y être intégrée depuis un autre site. BetterIncrust n'y cherche que les vidéos et les boutons « suivant ». Elle ne note pas ce que vous regardez et n'envoie rien. Son code est publié en entier, sans être compressé.</p></details>
+<details><summary>Pourquoi ne pas utiliser l'icône de Firefox ?</summary><p>Firefox cache aux extensions la fenêtre ouverte par sa propre icône, par le clic droit ou par la barre d'adresse. BetterIncrust ne peut garder ouverte que celle qu'elle a ouverte elle-même. C'est pourquoi son icône se place exactement sur celle de Firefox.</p></details>
+<details><summary>Dans quels cas la fenêtre se ferme-t-elle quand même ?</summary><p>Quand la page se recharge entièrement ou que vous la quittez : Firefox ne laisse aucun moyen de l'éviter.</p><p>Et quand aucune vidéo ne suit : la fenêtre se ferme seule au bout de 15 secondes, ou de 45 secondes sur Netflix.</p></details>
+<details><summary>Alt+P ne fait rien, que faire ?</summary><p>La vidéo vient sans doute d'un autre site, intégrée à la page. Utilisez l'icône, ou cliquez d'abord dans la vidéo.</p><p>Si l'icône n'apparaît nulle part, ouvrez les réglages de BetterIncrust : ils indiquent si Firefox bloque son accès aux sites et permettent de le rétablir.</p></details>
+<details><summary>Fonctionne-t-elle sur Chrome ou sur un téléphone ?</summary><p>Non. Elle répond à un comportement propre à Firefox sur ordinateur. Elle a été essayée sous Windows.</p></details></div></section>
+
+<section class="partie" id="donnees"><h2>Vos données</h2><div><p>BetterIncrust ne collecte, n'enregistre et n'envoie aucune donnée. Elle n'a pas de serveur. Son seul réglage, l'option Netflix, est conservé dans Firefox, sur votre ordinateur.</p><p>Cette page n'utilise ni cookie, ni mesure d'audience, ni ressource d'un autre site. Elle est hébergée par GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis), qui reçoit l'adresse IP des visiteurs, comme tout hébergeur.</p></div></section>
+
+<section class="fin"><h2>Gardez la fenêtre ouverte.</h2><a class="bouton" href="https://addons.mozilla.org/firefox/addon/betterincrust/">Ajouter à Firefox</a></section>
+</main>
+
+<aside class="fenetre" id="fenetre" aria-label="Démonstration de l&#x27;incrustation">
+  <video id="demo-fenetre" muted loop playsinline poster="media/spring.webp" aria-hidden="true"></video>
+  <p id="legende"></p>
+  <button type="button" id="fermer" aria-label="Fermer la fenêtre de démonstration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</aside>
+
+<footer class="pied">
+  <ul><li><span>© 2026 Lejiww</span></li><li><a href="https://github.com/Lejiww/BetterIncrust">Code source</a></li><li><a href="https://github.com/Lejiww/BetterIncrust/blob/main/LICENSE">Licence MIT</a></li><li><a href="mailto:lejiwwdev@gmail.com">lejiwwdev@gmail.com</a></li></ul>
+  <p>Extraits des films <a href="https://studio.blender.org/films/spring/">Spring</a>, <a href="https://studio.blender.org/films/coffee-run/">Coffee Run</a> et <a href="https://studio.blender.org/films/wing-it/">WING IT!</a>, © Blender Foundation, licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, raccourcis et recadrés. Polices Bricolage Grotesque et Figtree, licence SIL OFL 1.1.</p>
+  <p>Firefox est une marque de la Mozilla Foundation. Netflix, YouTube, Instagram, Facebook, Twitch et les autres noms cités appartiennent à leurs propriétaires. BetterIncrust est un projet indépendant, sans lien avec eux.</p>
+</footer>
+</body>
+</html>

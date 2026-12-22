@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>BetterIncrust · Firefox' Bild-im-Bild, das offen bleibt</title>
+<meta name="description" content="Kostenlose Firefox-Erweiterung: Bild-im-Bild bleibt offen, wenn eine Website zur nächsten Folge, zum nächsten Short oder Reel wechselt. Quelloffen, sammelt keine Daten.">
+<link rel="canonical" href="https://lejiww.github.io/betterincrust/de.html">
+<link rel="alternate" hreflang="en" href="https://lejiww.github.io/betterincrust/">
+<link rel="alternate" hreflang="fr" href="https://lejiww.github.io/betterincrust/fr.html">
+<link rel="alternate" hreflang="de" href="https://lejiww.github.io/betterincrust/de.html">
+<link rel="alternate" hreflang="es" href="https://lejiww.github.io/betterincrust/es.html">
+<link rel="alternate" hreflang="it" href="https://lejiww.github.io/betterincrust/it.html">
+<link rel="alternate" hreflang="pt-BR" href="https://lejiww.github.io/betterincrust/pt-br.html">
+<link rel="alternate" hreflang="pt-PT" href="https://lejiww.github.io/betterincrust/pt-pt.html">
+<link rel="alternate" hreflang="x-default" href="https://lejiww.github.io/betterincrust/">
+<meta name="theme-color" content="#ffd12e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BetterIncrust">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://lejiww.github.io/betterincrust/de.html">
+<meta property="og:title" content="BetterIncrust · Firefox&#x27; Bild-im-Bild, das offen bleibt">
+<meta property="og:description" content="Kostenlose Firefox-Erweiterung: Bild-im-Bild bleibt offen, wenn eine Website zur nächsten Folge, zum nächsten Short oder Reel wechselt. Quelloffen, sammelt keine Daten.">
+<meta property="og:image" content="https://lejiww.github.io/betterincrust/media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icone.svg" type="image/svg+xml">
+<link rel="preload" href="polices/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
+<script type="application/json" id="textes">{"constat_debut": "Das Fenster ist offen.", "constat_un": "1 Videowechsel, immer noch offen.", "constat_reste": "{n} Videowechsel, immer noch offen.", "constat_ferme": "Das Video hat gewechselt: Das Fenster wurde geschlossen.", "pause": "Anhalten", "lecture": "Fortsetzen", "lire": "Abspielen", "mettre_pause": "Pause", "etat_ouverte": "Offen", "etat_fermee": "Geschlossen", "ext_oui": "Installiert", "ext_non": "Nicht installiert", "essai_video": "Test-Player", "avis_navigateur": "Öffnen Sie diese Seite zum Ausprobieren in Firefox am Computer."}</script>
+<script src="page.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Zum Inhalt springen</a>
+<header class="haut">
+  <a class="marque" href="de.html"><img src="media/icone.svg" width="36" height="36" alt="">BetterIncrust</a>
+  <nav aria-label="Abschnitte"><a href="#usage">Verwendung</a><a href="#sites">Websites</a><a href="#essai">Ausprobieren</a><a href="#questions">Fragen</a></nav>
+  <details class="langues"><summary><span class="sr">Sprache: </span>Deutsch</summary><ul><li><a href="index.html" hreflang="en" lang="en">English</a></li><li><a href="fr.html" hreflang="fr" lang="fr">Français</a></li><li><a href="de.html" hreflang="de" lang="de" aria-current=page>Deutsch</a></li><li><a href="es.html" hreflang="es" lang="es">Español</a></li><li><a href="it.html" hreflang="it" lang="it">Italiano</a></li><li><a href="pt-br.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="pt-pt.html" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a></li></ul></details>
+</header>
+
+<main id="contenu">
+<section class="ouverture">
+  <div>
+    <h1><span>Das Video wechselt.</span> <span>Das Fenster bleibt.</span></h1>
+    <p class="lead">BetterIncrust hält Firefox' Bild-im-Bild offen, wenn eine Website zur nächsten Folge, zum nächsten Short oder Reel wechselt.</p>
+    <div class="actions"><a class="bouton" href="https://addons.mozilla.org/firefox/addon/betterincrust/">Zu Firefox hinzufügen</a><a href="#essai">Auf dieser Seite ausprobieren</a></div>
+    <ul class="faits"><li>Kostenlos</li><li>Quelloffen</li><li>Sammelt keine Daten</li><li>Firefox 140 oder neuer, am Computer</li></ul>
+  </div>
+  <div class="demo">
+    <div class="reglage">
+      <fieldset class="choix"><legend class="sr">Vergleichen</legend>
+        <label><input type="radio" name="mode" value="avec" checked>Mit BetterIncrust</label>
+        <label><input type="radio" name="mode" value="sans">Nur Firefox</label></fieldset>
+      <button type="button" class="petit" id="demo-suivante">Nächstes Video</button>
+      <button type="button" class="petit" id="demo-pause">Anhalten</button>
+    </div>
+    <div id="cadre">
+      <div class="nav">
+        <div class="nav__barre" aria-hidden="true"><i></i><i></i><i></i><span>eine-videoseite.example</span></div>
+        <div class="ecran"><video id="demo-page" muted loop playsinline poster="media/spring.webp" aria-label="Demo: eine Seite, deren Video alle fünf Sekunden wechselt"></video>
+          <p class="prise" id="prise"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 52H14a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v14"/><path d="M20 24l12 12M32 25v11H21"/><rect x="40" y="42" width="18" height="13" rx="3" fill="currentColor"/></svg>Dieses Video läuft im Fenster.</p></div>
+        <ol class="file"><li>Spring</li><li>Coffee Run</li><li>WING IT!</li></ol>
+      </div>
+    </div>
+    <p class="constat" id="constat"></p>
+  </div>
+</section>
+<div class="mire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<section class="partie" id="pourquoi"><h2>Warum Firefox das Fenster schließt</h2><div><p>Bild-im-Bild ist das kleine Videofenster von Firefox, das über allen anderen bleibt. Es gehört zu einem bestimmten Player auf der Seite. Um zum nächsten Video zu wechseln, entfernen, verschieben oder leeren viele Websites diesen Player. Firefox schließt dann das Fenster, und man muss es mit einem Klick wieder öffnen.</p><p>BetterIncrust greift kurz davor ein. Ein Platzhalterbild füllt das Fenster, während die Website das Video wechselt, danach erscheint darin das neue Video. Auf den getesteten Websites dauert das zwischen 0,2 und 0,6 Sekunden.</p></div></section>
+
+<section class="partie" id="usage"><h2>Verwendung</h2><div>
+  <ol class="etapes">
+    <li><h3>Klicken Sie auf das Symbol mit dem gelben Rand</h3><p>Es erscheint rechts im Bild, wenn die Maus über einem Video steht. Sie können auch <kbd>Alt</kbd> + <kbd>P</kbd> drücken.</p><img src="media/usage-1.webp" width="1200" height="750" loading="lazy" alt="Ein Video in Firefox mit dem gelb umrandeten BetterIncrust-Symbol rechts im Bild"></li>
+    <li><h3>Schauen, surfen, arbeiten</h3><p>Das nächste Video erscheint im selben Fenster, an derselben Stelle.</p><img src="media/usage-2.webp" width="1200" height="750" loading="lazy" alt="Die Seite zeigt inzwischen ein anderes Video, und das Bild-im-Bild-Fenster ebenfalls"></li>
+    <li><h3>Schließen Sie es auf dieselbe Weise</h3><p>Oder über die Schließen-Schaltfläche des Fensters.</p></li>
+  </ol>
+  <p>Solange das Fenster offen ist, springt die Taste ⏭ auf YouTube Shorts, Instagram Reels und Facebook Reels zum nächsten Video. Auf Netflix springt sie zur nächsten Folge.</p>
+  <p>Eine Option, die anfangs ausgeschaltet ist, überspringt Netflix-Intros und Abspänne für Sie, nach einem Countdown von 5 Sekunden, den Sie abbrechen können. Sie finden sie in den Einstellungen der Erweiterung.</p></div></section>
+
+<section class="partie" id="sites"><h2>Was mit dem Fenster passiert, Website für Website</h2><div>
+  <div class="defile" tabindex="0" role="region" aria-label="Was mit dem Fenster passiert, Website für Website"><table><caption>Wenn die Website zum nächsten Video wechselt. Getestet am 22. Dezember 2026 mit Firefox 162 unter Windows, ohne Konto.</caption>
+  <thead><tr><th scope="col">Website</th><th scope="col">Nur Firefox</th><th scope="col">Mit BetterIncrust</th></tr></thead>
+  <tbody>
+<tr><th scope="row">YouTube</th><td><span class="oui">Bleibt offen</span></td><td><span class="oui">Bleibt offen</span></td></tr>
+<tr><th scope="row">YouTube Shorts</th><td><span class="non">Schließt sich</span></td><td><span class="oui">Bleibt offen</span></td></tr>
+<tr><th scope="row">Instagram Reels</th><td><span class="non">Bleibt beim vorherigen Reel hängen</span></td><td><span class="oui">Folgt dem angezeigten Reel</span></td></tr>
+<tr><th scope="row">Facebook Reels</th><td><span class="non">Schließt sich</span></td><td><span class="oui">Bleibt offen</span></td></tr>
+<tr><th scope="row">Twitch</th><td><span class="oui">Bleibt offen, wenn der nächste Stream in weniger als einer Sekunde startet</span></td><td><span class="oui">Bleibt offen</span></td></tr>
+<tr><th scope="row">Netflix</th><td><span class="non">Schließt sich</span></td><td><span class="oui">Bleibt offen *</span></td></tr>
+  </tbody></table></div>
+  <p class="note">* Netflix erfordert ein Abonnement: Getestet wurde mit einem Player, der den Folgenwechsel von Netflix nachbildet.</p>
+  <p>Auf Vimeo, Dailymotion, X und bei YouTube-Videos, die in andere Seiten eingebettet sind, öffnet sich das Fenster wie erwartet. Der Wechsel von einem Video zum nächsten wurde dort nicht getestet.</p>
+  <p>TikTok, Prime Video, Disney+ und Reddit sind noch nicht geprüft. Wenn Sie sie ausprobieren, schreiben Sie mir, was Sie beobachten.</p></div></section>
+
+<section class="essai" id="essai">
+  <h2>Hier mit einem echten Player ausprobieren</h2>
+  <div>
+    <div id="scene"><video src="media/spring.webm" poster="media/spring.webp" preload="none" playsinline aria-label="Test-Player"></video></div>
+    <div class="commandes"><button type="button" class="petit" id="lire">Abspielen</button><button type="button" class="bouton" id="suivante">Nächstes Video</button></div>
+  </div>
+  <div>
+    <p class="avis" id="avis" hidden></p>
+    <p>Starten Sie das Video, öffnen Sie Bild-im-Bild und rufen Sie dann das nächste Video auf. Ohne BetterIncrust schließt sich das Fenster.</p>
+    <fieldset><legend>Wie diese Seite das Video wechselt</legend>
+      <label><input type="radio" name="facon" value="remplace" checked>Sie ersetzt den Player, wie Facebook Reels</label>
+      <label><input type="radio" name="facon" value="deplace">Sie verschiebt den Player, wie YouTube Shorts</label>
+      <label><input type="radio" name="facon" value="vide">Sie leert den Player und braucht über eine Sekunde für das nächste Video</label></fieldset>
+    <dl class="etat" aria-live="polite"><dt>BetterIncrust</dt><dd id="etat-extension">–</dd><dt>Bild-im-Bild</dt><dd id="etat-incrust">–</dd><dt>Gelungene Wechsel</dt><dd id="etat-passes">0</dd></dl>
+  </div>
+</section>
+
+<section class="partie questions" id="questions"><h2>Fragen</h2><div><details><summary>Warum braucht die Erweiterung Zugriff auf alle Websites?</summary><p>Ein Video kann auf jeder Seite stehen oder dort von einer anderen Website eingebettet sein. BetterIncrust sucht nur nach Videos und „Weiter“-Schaltflächen. Es zeichnet nicht auf, was Sie ansehen, und sendet nichts. Der Code ist vollständig und unkomprimiert veröffentlicht.</p></details>
+<details><summary>Warum nicht das Symbol von Firefox verwenden?</summary><p>Firefox verbirgt vor Erweiterungen das Fenster, das über sein eigenes Symbol, per Rechtsklick oder über die Adressleiste geöffnet wurde. BetterIncrust kann nur ein Fenster offen halten, das es selbst geöffnet hat. Deshalb liegt sein Symbol genau über dem von Firefox.</p></details>
+<details><summary>Wann schließt sich das Fenster trotzdem?</summary><p>Wenn die Seite vollständig neu geladen wird oder Sie sie verlassen: Firefox bietet keine Möglichkeit, das zu verhindern.</p><p>Und wenn kein Video folgt: Das Fenster schließt sich nach 15 Sekunden von selbst, auf Netflix nach 45 Sekunden.</p></details>
+<details><summary>Alt+P bewirkt nichts. Was kann ich tun?</summary><p>Das Video ist wahrscheinlich von einer anderen Website eingebettet. Verwenden Sie das Symbol oder klicken Sie zuerst in das Video.</p><p>Wenn das Symbol nie erscheint, öffnen Sie die Einstellungen von BetterIncrust: Dort sehen Sie, ob Firefox den Zugriff auf Websites blockiert, und können ihn wiederherstellen.</p></details>
+<details><summary>Funktioniert es mit Chrome oder auf dem Smartphone?</summary><p>Nein. Es behebt ein Verhalten, das nur Firefox am Computer betrifft. Getestet wurde unter Windows.</p></details></div></section>
+
+<section class="partie" id="donnees"><h2>Ihre Daten</h2><div><p>BetterIncrust sammelt, speichert und sendet keine Daten. Es hat keinen Server. Die einzige Einstellung, die Netflix-Option, bleibt in Firefox auf Ihrem Computer.</p><p>Diese Seite verwendet keine Cookies, keine Besuchermessung und keine Ressourcen anderer Websites. Sie wird auf GitHub Pages gehostet (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA), das wie jeder Hoster die IP-Adressen der Besucher erhält.</p></div></section>
+
+<section class="fin"><h2>Halten Sie das Fenster offen.</h2><a class="bouton" href="https://addons.mozilla.org/firefox/addon/betterincrust/">Zu Firefox hinzufügen</a></section>
+</main>
+
+<aside class="fenetre" id="fenetre" aria-label="Bild-im-Bild-Demo">
+  <video id="demo-fenetre" muted loop playsinline poster="media/spring.webp" aria-hidden="true"></video>
+  <p id="legende"></p>
+  <button type="button" id="fermer" aria-label="Demofenster schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</aside>
+
+<footer class="pied">
+  <ul><li><span>© 2026 Lejiww</span></li><li><a href="https://github.com/Lejiww/BetterIncrust">Quellcode</a></li><li><a href="https://github.com/Lejiww/BetterIncrust/blob/main/LICENSE">MIT-Lizenz</a></li><li><a href="mailto:lejiwwdev@gmail.com">lejiwwdev@gmail.com</a></li></ul>
+  <p>Ausschnitte aus den Filmen <a href="https://studio.blender.org/films/spring/">Spring</a>, <a href="https://studio.blender.org/films/coffee-run/">Coffee Run</a> und <a href="https://studio.blender.org/films/wing-it/">WING IT!</a>, © Blender Foundation, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, gekürzt und zugeschnitten. Schriften Bricolage Grotesque und Figtree, Lizenz SIL OFL 1.1.</p>
+  <p>Firefox ist eine Marke der Mozilla Foundation. Netflix, YouTube, Instagram, Facebook, Twitch und die anderen genannten Namen gehören ihren Eigentümern. BetterIncrust ist ein unabhängiges Projekt ohne Verbindung zu ihnen.</p>
+</footer>
+</body>
+</html>
