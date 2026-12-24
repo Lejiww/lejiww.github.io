@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profiles · Triforge</title>
+<meta name="description" content="A profile is a separate way of playing the game: it has its own mods, its own three game files, its own settings and its own backups. Profiles do not touch each other, so one can hold the original game with no mod and another a set of mods, each with its own saves.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/play/profiles.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Profiles · Triforge">
+<meta property="og:description" content="A profile is a separate way of playing the game: it has its own mods, its own three game files, its own settings and its own backups. Profiles do not touch each other, so one can hold the original game with no mod and another a set of mods, each with its own saves.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/play/profiles.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html" aria-current="true">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../play/index.html">Player guide</a></li></ul><h2>Getting started</h2><ul><li><a href="../play/installing.html">Installing</a></li><li><a href="../play/first-start-and-your-rom.html">First start and your ROM</a></li><li><a href="../play/supported-game-versions.html">Supported game versions</a></li></ul><h2>The launcher</h2><ul><li><a href="../play/profiles.html" aria-current="page">Profiles</a></li><li><a href="../play/game-data.html">Game data</a></li><li><a href="../play/installing-mods.html">Installing and updating mods</a></li><li><a href="../play/saves-and-backups.html">Saves and backups</a></li><li><a href="../play/achievements.html">Achievements</a></li></ul><h2>The game</h2><ul><li><a href="../play/game-options.html">Game options</a></li><li><a href="../play/controls.html">Controls</a></li></ul><h2>Playing together</h2><ul><li><a href="../play/playing-online.html">Playing online</a></li><li><a href="../play/dedicated-server.html">Dedicated server</a></li></ul><h2>Help</h2><ul><li><a href="../play/troubleshooting.html">Troubleshooting</a></li><li><a href="../play/faq.html">FAQ</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../play/index.html">Play</a></li><li aria-current="page">Profiles</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#where-profiles-are-shown">Where profiles are shown</a></li><li class="l2"><a href="#creating-a-profile">Creating a profile</a></li><li class="l2"><a href="#a-profiles-page">A profile&#x27;s page</a></li><li class="l2"><a href="#renaming">Renaming</a></li><li class="l2"><a href="#notes">Notes</a></li><li class="l2"><a href="#the-profiles-picture">The profile&#x27;s picture</a></li><li class="l2"><a href="#duplicating">Duplicating</a></li><li class="l2"><a href="#sharing-and-importing-a-profile">Sharing and importing a profile</a></li><li class="l2"><a href="#deleting">Deleting</a></li><li class="l2"><a href="#removed-things">Removed things</a></li></ul></details><h1>Profiles</h1>
+<p>A profile is a separate way of playing the game: it has its own mods, its own three game files, its own settings and
+its own backups. Profiles do not touch each other, so one can hold the original game with no mod and another a set of
+mods, each with its own saves.</p>
+<p>Each profile is one folder, <code>Profiles\&lt;id&gt;\</code>, inside the Triforge folder
+(<a href="../play/installing.html#where-your-files-are">where it is on your system</a>). The id is made from the name the profile was created with:
+lowercase letters, digits and dashes.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">In <code>Profiles\&lt;id&gt;\</code></th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>Mods\</code></td><td>The profile's mods. <code>Mods.off\</code> holds those turned off.</td></tr><tr><td><code>saves\</code></td><td>Its game files and what goes with them.</td></tr><tr><td><code>settings.json</code></td><td>Its game options.</td></tr><tr><td><code>backups\</code></td><td>The copies of its game files.</td></tr><tr><td><code>profile.json</code></td><td>Its name, your notes, when it was last played, its picture, the game data it plays.</td></tr></tbody></table></div>
+<p>At its very first start the launcher makes one profile, "My game".</p>
+<h2 id="where-profiles-are-shown">Where profiles are shown<a class="anchor" href="#where-profiles-are-shown" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><strong>Home</strong>: the <strong>Profile</strong> picker above <strong>Play</strong> chooses the profile that Play starts. Under it, "Your profiles"
+shows a card for each; the selected one is marked "▶ Selected".</li>
+<li><strong>Profiles</strong> (menu on the left): a card for each profile, with its time played, its number of game files and mods,
+and the first line of its notes. Each card has a <strong>Play this profile</strong> button and a <strong>Delete this profile</strong> button.
+Clicking a card opens the profile's page.</li>
+</ul>
+<h2 id="creating-a-profile">Creating a profile<a class="anchor" href="#creating-a-profile" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ol>
+<li>Press <strong>+ New profile</strong>, on the Home page or the Profiles page.</li>
+<li>Type its name and press <strong>Create</strong>.</li>
+</ol>
+<p>The profile's page opens. The profile is empty: no mod, no game file. It plays the original game.</p>
+<p>A profile is also made by installing a mod into "A new profile" (see
+<a href="../play/installing-mods.html#installing-a-mod-into-profiles">Installing and updating mods</a>).</p>
+<h2 id="a-profiles-page">A profile's page<a class="anchor" href="#a-profiles-page" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The top of the page shows the profile's name, its time played, when it was last played and its achievements.
+Under it, one bar:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">In the bar</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Game data</strong></td><td>The game data this profile plays. The list chooses another one, and ends with <strong>+ Add game data…</strong> and <strong>Add a shared game…</strong>. See <a href="../play/game-data.html">Game data</a>.</td></tr><tr><td><strong>Play</strong></td><td>Starts the game with this profile. The line beside it says which game file was played last, for example "Last game: file 1 “LINK”", or "No game file yet: a new adventure starts."</td></tr><tr><td><strong>Back up</strong></td><td>Makes a copy of the profile's game files now.</td></tr><tr><td><strong>More</strong></td><td><strong>Duplicate</strong>, <strong>Share…</strong>, <strong>Export the game files…</strong>, <strong>Import game files…</strong>, <strong>Open the folder</strong> (<strong>Show in Finder</strong> on macOS, <strong>Show in Files</strong> on Android), <strong>Delete this profile…</strong>.</td></tr></tbody></table></div>
+<p>Then four tabs:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Tab</th><th scope="col">What it holds</th></tr></thead><tbody><tr><td><strong>Overview</strong></td><td><strong>Game files</strong> (the three slots: name, hearts, pendants and crystals, time played, the place), <strong>My notes</strong>, <strong>Achievements</strong>, <strong>Mods</strong>, <strong>Picture</strong>, <strong>Backups</strong>.</td></tr><tr><td><strong>Mods</strong></td><td>The profile's mods: turning them on and off, updating, removing. See <a href="../play/installing-mods.html#a-profiles-mods">Installing and updating mods</a>.</td></tr><tr><td><strong>Achievements</strong></td><td>See <a href="../play/achievements.html">Achievements</a>.</td></tr><tr><td><strong>Game options</strong></td><td>The game's options for this profile. See <a href="../play/game-options.html">Game options</a>.</td></tr></tbody></table></div>
+<p>On Android the page has no tabs: under <strong>Play</strong>, one line opens each of these parts, and the three dots at the top hold
+what <strong>More</strong> holds here.</p>
+<p>Backups, exporting and importing game files are described in <a href="../play/saves-and-backups.html">Saves and backups</a>.</p>
+<p>While the game runs, the Play buttons show "Playing…" and the profile's game data cannot be changed. Deleting a
+profile, changing its mods and bringing back or importing game files are refused with "Close the game before changing
+its files."</p>
+<h2 id="renaming">Renaming<a class="anchor" href="#renaming" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Press the pen beside the profile's name at the top of its page, type the name, press <strong>Rename</strong>.</p>
+<h2 id="notes">Notes<a class="anchor" href="#notes" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><strong>My notes</strong>, in the Overview tab, is a free text kept with the profile: where you are, what is next, a seed to try.
+It is saved as you type. Its first line is shown on the profile's card in the Profiles page.</p>
+<h2 id="the-profiles-picture">The profile's picture<a class="anchor" href="#the-profiles-picture" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>After 5 to 15 minutes of play (drawn at random), the game keeps a short clip of your own game: 10 seconds, once. It
+never films that profile again.</p>
+<p>The <strong>Picture</strong> panel of the Overview tab lists the profile's clips. Click one to make it the profile's picture: it
+plays behind the top of the profile's page and behind Play on the Home page, and a still of it is on the profile's
+cards. A profile that was never played has no clip: "Play this profile to get pictures of it."</p>
+<p>The clip is made of pictures of your own game, kept on your computer in the profile's <code>saves\moments\</code>. To have
+another one taken, delete it there.</p>
+<h2 id="duplicating">Duplicating<a class="anchor" href="#duplicating" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><strong>More &gt; Duplicate</strong> makes a copy of the profile, named after it with "(copy)": its mods, game files, settings and
+notes. Its backups are not copied.</p>
+<h2 id="sharing-and-importing-a-profile">Sharing and importing a profile<a class="anchor" href="#sharing-and-importing-a-profile" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><strong>More &gt; Share…</strong> writes the profile as one <code>.zip</code> file, where you choose. It holds the profile's mods, settings and
+notes. It holds no game file and no backup.</p>
+<p>To use a shared profile:</p>
+<ol>
+<li>Open the Profiles page and press <strong>Import a profile</strong>.</li>
+<li>Choose the <code>.zip</code> file.</li>
+</ol>
+<p>A profile is made from it, with its name, or the name followed by a number when a profile has that name already. A
+file that is not a shared profile is refused: "this file is not a Triforge profile (no profile.json in it)".</p>
+<p>A shared profile holds no ROM and no game data. If the game data it played is not on your computer, the profile asks
+which one to play: see <a href="../play/game-data.html#which-profile-plays-which">Game data</a>.</p>
+<h2 id="deleting">Deleting<a class="anchor" href="#deleting" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ol>
+<li>Press <strong>More &gt; Delete this profile…</strong> in the profile's page, or the <strong>Delete this profile</strong> button of its card.</li>
+<li>Confirm: "Its mods, game files, settings and notes go with it."</li>
+</ol>
+<p>The profile is not erased at once. Its folder is moved to <code>LauncherData\deleted\</code>, under a name that holds the time
+and the profile's id.</p>
+<h2 id="removed-things">Removed things<a class="anchor" href="#removed-things" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Everything the launcher removes is moved to <code>LauncherData\deleted\</code> instead of being erased: deleted profiles, mods
+removed from a profile or from the library, removed game data.</p>
+<ul>
+<li><strong>Settings &gt; Removed profiles and mods</strong> shows how many items are kept and their size.</li>
+<li><strong>Delete for good…</strong> erases them all. This cannot be undone.</li>
+<li>The launcher has no button to bring one back. Until they are deleted for good, the folders are still there and can
+be moved back by hand, with the launcher closed: a profile's folder goes back into <code>Profiles\</code>.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../play/supported-game-versions.html" rel="prev"><span>Previous</span><strong>Supported game versions</strong></a><a class="next" href="../play/game-data.html" rel="next"><span>Next</span><strong>Game data</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#where-profiles-are-shown">Where profiles are shown</a></li><li class="l2"><a href="#creating-a-profile">Creating a profile</a></li><li class="l2"><a href="#a-profiles-page">A profile&#x27;s page</a></li><li class="l2"><a href="#renaming">Renaming</a></li><li class="l2"><a href="#notes">Notes</a></li><li class="l2"><a href="#the-profiles-picture">The profile&#x27;s picture</a></li><li class="l2"><a href="#duplicating">Duplicating</a></li><li class="l2"><a href="#sharing-and-importing-a-profile">Sharing and importing a profile</a></li><li class="l2"><a href="#deleting">Deleting</a></li><li class="l2"><a href="#removed-things">Removed things</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

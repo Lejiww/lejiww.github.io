@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplayer · Triforge</title>
+<meta name="description" content="Triforge plays together in the manner of Minecraft: one game is the server, the others join it. Every mod has two parts, and the engine makes them talk whether the player is alone, hosting or joined.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/multiplayer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Multiplayer · Triforge">
+<meta property="og:description" content="Triforge plays together in the manner of Minecraft: one game is the server, the others join it. Every mod has two parts, and the engine makes them talk whether the player is alone, hosting or joined.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/multiplayer.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html" aria-current="page">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Multiplayer</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-two-parts">The two parts</a></li><li class="l2"><a href="#messages">Messages</a></li><li class="l2"><a href="#the-players">The players</a></li><li class="l2"><a href="#the-rules-of-playing-together">The rules of playing together</a></li><li class="l2"><a href="#lower-down">Lower down</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Multiplayer</h1>
+<p>Triforge plays together in the manner of Minecraft: one game is the <strong>server</strong>, the others join it. Every mod has
+two parts, and the engine makes them talk whether the player is alone, hosting or joined.</p>
+<ul>
+<li>The <strong>server part</strong> (<code>LoadServer</code>) decides the mod's world: what the weather is, where a treasure lies, who won.</li>
+<li>The <strong>player part</strong> (<code>Load</code>) runs on every player's PC: it shows what the server decided and asks it for things.</li>
+</ul>
+<p>Playing alone, the game is its own server and messages arrive at once: a mod written this way works alone and
+together with the same code.</p>
+<h2 id="the-two-parts">The two parts<a class="anchor" href="#the-two-parts" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">Tide</span> { <span class="k">public</span> <span class="k">bool</span> High { <span class="k">get</span>; <span class="k">set</span>; } }
+<span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">RaiseTide</span> { }
+
+<span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">TideMod</span> : <a class="t" href="../api/Mod.html">Mod</a>
+{
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Id =&gt; <span class="s">"Tide"</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Name =&gt; <span class="s">"Tide"</span>;
+    <span class="k">public</span> <span class="k">override</span> Version Version =&gt; <span class="k">new</span>(<span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>);
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Author =&gt; <span class="s">"Me"</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Description =&gt; <span class="s">"The tide, the same for every player."</span>;
+
+    <span class="c">// on the server: the tide is decided here</span>
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">LoadServer</span>(<a class="t" href="../api/ModServer.html">ModServer</a> server)
+    {
+        <span class="k">var</span> tide = <span class="k">new</span> <span class="f">Tide</span>();
+        server.<span class="f">Share</span>(<span class="s">"tide"</span>, () =&gt; tide);                          <span class="c">// sent to every player while it changes</span>
+        server.<span class="f">On</span>&lt;RaiseTide&gt;(<span class="s">"raise"</span>, (player, request) =&gt; tide = <span class="k">new</span> <span class="t">Tide</span> { High = <span class="k">true</span> });
+        server.PlayerJoined.<span class="f">Subscribe</span>(player =&gt; server.<span class="f">Print</span>(<span class="s">$"{player.Name} joined"</span>));
+    }
+
+    <span class="c">// on every player's PC: the tide is shown and asked for</span>
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Load</span>(<a class="t" href="../api/ModContext.html">ModContext</a> context)
+    {
+        context.Server.<span class="f">OnShared</span>&lt;Tide&gt;(<span class="s">"tide"</span>, tide =&gt; <a class="t" href="../api/Game.html">Game</a>.Graphics.Grade.Blue = tide.High ? <span class="n">1.2f</span> : <span class="n">1f</span>);
+        <a class="t" href="../api/Game.html">Game</a>.Events.Player.Died.<span class="f">Subscribe</span>(e =&gt; context.Server.<span class="f">Send</span>(<span class="s">"raise"</span>, <span class="k">new</span> <span class="f">RaiseTide</span>()));
+    }
+}</code></pre></div>
+<p><code>LoadServer</code> must be written by every mod. A mod with nothing to decide leaves it empty.</p>
+<h2 id="messages">Messages<a class="anchor" href="#messages" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A message is any class with public properties. It is named by a key, the same on both sides.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">On the server (<a href="../api/ModServer.html">ModServer</a>)</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>Share(key, state, perSecond)</code></td><td>A state sent to every player while it changes, and whole to each player who comes.</td></tr><tr><td><code>Send(key, message)</code>, <code>Send(player, key, message)</code></td><td>A message to every player, or to one.</td></tr><tr><td><code>On&lt;T&gt;(key, (player, message) =&gt; ...)</code></td><td>A player's request.</td></tr><tr><td><code>Frame</code>, <code>PlayerJoined</code>, <code>PlayerLeft</code>, <code>Players</code></td><td>The server's time and its players.</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">On a player's PC (<a href="../api/ServerLink.html">ServerLink</a>, <a class="codelink" href="../api/ModContext.html#Server"><code>context.Server</code></a>)</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>OnShared&lt;T&gt;(key, apply)</code></td><td>The server's state, each time it changes.</td></tr><tr><td><code>On&lt;T&gt;(key, handler)</code></td><td>A message from the server.</td></tr><tr><td><code>Send(key, message)</code></td><td>A request to the server.</td></tr><tr><td><code>IsRemote</code></td><td>True when the server is another PC.</td></tr></tbody></table></div>
+<h2 id="the-players">The players<a class="anchor" href="#the-players" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">foreach</span> (<span class="k">var</span> player <span class="k">in</span> <a class="t" href="../api/Game.html">Game</a>.Players.All)
+    context.<span class="f">Log</span>(<span class="s">$"{player.Name} ({player.Color}), ping {player.Ping} ms, here: {player.IsHere}"</span>);
+<a class="t" href="../api/Game.html">Game</a>.Players.Joined.<span class="f">Subscribe</span>(player =&gt; <a class="t" href="../api/Game.html">Game</a>.Texts.<span class="f">Show</span>(<span class="s">$"{player.Name} is here!"</span>));
+<a class="t" href="../api/Game.html">Game</a>.Players.ShowsLinks = <span class="k">true</span>;          <span class="c">// the other players' Links drawn where they play the same place</span></code></pre></div>
+<p><a class="codelink" href="../api/Game.html#Time"><code>Game.Time</code></a> and <a class="codelink" href="../api/Game.html#Weather"><code>Game.Weather</code></a> are the server's: the same for everyone.</p>
+<h2 id="the-rules-of-playing-together">The rules of playing together<a class="anchor" href="#the-rules-of-playing-together" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>Nothing but messages goes over the network: never a file. Each player has the game and the mods themselves.</li>
+<li>Joining needs the same game and exactly the same mods at the same versions; a difference is refused, with a
+line for each.</li>
+<li>A player speaks only for themselves; the server checks. Never trust what a player part sends: check it in the
+server part.</li>
+<li>A dedicated server loads the same mods and runs their server parts with no player of its
+own: a server part must never need <a class="codelink" href="../api/Game.html#Link"><code>Game.Link</code></a> or the screen. <code>server.IsDedicated</code> says so; <code>server.Command</code>
+adds a command to its console.</li>
+</ul>
+<h2 id="lower-down">Lower down<a class="anchor" href="#lower-down" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a class="codelink" href="../api/Game.html#Net"><code>Game.Net</code></a> is the session itself, for the mods that need more: typed messages between players, actors shared with
+their look (<a href="../api/NetSession.html">NetSession</a>), the games heard on the local network, a transport of one's own.</p>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>Test alone first: the two parts run in the same game and talk at once.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/data-files.html" rel="prev"><span>Previous</span><strong>Data files</strong></a><a class="next" href="../mod/a-complete-game.html" rel="next"><span>Next</span><strong>A complete game</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#the-two-parts">The two parts</a></li><li class="l2"><a href="#messages">Messages</a></li><li class="l2"><a href="#the-players">The players</a></li><li class="l2"><a href="#the-rules-of-playing-together">The rules of playing together</a></li><li class="l2"><a href="#lower-down">Lower down</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

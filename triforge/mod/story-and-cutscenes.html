@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story and cutscenes · Triforge</title>
+<meta name="description" content="Game.Story (GameStory) holds the main story&#x27;s rules: where it stands, how a new game file starts, what each step of it allows, and how it ends.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/story-and-cutscenes.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Story and cutscenes · Triforge">
+<meta property="og:description" content="Game.Story (GameStory) holds the main story&#x27;s rules: where it stands, how a new game file starts, what each step of it allows, and how it ends.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/story-and-cutscenes.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html" aria-current="page">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Story and cutscenes</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#where-the-story-stands">Where the story stands</a></li><li class="l2"><a href="#a-new-game-file">A new game file</a></li><li class="l2"><a href="#the-storys-rules">The story&#x27;s rules</a></li><li class="l2"><a href="#the-ending">The ending</a></li><li class="l2"><a href="#cutscenes">Cutscenes</a></li><li class="l2"><a href="#the-camera">The camera</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Story and cutscenes</h1>
+<p><a class="codelink" href="../api/Game.html#Story"><code>Game.Story</code></a> (<a href="../api/GameStory.html">GameStory</a>) holds the main story's rules: where it stands, how a new game file starts,
+what each step of it allows, and how it ends.</p>
+<h2 id="where-the-story-stands">Where the story stands<a class="anchor" href="#where-the-story-stands" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.Story.Progress &gt;= <a class="t" href="../api/StoryProgress.html">StoryProgress</a>.ZeldaRescued)
+    context.<span class="f">Log</span>(<span class="s">"Zelda is safe"</span>);
+<a class="t" href="../api/Game.html">Game</a>.Story.Progress = <a class="t" href="../api/StoryProgress.html">StoryProgress</a>.AgahnimBeaten;</code></pre></div>
+<h2 id="a-new-game-file">A new game file<a class="anchor" href="#a-new-game-file" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a class="codelink" href="../api/GameStory.html#NewFile"><code>Game.Story.NewFile</code></a> (<a href="../api/NewGameFile.html">NewGameFile</a>) is what a new file begins with.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> start = <a class="t" href="../api/Game.html">Game</a>.Story.NewFile;
+start.Hearts = <span class="n">5</span>;
+start.Rupees = <span class="n">100</span>;
+start.<span class="f">SetEquipment</span>(<a class="t" href="../api/Equipment.html">Equipment</a>.Sword, <span class="n">1</span>);
+start.<span class="f">SetEquipment</span>(<a class="t" href="../api/Equipment.html">Equipment</a>.Shield, <span class="n">1</span>);
+start.<span class="f">SetItem</span>(<a class="t" href="../api/ItemId.html">ItemId</a>.Lamp, <span class="n">1</span>);
+start.<span class="f">SetBottle</span>(<span class="n">0</span>, <a class="t" href="../api/BottleContent.html">BottleContent</a>.Fairy);
+start.Progress = <a class="t" href="../api/StoryProgress.html">StoryProgress</a>.UncleGaveSword;     <span class="c">// past the rainy night</span></code></pre></div>
+<p>A file can begin outdoors in a world of the mod (<code>StartOutdoors</code>, see <a href="../mod/the-world.html">The world</a>), or at one of the
+game's starting points.</p>
+<h2 id="the-storys-rules">The story's rules<a class="anchor" href="#the-storys-rules" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Each rule of the story (<a href="../api/StoryRule.html">StoryRule</a>) is a condition a mod may replace: when it rains, when the Master
+Sword can be pulled, when Ganon's Tower opens.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Story.<span class="f">SetRule</span>(<a class="t" href="../api/StoryRule.html">StoryRule</a>.Rain, () =&gt; <span class="k">false</span>);                              <span class="c">// never the rainy night</span>
+<a class="t" href="../api/Game.html">Game</a>.Story.<span class="f">SetRule</span>(<a class="t" href="../api/StoryRule.html">StoryRule</a>.GanonsTower, () =&gt; <a class="t" href="../api/Game.html">Game</a>.Items.Crystals.<span class="f">Count</span>(c =&gt; c.Has) &gt;= <span class="n">5</span>);
+<span class="k">bool</span> raining = <a class="t" href="../api/Game.html">Game</a>.Story.<span class="f">RuleHolds</span>(<a class="t" href="../api/StoryRule.html">StoryRule</a>.Rain);</code></pre></div>
+<p>Scenes of the story can be taken over (<code>TakeOver</code>: the game no longer plays them, the mod does) and the story's
+people hidden (<code>HideNpc</code>).</p>
+<h2 id="the-ending">The ending<a class="anchor" href="#the-ending" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Story.<span class="f">EndGame</span>();                    <span class="c">// the ending, now</span></code></pre></div>
+<p><a class="codelink" href="../api/GameStory.html#Ending"><code>Game.Story.Ending</code></a> replaces the game's ending with a screen of the mod's own
+(<a href="../mod/screens-and-menus.html">Screens and menus</a>); <a class="codelink" href="../api/GameStory.html#Credits"><code>Game.Story.Credits</code></a> changes the game's credits, scene by scene.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Story.Credits.<span class="f">SkipScene</span>(<a class="t" href="../api/CreditsScene.html">CreditsScene</a>.BugCatchingKid);
+<a class="t" href="../api/Game.html">Game</a>.Story.Credits.<span class="f">SetStaffLine</span>(<span class="n">0</span>, <span class="s">"A MOD BY ME"</span>, <a class="t" href="../api/CreditsStyle.html">CreditsStyle</a>.Big);</code></pre></div>
+<h2 id="cutscenes">Cutscenes<a class="anchor" href="#cutscenes" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A <a href="../api/Cutscene.html">Cutscene</a> is a list of steps played one after the other, Link led by the mod: walk, face, speak,
+wait, move the camera, do anything.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> done = <a class="t" href="../api/Game.html">Game</a>.Texts.<span class="f">Add</span>(<span class="s">"So this is where it was hidden..."</span>);
+<a class="t" href="../api/Game.html">Game</a>.Events.World.RoomEntered.<span class="f">Subscribe</span>(e =&gt;
+{
+    <span class="k">if</span> (e.Room.Id != <a class="t" href="../api/RoomId.html">RoomId</a>.LinksHouse || context.FileData.<span class="f">Get</span>(<span class="s">"seen"</span>, <span class="k">false</span>)) <span class="k">return</span>;
+    context.FileData.<span class="f">Set</span>(<span class="s">"seen"</span>, <span class="k">true</span>);
+    <span class="k">new</span> <a class="t" href="../api/Cutscene.html">Cutscene</a>()
+        .<span class="f">Wait</span>(<span class="n">30</span>)
+        .<span class="f">WalkBy</span>(<span class="n">0</span>, -<span class="n">32</span>)
+        .<span class="f">Face</span>(<a class="t" href="../api/Facing.html">Facing</a>.Left)
+        .<span class="f">CameraTo</span>(<a class="t" href="../api/Game.html">Game</a>.Link.X - <span class="n">96</span>, <a class="t" href="../api/Game.html">Game</a>.Link.Y, speed: <span class="n">2</span>)
+        .<span class="f">Say</span>(<span class="s">"So this is where it was hidden..."</span>)
+        .<span class="f">CameraBack</span>()
+        .<span class="f">Do</span>(() =&gt; <a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">PlayEffect</span>(<a class="t" href="../api/SoundEffect.html">SoundEffect</a>.Secret))
+        .<span class="f">Start</span>();
+});</code></pre></div>
+<p>While a cutscene runs, the player's buttons are ignored, except to read texts (<a class="codelink" href="../api/GameCutscenes.html#IsRunning"><code>Game.Cutscenes.IsRunning</code></a>).</p>
+<h2 id="the-camera">The camera<a class="anchor" href="#the-camera" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Camera.<span class="f">PanTo</span>(<a class="t" href="../api/Game.html">Game</a>.Link.X + <span class="n">128</span>, <a class="t" href="../api/Game.html">Game</a>.Link.Y, speed: <span class="n">3</span>);      <span class="c">// led by the mod</span>
+<a class="t" href="../api/Game.html">Game</a>.Events.Frame.Ended.<span class="f">Subscribe</span>(e =&gt;
+{
+    <span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.Camera.IsLed &amp;&amp; <a class="t" href="../api/Game.html">Game</a>.Camera.Arrived)
+        <a class="t" href="../api/Game.html">Game</a>.Camera.<span class="f">Follow</span>();                                      <span class="c">// back on Link</span>
+});</code></pre></div>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>Stories written as lists of commands, with switches and variables, are in
+<a href="../mod/events-with-commands.html">Events with commands</a>.</li>
+<li><a class="codelink" href="../api/GameStory.html#Reset"><code>Game.Story.Reset()</code></a> gives the game's own story back.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/items-and-the-game-file.html" rel="prev"><span>Previous</span><strong>Items and the game file</strong></a><a class="next" href="../mod/events-with-commands.html" rel="next"><span>Next</span><strong>Events with commands</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#where-the-story-stands">Where the story stands</a></li><li class="l2"><a href="#a-new-game-file">A new game file</a></li><li class="l2"><a href="#the-storys-rules">The story&#x27;s rules</a></li><li class="l2"><a href="#the-ending">The ending</a></li><li class="l2"><a href="#cutscenes">Cutscenes</a></li><li class="l2"><a href="#the-camera">The camera</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

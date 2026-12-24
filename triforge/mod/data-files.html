@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data files · Triforge</title>
+<meta name="description" content="Much of a mod can be written with no code: the .json files of its Data folder are read when the mods are loaded and applied through the API. They are read again while the game runs, each time one changes: save the file, look at the game.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/data-files.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Data files · Triforge">
+<meta property="og:description" content="Much of a mod can be written with no code: the .json files of its Data folder are read when the mods are loaded and applied through the API. They are read again while the game runs, each time one changes: save the file, look at the game.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/data-files.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html" aria-current="page">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Data files</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#what-a-file-holds">What a file holds</a></li><li class="l2"><a href="#behaviors-in-a-file">Behaviors, in a file</a></li><li class="l2"><a href="#writing-them">Writing them</a></li><li class="l2"><a href="#reloaded-as-the-game-runs">Reloaded as the game runs</a></li><li class="l2"><a href="#your-own-files">Your own files</a></li><li class="l2"><a href="#files-of-the-player">Files of the player</a></li></ul></details><h1>Data files</h1>
+<p>Much of a mod can be written with no code: the <code>.json</code> files of its <code>Data</code> folder are read when the mods are
+loaded and applied through the API. They are read again while the game runs, each time one changes: save the file,
+look at the game.</p>
+<h2 id="what-a-file-holds">What a file holds<a class="anchor" href="#what-a-file-holds" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="json"><span class="code__lang">JSON</span><pre tabindex="0"><code>{
+  <span class="p">"types"</span>: {
+    <span class="p">"Octorok"</span>: {
+      <span class="p">"health"</span>: <span class="n">12</span>,
+      <span class="p">"touchDamage"</span>: <span class="n">2</span>,
+      <span class="p">"look"</span>: { <span class="p">"image"</span>: <span class="s">"Content/slime.png"</span>, <span class="p">"frameWidth"</span>: <span class="n">16</span>, <span class="p">"frameHeight"</span>: <span class="n">16</span>, <span class="p">"frameTime"</span>: <span class="n">10</span>, <span class="p">"mirror"</span>: <span class="k">true</span> },
+      <span class="p">"behavior"</span>: { <span class="p">"chase"</span>: { <span class="p">"speed"</span>: <span class="n">16</span> } }
+    }
+  },
+  <span class="p">"enemies"</span>: {
+    <span class="p">"Slime"</span>: {
+      <span class="p">"health"</span>: <span class="n">6</span>,
+      <span class="p">"contactDamage"</span>: <span class="n">1</span>,
+      <span class="p">"look"</span>: { <span class="p">"image"</span>: <span class="s">"Content/slime.png"</span>, <span class="p">"frameWidth"</span>: <span class="n">16</span> },
+      <span class="p">"behavior"</span>: { <span class="p">"near"</span>: { <span class="p">"range"</span>: <span class="n">80</span>, <span class="p">"near"</span>: { <span class="p">"chase"</span>: { <span class="p">"speed"</span>: <span class="n">12</span> } }, <span class="p">"far"</span>: { <span class="p">"wander"</span>: { <span class="p">"speed"</span>: <span class="n">6</span> } } } }
+    }
+  },
+  <span class="p">"spawns"</span>: [
+    { <span class="p">"area"</span>: <span class="s">"LinksHouse"</span>, <span class="p">"type"</span>: <span class="s">"Slime"</span>, <span class="p">"x"</span>: <span class="n">360</span>, <span class="p">"y"</span>: <span class="n">260</span> },
+    { <span class="p">"room"</span>: <span class="s">"LinksHouse"</span>, <span class="p">"type"</span>: <span class="s">"Octorok"</span>, <span class="p">"x"</span>: <span class="n">300</span>, <span class="p">"y"</span>: <span class="n">300</span> }
+  ],
+  <span class="p">"texts"</span>: { <span class="p">"SignLostWoods"</span>: <span class="s">"Ah, [Name]!"</span> },
+  <span class="p">"engineTexts"</span>: { <span class="p">"pause.continue"</span>: <span class="s">"Back to it"</span> },
+  <span class="p">"palettes"</span>: { <span class="p">"MainSprites"</span>: { <span class="p">"3"</span>: <span class="s">"#FF0000"</span> } }
+}</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Section</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>types</code></td><td>Changes a type that exists: a sprite of the game (by its name), an ancilla, or a mod's own. <code>health</code>, <code>touchDamage</code>, <code>look</code>, <code>behavior</code>.</td></tr><tr><td><code>enemies</code></td><td>New enemies of this mod, made from the file. Give a <code>look</code>: the type draws nothing itself. With no <code>behavior</code> it stays in place.</td></tr><tr><td><code>spawns</code></td><td>Puts a type in a room or an area, by their names, each time Link comes in (<code>x</code>, <code>y</code> in the place's pixels).</td></tr><tr><td><code>texts</code></td><td>The messages of the text box, by name (<a href="../api/MessageId.html">MessageId</a>).</td></tr><tr><td><code>engineTexts</code></td><td>The engine's own texts, by key.</td></tr><tr><td><code>palettes</code></td><td>Colors of a palette, by name (<a href="../api/PaletteId.html">PaletteId</a>) then by color number.</td></tr><tr><td><code>sheets</code></td><td>A graphics sheet replaced by a picture and its colors (<code>"sprite Moldorm"</code>, <code>"background KakarikoArea1"</code>: <a href="../api/SpriteSheetId.html">SpriteSheetId</a>, <a href="../api/BackgroundSheetId.html">BackgroundSheetId</a>).</td></tr></tbody></table></div>
+<h2 id="behaviors-in-a-file">Behaviors, in a file<a class="anchor" href="#behaviors-in-a-file" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>One name with its numbers, a name alone (<code>"still"</code>), or a list of them:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Behavior</th><th scope="col">Its numbers</th></tr></thead><tbody><tr><td><code>original</code></td><td>The game's own.</td></tr><tr><td><code>still</code></td><td></td></tr><tr><td><code>chase</code>, <code>flee</code></td><td><code>speed</code></td></tr><tr><td><code>keepDistance</code></td><td><code>min</code>, <code>max</code>, <code>speed</code></td></tr><tr><td><code>wander</code></td><td><code>speed</code>, <code>radius</code>, <code>turnEvery</code></td></tr><tr><td><code>patrol</code></td><td><code>speed</code>, <code>loop</code>, <code>points</code> (a list of <code>[x, y]</code>)</td></tr><tr><td><code>shoot</code></td><td><code>type</code>, <code>every</code>, <code>speed</code>, <code>range</code></td></tr><tr><td><code>all</code></td><td><code>parts</code> (a list of behaviors)</td></tr><tr><td><code>near</code></td><td><code>range</code>, <code>near</code>, <code>far</code> (two behaviors)</td></tr></tbody></table></div>
+<p>They are the same as in code: <a href="../mod/writing-behaviors.html">Behaviors</a>.</p>
+<h2 id="writing-them">Writing them<a class="anchor" href="#writing-them" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>Comments and trailing commas are allowed.</li>
+<li>The game's things are written by their names in the API (<code>"LinksHouse"</code>, <code>"Octorok"</code>); numbers may be written in
+hexadecimal as text: <code>"0x5C"</code>.</li>
+<li>Colors are <code>"#RRGGBB"</code> or <code>"#RRGGBBAA"</code>.</li>
+<li>Pictures are paths from the mod's folder: <code>"Content/slime.png"</code>.</li>
+<li>A bad entry is written to <code>Mods/mods.log</code> with its place (<code>Data/enemies.json: enemies.Slime: why</code>) and skipped;
+the rest is applied.</li>
+</ul>
+<h2 id="reloaded-as-the-game-runs">Reloaded as the game runs<a class="anchor" href="#reloaded-as-the-game-runs" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>When a file of <code>Data</code> changes, or a picture of <code>Content</code>, what the file gave is undone and the file applied again:
+it always gives what it says now. A file deleted gives nothing. From code:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Data.Definitions.Applied.<span class="f">Subscribe</span>(e =&gt; context.<span class="f">Log</span>(<span class="s">$"{e.Path}: {e.Problems.Count} problem(s)"</span>));
+<span class="k">foreach</span> (<span class="k">string</span> file <span class="k">in</span> <a class="t" href="../api/Game.html">Game</a>.Data.Definitions.Files)
+    context.<span class="f">Log</span>(file);
+<a class="t" href="../api/Game.html">Game</a>.Data.Definitions.<span class="f">ReloadAll</span>();</code></pre></div>
+<p>In the debug mode, the inspector's Data tab lists the files and their problems (<a href="../mod/debug-tools.html">Debug tools</a>).</p>
+<h2 id="your-own-files">Your own files<a class="anchor" href="#your-own-files" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A mod reads its own files as it likes: <a class="codelink" href="../api/ModContext.html#PathOf"><code>context.PathOf("Data/levels.txt")</code></a> gives the full path of a file of the
+mod's folder.</p>
+<h2 id="files-of-the-player">Files of the player<a class="anchor" href="#files-of-the-player" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A mod asks the player for a file, or offers them one to keep, with <a href="../api/PlayerFiles.html">Game.Ui.Files</a>. On a computer the
+game shows the folders on a screen of its own, for the controller as for the mouse; on a phone the system's screen
+opens. The mod only gets the file the player chose.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Ui.Files.<span class="f">Choose</span>(<span class="s">"Choose a map"</span>, <span class="k">new</span>[] { <span class="s">".map"</span> }, (name, bytes) =&gt; context.<span class="f">Log</span>(<span class="s">$"{name}: {bytes.Length} bytes"</span>));
+<a class="t" href="../api/Game.html">Game</a>.Ui.Files.<span class="f">Keep</span>(<span class="s">"my level.map"</span>, <span class="k">new</span> <span class="k">byte</span>[] { <span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span> }, name =&gt; context.<span class="f">Log</span>(<span class="s">$"kept as {name}"</span>));</code></pre></div>
+<p>A mod that names the kinds of files it opens gets those the player opens with Triforge from outside, or drops on
+the window. The launcher offers the profiles that have the mod, starts the game, and the game gives the file:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">MapsMod</span> : <a class="t" href="../api/Mod.html">Mod</a>
+{
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Id =&gt; <span class="s">"Maps"</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Name =&gt; <span class="s">"Maps"</span>;
+    <span class="k">public</span> <span class="k">override</span> Version Version =&gt; <span class="k">new</span>(<span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>);
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Author =&gt; <span class="s">"You"</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span>[] Opens =&gt; <span class="k">new</span>[] { <span class="s">".map"</span> };
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Load</span>(<a class="t" href="../api/ModContext.html">ModContext</a> context) =&gt;
+        <a class="t" href="../api/Game.html">Game</a>.Events.Program.FileGiven.<span class="f">Subscribe</span>(e =&gt;
+        {
+            <span class="k">if</span> (e.Kind != <span class="s">".map"</span>)
+                <span class="k">return</span>;
+            e.Handled = <span class="k">true</span>;   <span class="c">// taken: the other mods leave it alone</span>
+            context.<span class="f">Log</span>(<span class="s">$"{e.Name}: {e.Bytes.Length} bytes"</span>);
+        });
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">LoadServer</span>(<a class="t" href="../api/ModServer.html">ModServer</a> server) { }
+}</code></pre></div>
+<p>Treat such a file as anything from outside: check it before using it, and say on the screen what is wrong with one that
+cannot be read. A file of more than 64 MB is not given.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/screens-and-menus.html" rel="prev"><span>Previous</span><strong>Screens and menus</strong></a><a class="next" href="../mod/multiplayer.html" rel="next"><span>Next</span><strong>Multiplayer</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#what-a-file-holds">What a file holds</a></li><li class="l2"><a href="#behaviors-in-a-file">Behaviors, in a file</a></li><li class="l2"><a href="#writing-them">Writing them</a></li><li class="l2"><a href="#reloaded-as-the-game-runs">Reloaded as the game runs</a></li><li class="l2"><a href="#your-own-files">Your own files</a></li><li class="l2"><a href="#files-of-the-player">Files of the player</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

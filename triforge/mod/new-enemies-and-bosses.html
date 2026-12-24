@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New enemies and bosses · Triforge</title>
+<meta name="description" content="A new kind of sprite is a class deriving from ModSpriteType: Update is how it acts, Draw how it looks. The game applies its own rules to it: the sword and the arrows hurt it, it is pushed back, it flashes, it dies and leaves its prize.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/new-enemies-and-bosses.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="New enemies and bosses · Triforge">
+<meta property="og:description" content="A new kind of sprite is a class deriving from ModSpriteType: Update is how it acts, Draw how it looks. The game applies its own rules to it: the sword and the arrows hurt it, it is pushed back, it flashes, it dies and leaves its prize.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/new-enemies-and-bosses.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html" aria-current="page">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">New enemies and bosses</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#a-sprite-type">A sprite type</a></li><li class="l2"><a href="#register-it-make-it-appear">Register it, make it appear</a></li><li class="l2"><a href="#what-the-type-decides">What the type decides</a></li><li class="l2"><a href="#a-boss">A boss</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>New enemies and bosses</h1>
+<p>A new kind of sprite is a class deriving from <a href="../api/ModSpriteType.html">ModSpriteType</a>: <code>Update</code> is how it acts, <code>Draw</code> how
+it looks. The game applies its own rules to it: the sword and the arrows hurt it, it is pushed back, it flashes, it
+dies and leaves its prize.</p>
+<h2 id="a-sprite-type">A sprite type<a class="anchor" href="#a-sprite-type" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">Slime</span> : <a class="t" href="../api/ModSpriteType.html">ModSpriteType</a>
+{
+    <span class="k">private</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">Mind</span> { <span class="k">public</span> <span class="k">int</span> Wait; }
+    <span class="k">private</span> <span class="k">readonly</span> <a class="t" href="../api/ModImage.html">ModImage</a> _picture;
+
+    <span class="k">public</span> <span class="f">Slime</span>(<a class="t" href="../api/ModImage.html">ModImage</a> picture) =&gt; _picture = picture;
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Id =&gt; <span class="s">"Slime"</span>;              <span class="c">// its full name is "&lt;the mod's Id&gt;.Slime"</span>
+    <span class="k">public</span> <span class="k">override</span> <span class="k">int</span> Health =&gt; <span class="n">4</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">int</span> ContactDamage =&gt; <span class="n">1</span>;
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Update</span>(<a class="t" href="../api/Sprite.html">Sprite</a> sprite)
+    {
+        sprite.<span class="f">CheckContactWithLink</span>();                  <span class="c">// Link's weapons hurt it, its touch hurts Link</span>
+        <span class="k">var</span> mind = sprite.<span class="f">Data</span>&lt;Mind&gt;();
+        <span class="k">if</span> (mind.Wait &gt; <span class="n">0</span>) { mind.Wait--; <span class="k">return</span>; }
+        sprite.<span class="f">SetVelocityToward</span>(<a class="t" href="../api/Game.html">Game</a>.Link, <span class="n">8</span>);
+        <span class="k">if</span> (!sprite.<span class="f">Step</span>())                             <span class="c">// moved, stopping at walls; false: blocked</span>
+            mind.Wait = <span class="n">30</span>;
+    }
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Draw</span>(<a class="t" href="../api/Sprite.html">Sprite</a> sprite)
+    {
+        <span class="k">int</span> frame = sprite.Age / <span class="n">12</span> % _picture.FrameCount;
+        <a class="t" href="../api/Game.html">Game</a>.Graphics.<span class="f">DrawWorld</span>(_picture, frame, sprite.X, sprite.Y);
+    }
+}</code></pre></div>
+<ul>
+<li><code>Update</code> runs each frame the sprite is active. <code>CheckContactWithLink</code> is what makes the game's rules of contact
+apply: without it, weapons go through the sprite and it never hurts Link.</li>
+<li><code>sprite.Data&lt;T&gt;()</code> is this sprite's own data. It is kept in save states.</li>
+<li><code>Draw</code> is called when the game draws its sprites. Positions are world pixels.</li>
+</ul>
+<h2 id="register-it-make-it-appear">Register it, make it appear<a class="anchor" href="#register-it-make-it-appear" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> slime = context.<span class="f">RegisterSprite</span>(<span class="k">new</span> <span class="f">Slime</span>(context.<span class="f">LoadImage</span>(<span class="s">"Content/slime.png"</span>, <span class="n">16</span>, <span class="n">16</span>)));
+
+<span class="c">// one beside Link, now</span>
+slime.<span class="f">Spawn</span>(<a class="t" href="../api/Game.html">Game</a>.Link.X + <span class="n">32</span>, <a class="t" href="../api/Game.html">Game</a>.Link.Y);
+
+<span class="c">// placed in a room of the game: it appears each time the room loads</span>
+<a class="t" href="../api/Game.html">Game</a>.World.Rooms[<a class="t" href="../api/RoomId.html">RoomId</a>.LinksHouse].<span class="f">Change</span>(room =&gt; room.ModSprites.<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/RoomModSprite.html">RoomModSprite</a>(slime, <span class="n">12</span>, <span class="n">20</span>)));
+
+<span class="c">// placed in an area of the overworld</span>
+<a class="t" href="../api/Game.html">Game</a>.World.Areas[<a class="t" href="../api/AreaId.html">AreaId</a>.LinksHouse].<span class="f">AddSprite</span>(<span class="n">20</span>, <span class="n">30</span>, slime);</code></pre></div>
+<p>A registered type is also in <a class="codelink" href="../api/Game.html#ModTypes"><code>Game.ModTypes</code></a> under its full name, with the events and the members of every type
+(<a href="../mod/actors.html">Actors</a>): <code>Game.ModTypes["MyMod.Slime"].Died</code>.</p>
+<h2 id="what-the-type-decides">What the type decides<a class="anchor" href="#what-the-type-decides" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">Member</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>Health</code>, <code>ContactDamage</code></td><td>Its hit points, and the damage of its touch.</td></tr><tr><td><a class="codelink" href="../api/HitBoxShape.html"><code>HitBoxShape</code></a></td><td>Its body, one of the game's shapes.</td></tr><tr><td><code>RulesFrom</code></td><td>A sprite of the game whose rules it takes (what hurts it, how it dies).</td></tr><tr><td><code>Untouchable</code></td><td>Nothing touches it (a decoration).</td></tr><tr><td><code>StaysOffScreen</code></td><td>It keeps acting off the screen.</td></tr><tr><td><code>OnSpawn(sprite)</code></td><td>Called as each one appears: set it up, or remove it at once.</td></tr></tbody></table></div>
+<h2 id="a-boss">A boss<a class="anchor" href="#a-boss" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A boss is a sprite type that ends as the game's bosses do: the explosions, then the heart container.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">Golem</span> : <a class="t" href="../api/ModSpriteType.html">ModSpriteType</a>
+{
+    <span class="k">private</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">Fight</span> { <span class="k">public</span> <span class="k">bool</span> Over; }
+    <span class="k">private</span> <span class="k">readonly</span> <a class="t" href="../api/ModImage.html">ModImage</a> _picture;
+
+    <span class="k">public</span> <span class="f">Golem</span>(<a class="t" href="../api/ModImage.html">ModImage</a> picture) =&gt; _picture = picture;
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Id =&gt; <span class="s">"Golem"</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">int</span> Health =&gt; <span class="n">40</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">int</span> ContactDamage =&gt; <span class="n">2</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">bool</span> StaysOffScreen =&gt; <span class="k">true</span>;
+
+    <span class="k">public</span> <span class="k">event</span> Action Beaten;
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Update</span>(<a class="t" href="../api/Sprite.html">Sprite</a> sprite)
+    {
+        <span class="k">var</span> fight = sprite.<span class="f">Data</span>&lt;Fight&gt;();
+        <span class="k">if</span> (fight.Over) <span class="k">return</span>;
+        sprite.<span class="f">CheckContactWithLink</span>();
+        <span class="k">if</span> (sprite.Health &lt;= <span class="n">8</span>)                        <span class="c">// nearly out of health: it ends as a boss</span>
+        {
+            fight.Over = <span class="k">true</span>;
+            <a class="t" href="../api/Game.html">Game</a>.Effects.<span class="f">DefeatBoss</span>(sprite, heartContainer: <span class="k">true</span>, died: () =&gt; Beaten?.<span class="f">Invoke</span>());
+            <span class="k">return</span>;
+        }
+        sprite.<span class="f">SetVelocityToward</span>(<a class="t" href="../api/Game.html">Game</a>.Link, <span class="n">6</span>);
+        sprite.<span class="f">Step</span>();
+    }
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Draw</span>(<a class="t" href="../api/Sprite.html">Sprite</a> sprite) =&gt; <a class="t" href="../api/Game.html">Game</a>.Graphics.<span class="f">DrawWorld</span>(_picture, <span class="n">0</span>, sprite.X - <span class="n">8</span>, sprite.Y - <span class="n">16</span>);
+}</code></pre></div>
+<p>The Warden of Small Quest is a complete boss with a weakness (<code>mods/SmallQuest/Warden.cs</code> in the repository,
+explained in <a href="../mod/a-complete-game.html">A complete game</a>).</p>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>The console had 16 sprite slots. Mods' sprites have slots beyond them: <a class="codelink" href="../api/ActorQuery.html#MaxModSprites"><code>Game.Actors.MaxModSprites</code></a>.</li>
+<li>A sprite type that throws is removed, the error written to <code>Mods/mods.log</code>.</li>
+<li>To change a sprite of the game rather than make a new one, put a <a href="../mod/writing-behaviors.html">behavior</a> or a
+<a href="../mod/graphics.html">look</a> on its type.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/writing-behaviors.html" rel="prev"><span>Previous</span><strong>Behaviors</strong></a><a class="next" href="../mod/texts.html" rel="next"><span>Next</span><strong>Texts</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#a-sprite-type">A sprite type</a></li><li class="l2"><a href="#register-it-make-it-appear">Register it, make it appear</a></li><li class="l2"><a href="#what-the-type-decides">What the type decides</a></li><li class="l2"><a href="#a-boss">A boss</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

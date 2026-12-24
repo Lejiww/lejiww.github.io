@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publishing a mod · Triforge</title>
+<meta name="description" content="A mod is shared as one file, a .tfmod. There are two ways to give it to players:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/publishing-a-mod.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Publishing a mod · Triforge">
+<meta property="og:description" content="A mod is shared as one file, a .tfmod. There are two ways to give it to players:">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/publishing-a-mod.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html" aria-current="page">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Publishing a mod</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#what-a-mod-says-about-itself">What a mod says about itself</a></li><li class="l2"><a href="#what-players-see-of-it">What players see of it</a></li><li class="l2"><a href="#making-the-file">Making the file</a></li><li class="l2"><a href="#what-is-in-a-tfmod">What is in a .tfmod</a></li><li class="l2"><a href="#the-catalogue">The catalogue</a></li><li class="l2"><a href="#publishing-to-the-catalogue">Publishing to the catalogue</a></li><li class="l3"><a href="#1-make-the-tfmod">1. Make the .tfmod</a></li><li class="l3"><a href="#2-check-it-optional">2. Check it (optional)</a></li><li class="l3"><a href="#3-upload-it-in-a-pull-request">3. Upload it in a pull request</a></li><li class="l3"><a href="#4-read-what-the-check-says">4. Read what the check says</a></li><li class="l3"><a href="#5-merged-the-mod-is-listed">5. Merged: the mod is listed</a></li><li class="l2"><a href="#publishing-an-update">Publishing an update</a></li><li class="l2"><a href="#sharing-a-mod-outside-the-catalogue">Sharing a mod outside the catalogue</a></li><li class="l2"><a href="#playing-together">Playing together</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Publishing a mod</h1>
+<p>A mod is shared as <strong>one file</strong>, a <code>.tfmod</code>. There are two ways to give it to players:</p>
+<ul>
+<li><strong>the catalogue</strong>: the mod is listed in the launcher's Browse page, and the launcher downloads, checks and installs
+it for the player;</li>
+<li><strong>the file itself</strong>: you give the <code>.tfmod</code> to the players, who add it in the launcher.</li>
+</ul>
+<p>This page goes from the mod's project to a published version, then to its updates.</p>
+<h2 id="what-a-mod-says-about-itself">What a mod says about itself<a class="anchor" href="#what-a-mod-says-about-itself" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>In its class:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Property</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>Id</code></td><td>Its internal name: letters, digits and <code>_</code>, starting with a letter, 64 characters at most. Never change it once published: saved data, other mods and the catalogue use it.</td></tr><tr><td><code>Name</code></td><td>The name players see.</td></tr><tr><td><code>Version</code></td><td>Major, minor, fix.</td></tr><tr><td><code>Author</code>, <code>Description</code>, <code>Website</code></td><td>Shown on the mod's page.</td></tr><tr><td><code>Dependencies</code></td><td>The mods it needs, loaded before it: an id (<code>"ExtendedPlus"</code>), or an id and the oldest version that suits (<code>"ExtendedPlus&gt;=1.2"</code>).</td></tr></tbody></table></div>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">WinterMod</span> : <a class="t" href="../api/Mod.html">Mod</a>
+{
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Id =&gt; <span class="s">"Winter"</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Name =&gt; <span class="s">"Winter"</span>;
+    <span class="k">public</span> <span class="k">override</span> Version Version =&gt; <span class="k">new</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="n">0</span>);
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Author =&gt; <span class="s">"Me"</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Description =&gt; <span class="s">"Snow over the whole world."</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Website =&gt; <span class="s">"https://example.org/winter"</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span>[] Dependencies =&gt; <span class="k">new</span>[] { <span class="s">"Seasons&gt;=2.0"</span> };
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">LoadServer</span>(<a class="t" href="../api/ModServer.html">ModServer</a> server) { }
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Load</span>(<a class="t" href="../api/ModContext.html">ModContext</a> context) { }
+}</code></pre></div>
+<p>The version of the modding API the mod is made for is not written anywhere by hand: it is the version of the API the
+mod was built with. <a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a> says which games then load the mod.</p>
+<p>Some ids are kept and cannot be used: <code>Triforge</code>, <code>MapEvents</code>, and the names Windows keeps for its devices (<code>CON</code>,
+<code>PRN</code>, <code>AUX</code>, <code>NUL</code>, <code>COM1</code> to <code>COM9</code>, <code>LPT1</code> to <code>LPT9</code>).</p>
+<h2 id="what-players-see-of-it">What players see of it<a class="anchor" href="#what-players-see-of-it" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The project's <code>Package</code> folder holds what players see of the mod beside its name and description: <code>icon.png</code>
+(square, 256 x 256 is good), <code>banner.png</code> (wide, about 3.5 : 1, 800 pixels wide or more), <code>screenshots/</code>, and
+<code>package.json</code> (its website, license, tags and what changed in this version). The publish panel of Visual Studio
+(right click on the project, <strong>Publish</strong>) sets all of them.</p>
+<h2 id="making-the-file">Making the file<a class="anchor" href="#making-the-file" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>In Visual Studio: <strong>Publish</strong>, then the panel's <strong>Compile</strong>, which asks where to save the file. In a terminal, from
+the mod's folder:</p>
+<div class="code" data-lang="text"><pre tabindex="0"><code>dotnet publish -p:PublishProfile=Triforge</code></pre></div>
+<p>The mod is built in Release and checked, and the file is written in the project's <code>.triforge\Packages</code> folder as
+<code>&lt;Id&gt;-&lt;Version&gt;.tfmod</code> (<code>Winter-1.2.0.tfmod</code>). The mod is read as the game reads it: if the file is made, the game
+will take the mod.</p>
+<h2 id="what-is-in-a-tfmod">What is in a <code>.tfmod</code><a class="anchor" href="#what-is-in-a-tfmod" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A zip archive: the mod's library, its <code>Content</code> and <code>Data</code>, its pictures, and <code>mod.json</code>, written by the build
+from the mod's code and its <code>Package</code> folder, never by hand. <code>mod.json</code> holds the mod's id, name, version, the
+modding API it was built with, its dependencies, and a SHA-256 of every file of the package: a file damaged or changed
+is refused by the game, and nothing is installed.</p>
+<p><strong>A mod never holds anything of the original game</strong>: no ROM, no game data, no graphics, music or texts taken out of
+it. Each player brings their own game; a mod changes it through the API. Every build warns (<code>warning TFGAME</code>) for
+each ROM or game data file found in the mod, and the package refuses them. The check knows those files, not a
+picture or a sound taken out of the game and converted: that stays the author's responsibility.</p>
+<h2 id="the-catalogue">The catalogue<a class="anchor" href="#the-catalogue" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The catalogue is the list of mods the launcher's <strong>Browse</strong> page shows. It is a GitHub repository,
+<a href="https://github.com/Lejiww/Triforge-mods" class="ext" rel="noopener">Lejiww/Triforge-mods</a>.</p>
+<ul>
+<li><strong>An author sends the <code>.tfmod</code>, nothing else</strong>: a pull request that adds the file to the repository's <code>incoming/</code>
+folder. Everything players see (name, author, description, pictures, version, API, the mods it needs) is read from
+inside the file: there is no form to fill in, no address, no SHA-256 to compute.</li>
+<li><strong>A check runs on every pull request</strong> (below). Nothing of a package is ever run by it.</li>
+<li><strong>Merging is the moderation.</strong> Once the pull request is merged, the catalogue publishes the package by itself: it
+becomes a release of the catalogue's repository, at an address that never changes, and the mod's page in the
+catalogue is written from it.</li>
+<li><strong>An id belongs to its first author</strong>: the GitHub account that first publishes an id is the only one to publish its
+later versions.</li>
+<li><strong>A published version is never replaced.</strong> A fix is a new version, with a new number. Every version stays listed,
+because players who play together need exactly the same versions of the same mods.</li>
+</ul>
+<p>What the launcher does for a player: it reads the catalogue, downloads the <code>.tfmod</code>, computes its SHA-256, refuses
+the file if it is not the one the catalogue names, then installs it.</p>
+<blockquote class="callout callout--note"><p><strong>Note:</strong> Being listed says where a file comes from and that it is the file its author published. It does not mean
+the mod's code was reviewed. A mod is a program that runs on the player's computer.</p></blockquote>
+<h2 id="publishing-to-the-catalogue">Publishing to the catalogue<a class="anchor" href="#publishing-to-the-catalogue" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<blockquote class="callout callout--warning"><p><strong>Warning:</strong> <strong>No copyrighted content is accepted.</strong> No ROM, nothing taken out of the game or of another game, no commercial
+music, no file you have no right to share, even changed. A package that holds any is refused, and a mod found to hold any is
+taken out of the catalogue. Work by others is accepted only under a license that allows it, with its author, source and license in a
+<code>CREDITS.txt</code> of the package. The full list is in the catalogue's
+<a href="https://github.com/Lejiww/Triforge-mods/blob/main/CONTRIBUTING.md" class="ext" rel="noopener">CONTRIBUTING.md</a>.</p></blockquote>
+<p>You need a GitHub account, nothing else.</p>
+<h3 id="1-make-the-tfmod">1. Make the <code>.tfmod</code><a class="anchor" href="#1-make-the-tfmod" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Fill in what players read: <code>Name</code>, <code>Version</code>, <code>Author</code>, <code>Description</code>, <code>Website</code> in the mod's code; the icon, the
+banner, the screenshots, the license, the tags and what changed in its <code>Package</code> folder (see
+<a href="#what-players-see-of-it">What players see of it</a>). Then run the mod's <strong>Publish</strong> (<a href="#making-the-file">Making the file</a>).
+The catalogue asks for a name, an author, a description and a license.</p>
+<h3 id="2-check-it-optional">2. Check it (optional)<a class="anchor" href="#2-check-it-optional" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>With Python 3, from a copy of <a href="https://github.com/Lejiww/Triforge-mods" class="ext" rel="noopener">Lejiww/Triforge-mods</a>:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>python tools/validate.py path/to/Winter-1.2.0.tfmod</code></pre></div>
+<p>It runs the pull request's checks and says what is wrong in plain words.</p>
+<h3 id="3-upload-it-in-a-pull-request">3. Upload it in a pull request<a class="anchor" href="#3-upload-it-in-a-pull-request" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>On GitHub, in <a href="https://github.com/Lejiww/Triforge-mods" class="ext" rel="noopener">Lejiww/Triforge-mods</a>:</p>
+<ol>
+<li>open the <code>incoming</code> folder, then <strong>Add file</strong> &gt; <strong>Upload files</strong>;</li>
+<li>drop your <code>.tfmod</code>;</li>
+<li>choose <strong>Create a new branch for this commit and start a pull request</strong>, then <strong>Propose changes</strong> and
+<strong>Create pull request</strong>.</li>
+</ol>
+<p>A pull request may hold several packages, and nothing else.</p>
+<h3 id="4-read-what-the-check-says">4. Read what the check says<a class="anchor" href="#4-read-what-the-check-says" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>The check runs by itself on the pull request and says what it refuses:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">What</th><th scope="col">The rule</th></tr></thead><tbody><tr><td>The pull request</td><td>It only adds <code>.tfmod</code> files to <code>incoming/</code>.</td></tr><tr><td>The package</td><td>A <code>.tfmod</code> made by Publish: every file its <code>mod.json</code> lists is in it with the SHA-256 it gives, and no other; 95 MB at most.</td></tr><tr><td>What it says of itself</td><td>An id, a version, an API, a name, an author, a description and a license; <code>https</code> website.</td></tr><tr><td>Its pictures</td><td>In the package, PNG, JPEG, WebP or GIF, 4 MB each at most.</td></tr><tr><td>The game</td><td>No ROM and no game data in it, whatever their names. The rest is looked at before the merge.</td></tr><tr><td>The id</td><td>Well formed, not reserved, and yours (or new).</td></tr><tr><td>The version</td><td>Not published yet.</td></tr></tbody></table></div>
+<p>The package is opened and read, never run. Correct what the check names, build the package again, and upload it to
+the same pull request (delete the old file from it).</p>
+<h3 id="5-merged-the-mod-is-listed">5. Merged: the mod is listed<a class="anchor" href="#5-merged-the-mod-is-listed" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Once the pull request is merged, the mod appears in every launcher's Browse page within a few minutes.</p>
+<h2 id="publishing-an-update">Publishing an update<a class="anchor" href="#publishing-an-update" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ol>
+<li>Raise the mod's <code>Version</code>, update what changed, and make the new <code>.tfmod</code>.</li>
+<li>Upload it in a new pull request, as the first time.</li>
+</ol>
+<p>The mod's page in the catalogue (name, description, pictures, tags) is the newest version's. A mistake in a published
+version is corrected the same way: a new version. The older one stays listed, so that players who agreed on it can
+still play together.</p>
+<p>On the player's side only the version counts. When a newer version is installed over an older one, files that are
+gone are removed, and the mod's settings and the files it wrote are kept.</p>
+<p>Game files saved with an older version are loaded by the new one: <a class="codelink" href="../api/ModFileData.html#SavedVersion"><code>context.FileData.SavedVersion</code></a> says which
+version last saved the file, to bring old data up to date.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">if</span> (context.FileData.SavedVersion <span class="k">is</span> <span class="k">string</span> saved &amp;&amp; <span class="k">new</span> <span class="f">Version</span>(saved) &lt; <span class="k">new</span> <span class="f">Version</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="n">0</span>))
+    context.FileData.<span class="f">Set</span>(<span class="s">"snowDepth"</span>, <span class="n">0</span>);</code></pre></div>
+<h2 id="sharing-a-mod-outside-the-catalogue">Sharing a mod outside the catalogue<a class="anchor" href="#sharing-a-mod-outside-the-catalogue" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The <code>.tfmod</code> is enough. Give the file itself (your own page, a download link); the player adds it in the
+launcher's <strong>My mods</strong> page, or drops it on the launcher's window, then installs it into the profiles they choose.</p>
+<p>The launcher marks such a mod <strong>Not from the catalogue</strong> and asks the player to confirm before it installs it: no
+index says who published that file. A <code>.tfmod</code> that is byte for byte a version listed in the catalogue is recognised
+as that version, wherever the player got it.</p>
+<h2 id="playing-together">Playing together<a class="anchor" href="#playing-together" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Players joining a game must have the same mods at the same versions as the server. Say which version a server
+runs where you share the mod. In the catalogue every version stays available; outside it, keep the older files
+available yourself.</p>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>One mod per file.</li>
+<li>The mod's <code>.triforge</code> folder is the kit's own copy of the game: never share it.</li>
+<li>A mod that references the game's own libraries under the API (<code>Triforge.Game</code>, <code>Triforge.Engine</code>, <code>Triforge</code>) is
+refused as a package: a mod goes through <code>Triforge.Api</code> and <code>Triforge.Presentation</code> only.</li>
+<li><a href="../mod/rules-and-limits.html">Rules and limits</a> lists what every mod must respect.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/debug-tools.html" rel="prev"><span>Previous</span><strong>Debug tools</strong></a><a class="next" href="../mod/compatibility-and-versioning.html" rel="next"><span>Next</span><strong>Compatibility and versioning</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#what-a-mod-says-about-itself">What a mod says about itself</a></li><li class="l2"><a href="#what-players-see-of-it">What players see of it</a></li><li class="l2"><a href="#making-the-file">Making the file</a></li><li class="l2"><a href="#what-is-in-a-tfmod">What is in a .tfmod</a></li><li class="l2"><a href="#the-catalogue">The catalogue</a></li><li class="l2"><a href="#publishing-to-the-catalogue">Publishing to the catalogue</a></li><li class="l3"><a href="#1-make-the-tfmod">1. Make the .tfmod</a></li><li class="l3"><a href="#2-check-it-optional">2. Check it (optional)</a></li><li class="l3"><a href="#3-upload-it-in-a-pull-request">3. Upload it in a pull request</a></li><li class="l3"><a href="#4-read-what-the-check-says">4. Read what the check says</a></li><li class="l3"><a href="#5-merged-the-mod-is-listed">5. Merged: the mod is listed</a></li><li class="l2"><a href="#publishing-an-update">Publishing an update</a></li><li class="l2"><a href="#sharing-a-mod-outside-the-catalogue">Sharing a mod outside the catalogue</a></li><li class="l2"><a href="#playing-together">Playing together</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

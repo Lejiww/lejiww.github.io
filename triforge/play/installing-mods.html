@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing and updating mods · Triforge</title>
+<meta name="description" content="A mod is a program that changes or adds to the game. It comes as one file ending in .tfmod. No mod comes with Triforge.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/play/installing-mods.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Installing and updating mods · Triforge">
+<meta property="og:description" content="A mod is a program that changes or adds to the game. It comes as one file ending in .tfmod. No mod comes with Triforge.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/play/installing-mods.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html" aria-current="true">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../play/index.html">Player guide</a></li></ul><h2>Getting started</h2><ul><li><a href="../play/installing.html">Installing</a></li><li><a href="../play/first-start-and-your-rom.html">First start and your ROM</a></li><li><a href="../play/supported-game-versions.html">Supported game versions</a></li></ul><h2>The launcher</h2><ul><li><a href="../play/profiles.html">Profiles</a></li><li><a href="../play/game-data.html">Game data</a></li><li><a href="../play/installing-mods.html" aria-current="page">Installing and updating mods</a></li><li><a href="../play/saves-and-backups.html">Saves and backups</a></li><li><a href="../play/achievements.html">Achievements</a></li></ul><h2>The game</h2><ul><li><a href="../play/game-options.html">Game options</a></li><li><a href="../play/controls.html">Controls</a></li></ul><h2>Playing together</h2><ul><li><a href="../play/playing-online.html">Playing online</a></li><li><a href="../play/dedicated-server.html">Dedicated server</a></li></ul><h2>Help</h2><ul><li><a href="../play/troubleshooting.html">Troubleshooting</a></li><li><a href="../play/faq.html">FAQ</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../play/index.html">Play</a></li><li aria-current="page">Installing and updating mods</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#my-mods">My mods</a></li><li class="l2"><a href="#adding-a-tfmod">Adding a .tfmod</a></li><li class="l2"><a href="#installing-a-mod-into-profiles">Installing a mod into profiles</a></li><li class="l2"><a href="#mods-that-need-other-mods">Mods that need other mods</a></li><li class="l2"><a href="#a-mods-page">A mod&#x27;s page</a></li><li class="l2"><a href="#a-profiles-mods">A profile&#x27;s mods</a></li><li class="l2"><a href="#updating-a-mod">Updating a mod</a></li><li class="l2"><a href="#removing-a-mod">Removing a mod</a></li><li class="l2"><a href="#files-a-mod-opens">Files a mod opens</a></li><li class="l2"><a href="#a-mods-settings">A mod&#x27;s settings</a></li><li class="l2"><a href="#mods-and-playing-online">Mods and playing online</a></li><li class="l2"><a href="#the-catalogue-browse">The catalogue (Browse)</a></li></ul></details><h1>Installing and updating mods</h1>
+<p>A mod is a program that changes or adds to the game. It comes as one file ending in <code>.tfmod</code>. No mod comes with
+Triforge.</p>
+<p>Mods are handled in the launcher only, in two steps:</p>
+<ol>
+<li>The <code>.tfmod</code> is added to the <strong>library</strong>, the launcher's own store of mods (<code>LauncherData\library\</code>). The <strong>My
+mods</strong> page shows it.</li>
+<li>From the library, the mod is installed into the profiles you choose. A profile is a separate way of playing with
+its own mods and saves (see <a href="../play/profiles.html">Profiles</a>), so the same mod can be in one profile and not in another.</li>
+</ol>
+<blockquote class="callout callout--warning"><p><strong>Warning:</strong> A mod is a program that runs on your computer with the game. Install mods from authors you trust.</p></blockquote>
+<h2 id="my-mods">My mods<a class="anchor" href="#my-mods" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The <strong>My mods</strong> page (menu on the left) lists every mod on this computer: those of the library, and those a profile
+has.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">On the page</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Search…</strong></td><td>Filters by name, author, tag or description.</td></tr><tr><td><strong>+ Add a .tfmod</strong></td><td>Adds mod files to the library.</td></tr><tr><td><strong>All</strong>, <strong>Updates</strong></td><td>Shows every mod, or only those for which a profile has an older version than the library.</td></tr><tr><td>A mod's line</td><td>Its icon, name, version, author and description. Clicking it opens the mod's page.</td></tr><tr><td>The profile names on a line</td><td>The profiles that have the mod. "↑" marks a profile with an older version than the library's; "· off" one where the mod is turned off.</td></tr><tr><td><strong>Install…</strong></td><td>Installs the library's mod into profiles.</td></tr></tbody></table></div>
+<h2 id="adding-a-tfmod">Adding a .tfmod<a class="anchor" href="#adding-a-tfmod" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Either:</p>
+<ul>
+<li>press <strong>+ Add a .tfmod</strong> in My mods and choose one or several files; or</li>
+<li>drop <code>.tfmod</code> files anywhere on the launcher's window.</li>
+</ul>
+<p>The launcher answers "✓ Added:" with the mod's name and version, and the version the library had before when it was
+another one. A file that cannot be added is named with the reason:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">The launcher says</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>"Only .tfmod files can be added."</td><td>The dropped files are not mods.</td></tr><tr><td>"this is not a Triforge mod (no mod.json in it)"</td><td>The file ends in <code>.tfmod</code> but is not a mod package.</td></tr><tr><td>"its mod.json gives no id or no version"</td><td>The package is not complete.</td></tr></tbody></table></div>
+<p>Adding a mod to the library installs it nowhere yet.</p>
+<h2 id="installing-a-mod-into-profiles">Installing a mod into profiles<a class="anchor" href="#installing-a-mod-into-profiles" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ol>
+<li>In My mods, or on the mod's page, press <strong>Install…</strong>.</li>
+<li>The question "In which profiles?" lists every profile. Tick those that get the mod.</li>
+<li>Press <strong>Install in N profiles</strong>.</li>
+</ol>
+<p>What the list shows beside a profile:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Mark</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>"Already in it"</td><td>The profile has this version, turned on. It stays ticked and cannot be changed here.</td></tr><tr><td>"Update 1.0.0 → 1.1.0"</td><td>The profile has an older version; installing updates it.</td></tr><tr><td>"Off: turned on"</td><td>The profile has the mod turned off; installing turns it on.</td></tr></tbody></table></div>
+<p>The last line, <strong>A new profile</strong>, makes a profile named after the mod and installs the mod into it.</p>
+<p>The game itself installs the mod into each profile, at once and without opening a window. It checks every file of
+the package against the SHA-256 the package lists for it, and refuses a package that is damaged or was changed. The
+launcher then says "installed in" with the profiles' names, or lists the problems, profile by profile. The answers
+to a refused mod are in <a href="../play/troubleshooting.html#a-mod-does-not-install">Troubleshooting</a>.</p>
+<h2 id="mods-that-need-other-mods">Mods that need other mods<a class="anchor" href="#mods-that-need-other-mods" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A mod may need other mods, each from a least version. The mod's page lists them under <strong>Needs</strong>, marked "(missing)"
+when the library does not have them.</p>
+<ul>
+<li>When the library has a needed mod, installing the mod installs the needed one into the same profiles first.</li>
+<li>When it does not, the launcher says so: "needs … which the library does not have." Add the needed mod's <code>.tfmod</code>
+to the library, then install again. Without it, the game refuses to load the mod.</li>
+</ul>
+<p>The game loads a mod after the mods it needs. The order is not set by hand.</p>
+<h2 id="a-mods-page">A mod's page<a class="anchor" href="#a-mods-page" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Clicking a mod opens its page: its banner, icon, name, author, version and tags, and two tabs.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">On the page</th><th scope="col">What it shows</th></tr></thead><tbody><tr><td><strong>Overview</strong></td><td>The mod's description and its pictures. A picture opens larger when clicked.</td></tr><tr><td><strong>Changes</strong></td><td>The author's notes about its versions.</td></tr><tr><td><strong>About</strong></td><td>Its version, the mods it needs, its website.</td></tr><tr><td><strong>⤓ Install…</strong></td><td>The install question.</td></tr><tr><td><strong>Remove from the library…</strong></td><td>Takes the mod out of the library.</td></tr></tbody></table></div>
+<h2 id="a-profiles-mods">A profile's mods<a class="anchor" href="#a-profiles-mods" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A profile's page has a <strong>Mods</strong> tab listing the mods of that profile.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">On a mod's line</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>The switch</td><td>Turns the mod off or on. A mod turned off stays in the profile with its files and settings; the game does not load it.</td></tr><tr><td><strong>Update</strong></td><td>Shown when the library has a newer version: brings the profile's mod to it.</td></tr><tr><td>The eye</td><td>Opens the mod's page.</td></tr><tr><td>The bin</td><td>Removes the mod from this profile, after "It leaves this profile."</td></tr></tbody></table></div>
+<p>Above the list: a search box, <strong>Update all (N)</strong> when N mods can be updated, and <strong>+ Add mods</strong>, which opens My
+mods.</p>
+<p>The profile's mods cannot be changed while the game runs: "Close the game before changing its files."</p>
+<p>A profile with no mod plays the original game.</p>
+<h2 id="updating-a-mod">Updating a mod<a class="anchor" href="#updating-a-mod" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A mod is updated from a newer <code>.tfmod</code>:</p>
+<ol>
+<li>Add the newer <code>.tfmod</code> to the library (<a href="#adding-a-tfmod">Adding a .tfmod</a>). My mods then counts the mod under
+<strong>Updates</strong>, and each profile having the older version is marked.</li>
+<li>Update it where you want it:
+<ul>
+<li>in a profile's <strong>Mods</strong> tab, press <strong>Update</strong> on its line, or <strong>Update all (N)</strong>; or</li>
+<li>press <strong>Install…</strong> and tick the profiles marked "Update".</li>
+</ul></li>
+</ol>
+<p>The mod's settings in that profile are kept.</p>
+<p>A profile is never updated by itself: adding a newer version to the library changes no profile until you update it
+there.</p>
+<h2 id="removing-a-mod">Removing a mod<a class="anchor" href="#removing-a-mod" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><strong>From a profile</strong>: the bin on its line in the profile's <strong>Mods</strong> tab. The other profiles and the library keep it.</li>
+<li><strong>From the library</strong>: <strong>Remove from the library…</strong> on the mod's page. "The profiles that have it keep it."</li>
+</ul>
+<p>Either way the files are moved to the launcher's removed things, not erased: see
+<a href="../play/profiles.html#removed-things">Removed things</a>.</p>
+<h2 id="files-a-mod-opens">Files a mod opens<a class="anchor" href="#files-a-mod-opens" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Some mods open files of their own: a seed or settings for a randomizer, for example. Give such a file to the launcher in
+one of these ways:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">System</th><th scope="col">How</th></tr></thead><tbody><tr><td>Every system</td><td>Drop the file on the launcher's window, or on the game's window while you play.</td></tr><tr><td>Windows</td><td>Right-click the file, <strong>Open with</strong>, then Triforge. Triforge is offered there but stays the program of <code>.tfmod</code> files only.</td></tr><tr><td>Linux (Flatpak)</td><td>Open the file with Triforge from the file manager.</td></tr><tr><td>Android</td><td>In another app, <strong>Open with</strong> or <strong>Share</strong>, then Triforge.</td></tr></tbody></table></div>
+<p>The launcher answers "Open … ?" and names the profile that will play. When several profiles have a mod for the file, it
+asks which one. The game then starts and the mod shows the file. If that profile is already being played, the game takes
+the file at once.</p>
+<p>"No profile opens …" means that none of your profiles has a mod for this kind of file: add the mod it was made for, then
+open the file again.</p>
+<p>Two kinds are for the launcher itself: a <code>.tfmod</code> is added to the library, and your ROM of the game is added to the
+<a href="../play/game-data.html">game data</a>.</p>
+<h2 id="a-mods-settings">A mod's settings<a class="anchor" href="#a-mods-settings" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A mod's own settings are in the game, not in the launcher: the <strong>MODS</strong> tab of the game's options lists the mods of
+the profile being played, and opens each mod's settings. See <a href="../play/game-options.html">Game options</a>.</p>
+<h2 id="mods-and-playing-online">Mods and playing online<a class="anchor" href="#mods-and-playing-online" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Joining a game needs the same game and exactly the same mods at the same versions as its host; a difference is
+refused. Before playing with others, install the same versions of the same mods into the profile you play with. See
+<a href="../play/playing-online.html">Playing online</a>.</p>
+<h2 id="the-catalogue-browse">The catalogue (Browse)<a class="anchor" href="#the-catalogue-browse" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The catalogue is the list of published mods that the launcher's <strong>Browse</strong> page shows.</p>
+<ul>
+<li><strong>Where it is.</strong> The Browse page reads the GitHub repository <code>Lejiww/Triforge-mods</code>, which keeps every published
+version of every mod. Authors send their mods there (<a href="../mod/publishing-a-mod.html">Publishing a mod</a>).</li>
+<li><strong>Installing from it.</strong> The launcher downloads the mod's <code>.tfmod</code>, checks its SHA-256 against the one the index
+lists, and installs it. A file whose SHA-256 differs is not installed.</li>
+<li><strong>Versions.</strong> A published version is never replaced, and the older versions stay listed. Playing online needs
+exactly the same versions on every player's computer, so an older version can still be installed.</li>
+<li><strong>What "listed" means.</strong> A mod being listed does not mean its code was reviewed. A mod is a program that runs on
+your computer: install mods from authors you trust.</li>
+<li><strong>Mods from elsewhere.</strong> A <code>.tfmod</code> obtained outside the catalogue can still be added by hand
+(<a href="#adding-a-tfmod">Adding a .tfmod</a>). The launcher then asks you to confirm a mod that is "not from the
+catalogue".</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../play/game-data.html" rel="prev"><span>Previous</span><strong>Game data</strong></a><a class="next" href="../play/saves-and-backups.html" rel="next"><span>Next</span><strong>Saves and backups</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#my-mods">My mods</a></li><li class="l2"><a href="#adding-a-tfmod">Adding a .tfmod</a></li><li class="l2"><a href="#installing-a-mod-into-profiles">Installing a mod into profiles</a></li><li class="l2"><a href="#mods-that-need-other-mods">Mods that need other mods</a></li><li class="l2"><a href="#a-mods-page">A mod&#x27;s page</a></li><li class="l2"><a href="#a-profiles-mods">A profile&#x27;s mods</a></li><li class="l2"><a href="#updating-a-mod">Updating a mod</a></li><li class="l2"><a href="#removing-a-mod">Removing a mod</a></li><li class="l2"><a href="#files-a-mod-opens">Files a mod opens</a></li><li class="l2"><a href="#a-mods-settings">A mod&#x27;s settings</a></li><li class="l2"><a href="#mods-and-playing-online">Mods and playing online</a></li><li class="l2"><a href="#the-catalogue-browse">The catalogue (Browse)</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

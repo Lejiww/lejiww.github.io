@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first mod · Triforge</title>
+<meta name="description" content="This page starts from the mod the template made (Getting started) and adds one thing at a time. Every example here is built against the game before the page is published.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/your-first-mod.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Your first mod · Triforge">
+<meta property="og:description" content="This page starts from the mod the template made (Getting started) and adds one thing at a time. Every example here is built against the game before the page is published.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/your-first-mod.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html" aria-current="page">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Your first mod</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-mods-class">The mod&#x27;s class</a></li><li class="l2"><a href="#react-to-the-game">React to the game</a></li><li class="l2"><a href="#change-the-game">Change the game</a></li><li class="l2"><a href="#say-something">Say something</a></li><li class="l2"><a href="#remember-things">Remember things</a></li><li class="l2"><a href="#draw-a-picture">Draw a picture</a></li><li class="l2"><a href="#content-with-no-code">Content with no code</a></li><li class="l2"><a href="#try-it">Try it</a></li><li class="l2"><a href="#where-next">Where next</a></li></ul></details><h1>Your first mod</h1>
+<p>This page starts from the mod the template made (<a href="../mod/getting-started.html">Getting started</a>) and adds one thing at a time.
+Every example here is built against the game before the page is published.</p>
+<h2 id="the-mods-class">The mod's class<a class="anchor" href="#the-mods-class" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A mod is one class deriving from <a href="../api/Mod.html">Mod</a>. The game makes one instance of it when it starts.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">using</span> Triforge.Api;
+
+<span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">MyMod</span> : <a class="t" href="../api/Mod.html">Mod</a>
+{
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Id =&gt; <span class="s">"MyMod"</span>;            <span class="c">// its name for the game: letters, digits, _ ; never change it once shared</span>
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Name =&gt; <span class="s">"My mod"</span>;         <span class="c">// its name for the players</span>
+    <span class="k">public</span> <span class="k">override</span> Version Version =&gt; <span class="k">new</span>(<span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>);
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Author =&gt; <span class="s">"Me"</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Description =&gt; <span class="s">"What it does, in a sentence."</span>;
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">LoadServer</span>(<a class="t" href="../api/ModServer.html">ModServer</a> server) { }
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Load</span>(<a class="t" href="../api/ModContext.html">ModContext</a> context)
+    {
+        <span class="f">Log</span>(<span class="s">"Hello from MyMod"</span>);
+    }
+}</code></pre></div>
+<ul>
+<li><code>Id</code>, <code>Name</code>, <code>Version</code>, <code>Author</code> and <code>Description</code> are required: a mod without them does not load, and the
+loading screen says why.</li>
+<li><code>Load</code> runs once, after the game's data is read. It is where a mod subscribes to events and registers what it
+adds. <code>context</code> is the mod's own <a href="../api/ModContext.html">ModContext</a>: its folder, its log, its settings.</li>
+<li><code>LoadServer</code> is the mod's part on the server. Every mod has one; it stays empty until the mod decides something
+all players must see the same (<a href="../mod/multiplayer.html">Multiplayer</a>).</li>
+<li><code>Log</code> writes to <code>Mods/mods.log</code>, shown live in the dev panel.</li>
+</ul>
+<h2 id="react-to-the-game">React to the game<a class="anchor" href="#react-to-the-game" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Everything that happens is an event under <a class="codelink" href="../api/Game.html#Events"><code>Game.Events</code></a>, or on the object it happens to.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Events.World.RoomEntered.<span class="f">Subscribe</span>(e =&gt; context.<span class="f">Log</span>(<span class="s">$"Link is in {e.Room.Name}"</span>));
+<a class="t" href="../api/Game.html">Game</a>.Events.World.AreaEntered.<span class="f">Subscribe</span>(e =&gt; context.<span class="f">Log</span>(<span class="s">$"Link is in {e.Area.Name}"</span>));
+<a class="t" href="../api/Game.html">Game</a>.Link.Damaged.<span class="f">Subscribe</span>(e =&gt; context.<span class="f">Log</span>(<span class="s">$"Link lost {e.Amount}"</span>));</code></pre></div>
+<p>More in <a href="../mod/events.html">Events</a>; the whole list is <a href="../api/all-events.html">Every event</a>.</p>
+<h2 id="change-the-game">Change the game<a class="anchor" href="#change-the-game" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a class="codelink" href="../api/Game.html"><code>Game</code></a> gives the game's things by name. Changing a number is one line.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Octorok].Health = <span class="n">12</span>;               <span class="c">// every Octorok, from now on</span>
+<a class="t" href="../api/Game.html">Game</a>.Link.Rupees += <span class="n">50</span>;
+<a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">PlayEffect</span>(<a class="t" href="../api/SoundEffect.html">SoundEffect</a>.Secret);
+<span class="k">foreach</span> (<span class="k">var</span> enemy <span class="k">in</span> <a class="t" href="../api/Game.html">Game</a>.Actors.Enemies.Alive.<span class="f">Near</span>(<a class="t" href="../api/Game.html">Game</a>.Link, <span class="n">48</span>))
+    enemy.<span class="f">SetVelocityAwayFrom</span>(<a class="t" href="../api/Game.html">Game</a>.Link, <span class="n">16</span>);</code></pre></div>
+<p>Things are named, never numbered: <a class="codelink" href="../api/EnemyId.html#Octorok"><code>EnemyId.Octorok</code></a>, <a class="codelink" href="../api/SoundEffect.html#Secret"><code>SoundEffect.Secret</code></a>, <a class="codelink" href="../api/AreaId.html#Kakariko"><code>AreaId.Kakariko</code></a>. Your editor lists
+them as you type; <a href="../api/all-enums.html">Every enum</a> lists them all.</p>
+<h2 id="say-something">Say something<a class="anchor" href="#say-something" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> welcome = <a class="t" href="../api/Game.html">Game</a>.Texts.<span class="f">Add</span>(<span class="s">"Welcome home, [Name]!"</span>);
+<a class="t" href="../api/Game.html">Game</a>.Events.World.RoomEntered.<span class="f">Subscribe</span>(e =&gt;
+{
+    <span class="k">if</span> (e.Room.Id == <a class="t" href="../api/RoomId.html">RoomId</a>.LinksHouse)
+        welcome.<span class="f">Show</span>();
+});</code></pre></div>
+<p>The text opens in the game's own text box. <code>[Name]</code> is the player's name; see <a href="../mod/texts.html">Texts</a>.</p>
+<h2 id="remember-things">Remember things<a class="anchor" href="#remember-things" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A mod keeps two kinds of values:</p>
+<ul>
+<li><a class="codelink" href="../api/ModContext.html#Settings"><code>context.Settings</code></a>: the player's choices, for every game file;</li>
+<li><a class="codelink" href="../api/ModContext.html#FileData"><code>context.FileData</code></a>: the progress of the game file being played. It is saved with the game, and comes back with a
+save state.</li>
+</ul>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">int</span> visits = context.FileData.<span class="f">Get</span>(<span class="s">"visits"</span>, <span class="n">0</span>);
+<a class="t" href="../api/Game.html">Game</a>.Events.World.RoomEntered.<span class="f">Subscribe</span>(e =&gt;
+{
+    <span class="k">if</span> (e.Room.Id != <a class="t" href="../api/RoomId.html">RoomId</a>.LinksHouse) <span class="k">return</span>;
+    visits++;
+    context.FileData.<span class="f">Set</span>(<span class="s">"visits"</span>, visits);
+    <span class="k">if</span> (context.Settings.<span class="f">Get</span>(<span class="s">"announce"</span>, <span class="k">true</span>))
+        context.<span class="f">Log</span>(<span class="s">$"Home, visit {visits}"</span>);
+});</code></pre></div>
+<h2 id="draw-a-picture">Draw a picture<a class="anchor" href="#draw-a-picture" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Put a PNG in the project's <code>Content</code> folder: any size, any colors, cut in frames of the size you give. A mod draws
+between two frames of the game, and what it draws lasts one frame: draw again each frame.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> star = context.<span class="f">LoadImage</span>(<span class="s">"Content/star.png"</span>, <span class="n">16</span>, <span class="n">16</span>);    <span class="c">// frames of 16 x 16</span>
+<a class="t" href="../api/Game.html">Game</a>.Events.Frame.Ended.<span class="f">Subscribe</span>(e =&gt;
+{
+    <span class="k">if</span> (!<a class="t" href="../api/Game.html">Game</a>.World.IsPlaying) <span class="k">return</span>;
+    <span class="k">int</span> frame = (<span class="k">int</span>)(e.Frame / <span class="n">8</span> % star.FrameCount);
+    <a class="t" href="../api/Game.html">Game</a>.Graphics.<span class="f">DrawWorld</span>(star, frame, <a class="t" href="../api/Game.html">Game</a>.Link.X, <a class="t" href="../api/Game.html">Game</a>.Link.Y - <span class="n">24</span>);
+});</code></pre></div>
+<p><code>DrawWorld</code> takes world pixels, <code>DrawScreen</code> the screen's. More in <a href="../mod/graphics.html">Graphics</a>.</p>
+<h2 id="content-with-no-code">Content with no code<a class="anchor" href="#content-with-no-code" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><code>Data/example.json</code> in the template changes the game with no C# at all, and is read again while the game runs
+each time the file is saved:</p>
+<div class="code" data-lang="json"><span class="code__lang">JSON</span><pre tabindex="0"><code>{
+  <span class="p">"types"</span>: {
+    <span class="p">"Octorok"</span>: { <span class="p">"health"</span>: <span class="n">6</span> }
+  }
+}</code></pre></div>
+<p>See <a href="../mod/data-files.html">Data files</a>.</p>
+<h2 id="try-it">Try it<a class="anchor" href="#try-it" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Press Play. The dev panel shows the mod loaded and each of its log lines. In the game, <strong>Ctrl+I</strong> opens the
+inspector (actors, Link, the place, the texts) and <strong>F3</strong> the debug overlay. See <a href="../mod/debug-tools.html">Debug tools</a>.</p>
+<h2 id="where-next">Where next<a class="anchor" href="#where-next" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><a href="../mod/how-a-mod-works.html">How a mod works</a>: the order things run in, and the rules.</li>
+<li><a href="../mod/actors.html">Actors</a> and <a href="../mod/writing-behaviors.html">Behaviors</a>: the living things of the game.</li>
+<li><a href="../mod/the-world.html">The world</a>: rooms, areas, entrances.</li>
+<li><a href="../mod/a-complete-game.html">A complete game</a>: everything together.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/getting-started.html" rel="prev"><span>Previous</span><strong>Getting started</strong></a><a class="next" href="../mod/how-a-mod-works.html" rel="next"><span>Next</span><strong>How a mod works</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#the-mods-class">The mod&#x27;s class</a></li><li class="l2"><a href="#react-to-the-game">React to the game</a></li><li class="l2"><a href="#change-the-game">Change the game</a></li><li class="l2"><a href="#say-something">Say something</a></li><li class="l2"><a href="#remember-things">Remember things</a></li><li class="l2"><a href="#draw-a-picture">Draw a picture</a></li><li class="l2"><a href="#content-with-no-code">Content with no code</a></li><li class="l2"><a href="#try-it">Try it</a></li><li class="l2"><a href="#where-next">Where next</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

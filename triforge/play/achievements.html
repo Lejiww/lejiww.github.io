@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achievements · Triforge</title>
+<meta name="description" content="An achievement is a goal the game notices by itself while you play: an item found, a dungeon won, a boss beaten without being hurt. The game only reads what happens; achievements never change how it plays.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/play/achievements.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Achievements · Triforge">
+<meta property="og:description" content="An achievement is a goal the game notices by itself while you play: an item found, a dungeon won, a boss beaten without being hurt. The game only reads what happens; achievements never change how it plays.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/play/achievements.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html" aria-current="true">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../play/index.html">Player guide</a></li></ul><h2>Getting started</h2><ul><li><a href="../play/installing.html">Installing</a></li><li><a href="../play/first-start-and-your-rom.html">First start and your ROM</a></li><li><a href="../play/supported-game-versions.html">Supported game versions</a></li></ul><h2>The launcher</h2><ul><li><a href="../play/profiles.html">Profiles</a></li><li><a href="../play/game-data.html">Game data</a></li><li><a href="../play/installing-mods.html">Installing and updating mods</a></li><li><a href="../play/saves-and-backups.html">Saves and backups</a></li><li><a href="../play/achievements.html" aria-current="page">Achievements</a></li></ul><h2>The game</h2><ul><li><a href="../play/game-options.html">Game options</a></li><li><a href="../play/controls.html">Controls</a></li></ul><h2>Playing together</h2><ul><li><a href="../play/playing-online.html">Playing online</a></li><li><a href="../play/dedicated-server.html">Dedicated server</a></li></ul><h2>Help</h2><ul><li><a href="../play/troubleshooting.html">Troubleshooting</a></li><li><a href="../play/faq.html">FAQ</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../play/index.html">Play</a></li><li aria-current="page">Achievements</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#what-there-is">What there is</a></li><li class="l2"><a href="#each-game-file-has-its-own">Each game file has its own</a></li><li class="l3"><a href="#timed-and-deathless-achievements">Timed and deathless achievements</a></li><li class="l2"><a href="#clean-achievements">Clean achievements</a></li><li class="l2"><a href="#where-they-are-shown">Where they are shown</a></li><li class="l3"><a href="#in-the-game">In the game</a></li><li class="l3"><a href="#in-the-launcher">In the launcher</a></li><li class="l2"><a href="#where-they-are-stored">Where they are stored</a></li></ul></details><h1>Achievements</h1>
+<p>An achievement is a goal the game notices by itself while you play: an item found, a dungeon won, a boss beaten without being hurt. The game only reads what happens; achievements never change how it plays.</p>
+<h2 id="what-there-is">What there is<a class="anchor" href="#what-there-is" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><strong>The original game's set</strong>, named <strong>A Link to the Past</strong>, has 100 achievements (counted in the game's own list: 82 entries, two of them repeated for each of the ten dungeons that give a pendant or a crystal). They cover:</p>
+<ul>
+<li>the story, from the first sword to the Triforce;</li>
+<li>each dungeon's pendant or crystal, and all of them;</li>
+<li>each boss beaten without being hurt;</li>
+<li>every item, the bottles, the hearts, the upgrades;</li>
+<li>a few places;</li>
+<li>challenges: a dungeon cleared without a hit, the game finished within a time, without a Game Over, with three hearts.</li>
+</ul>
+<p>Some have a goal counted in steps (all seven crystals, twenty hearts): they show a progress, such as 3 / 7, until done.</p>
+<p><strong>Mods add their own sets.</strong> Each mod's achievements are listed apart from the original game's, under the mod's name.</p>
+<p><strong>Secrets.</strong> Five achievements of the original game's set are hidden, and a mod may hide some of its own. A hidden achievement shows as <strong>???</strong> with no description until it is earned.</p>
+<h2 id="each-game-file-has-its-own">Each game file has its own<a class="anchor" href="#each-game-file-has-its-own" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Achievements belong to a game file, not to the profile: the three game files of a profile each earn theirs. A game file copied or erased on the file select takes its achievements with it.</p>
+<p>The option <strong>Achievements</strong> of the GAME FILE tab (on by default) turns them off for one game file: nothing is unlocked and nothing pops up. See <a href="../play/game-options.html#this-game-file">Game Options</a>.</p>
+<p>When an achievement is earned, a card <strong>Achievement unlocked</strong> shows over the game with a sound.</p>
+<p>When a game file opens with things already done (a game file played before its achievements were counted, a mod added later), they are unlocked at once and a single card says how many: "N already earned in this game file".</p>
+<h3 id="timed-and-deathless-achievements">Timed and deathless achievements<a class="anchor" href="#timed-and-deathless-achievements" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>The game counts, for each game file, the time played and the Game Overs. The time is counted in game frames, sixty to a second: it stops in the pause menu, the item menu and the maps, and runs as fast as the game under turbo.</p>
+<p>The achievements that depend on them (finishing within a time, without a Game Over) can only be earned on a game file counted from its very start. A game file first seen with progress already made has no known past: its <strong>Play time</strong> shows a plus, and those achievements stay locked.</p>
+<h2 id="clean-achievements">Clean achievements<a class="anchor" href="#clean-achievements" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>An achievement is <em>clean</em> when it was earned with none of these since the game file was opened:</p>
+<ul>
+<li>a state loaded: a save state (<code>F1</code> … <code>F10</code>), a replay, or the resume of <strong>Autosave</strong>;</li>
+<li>the game run faster than the console: the turbo key, or <strong>Game speed</strong> x2;</li>
+<li><strong>Debug mode</strong>.</li>
+</ul>
+<p>An achievement found already done when the game file opened is not clean either.</p>
+<p>Clean is only a mark: the achievement is earned either way. Once one of these happened, everything earned afterwards is not clean, until the game file is opened again (back to the title, then the file select).</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Where</th><th scope="col">The mark</th></tr></thead><tbody><tr><td>In the game</td><td>A small Triforce on the achievement; the screen's footer reads "Earned with no state loaded, turbo or debug mode"</td></tr><tr><td>In the launcher</td><td>A ★ before the date; the tab reads "★ earned without save states or turbo"</td></tr></tbody></table></div>
+<h2 id="where-they-are-shown">Where they are shown<a class="anchor" href="#where-they-are-shown" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<h3 id="in-the-game">In the game<a class="anchor" href="#in-the-game" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Press <code>Esc</code> and choose <strong>Achievements</strong> in the pause menu. The screen has one tab per set (the original game's, then each mod's) with its count, and for each achievement its name, what to do, and its progress, <strong>Locked</strong>, or the day it was earned. <code>Q</code> / <code>E</code> (L / R) change the set; left / right show all of them, the earned ones or the locked ones.</p>
+<p>It shows the game file being played. With none, it says "Start or load a game file to earn achievements."; with the option off, "Achievements are off for this game file (Options, Game file)."</p>
+<h3 id="in-the-launcher">In the launcher<a class="anchor" href="#in-the-launcher" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Open a profile and choose its <strong>Achievements</strong> tab. It gathers the profile's three game files:</p>
+<ul>
+<li>an achievement is earned when at least one game file earned it; the date is the earliest, and "file 1, 3" tells which game files have it;</li>
+<li>a progress is the best of the three;</li>
+<li>a card per set (the original game, each mod) shows its count and filters the list; <strong>All</strong>, <strong>Earned</strong> and <strong>To earn</strong> filter it too.</li>
+</ul>
+<p>The profile's <strong>Overview</strong> tab shows the count and the latest ones earned.</p>
+<p>The list is written by the game while it runs: a profile never played shows "No achievement yet."</p>
+<h2 id="where-they-are-stored">Where they are stored<a class="anchor" href="#where-they-are-stored" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>In the profile's <code>saves\</code> folder (see <a href="../play/saves-and-backups.html#where-the-saves-live">Saves and Backups</a>):</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">File</th><th scope="col">Content</th></tr></thead><tbody><tr><td><code>saves\achievements.json</code></td><td>Every achievement the profile's game knows: the original game's set and the installed mods' (name, description, hidden or not, goal). Written by the game each time it runs.</td></tr><tr><td><code>saves\file1.achievements.json</code> … <code>file3.achievements.json</code></td><td>What each game file earned: when, the progress, clean or not; and the game file's time played, Game Overs and last place.</td></tr></tbody></table></div>
+<p>They are part of the launcher's backups and of an export of the game files. The achievements of a mod that is no longer installed stay in the game file and show again when the mod is back.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../play/saves-and-backups.html" rel="prev"><span>Previous</span><strong>Saves and backups</strong></a><a class="next" href="../play/game-options.html" rel="next"><span>Next</span><strong>Game options</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#what-there-is">What there is</a></li><li class="l2"><a href="#each-game-file-has-its-own">Each game file has its own</a></li><li class="l3"><a href="#timed-and-deathless-achievements">Timed and deathless achievements</a></li><li class="l2"><a href="#clean-achievements">Clean achievements</a></li><li class="l2"><a href="#where-they-are-shown">Where they are shown</a></li><li class="l3"><a href="#in-the-game">In the game</a></li><li class="l3"><a href="#in-the-launcher">In the launcher</a></li><li class="l2"><a href="#where-they-are-stored">Where they are stored</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

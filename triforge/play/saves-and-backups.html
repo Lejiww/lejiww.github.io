@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saves and backups · Triforge</title>
+<meta name="description" content="A profile has three game files, as the cartridge had. The game saves them; the launcher keeps dated copies of them and can export, import and bring them back.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/play/saves-and-backups.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Saves and backups · Triforge">
+<meta property="og:description" content="A profile has three game files, as the cartridge had. The game saves them; the launcher keeps dated copies of them and can export, import and bring them back.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/play/saves-and-backups.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html" aria-current="true">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../play/index.html">Player guide</a></li></ul><h2>Getting started</h2><ul><li><a href="../play/installing.html">Installing</a></li><li><a href="../play/first-start-and-your-rom.html">First start and your ROM</a></li><li><a href="../play/supported-game-versions.html">Supported game versions</a></li></ul><h2>The launcher</h2><ul><li><a href="../play/profiles.html">Profiles</a></li><li><a href="../play/game-data.html">Game data</a></li><li><a href="../play/installing-mods.html">Installing and updating mods</a></li><li><a href="../play/saves-and-backups.html" aria-current="page">Saves and backups</a></li><li><a href="../play/achievements.html">Achievements</a></li></ul><h2>The game</h2><ul><li><a href="../play/game-options.html">Game options</a></li><li><a href="../play/controls.html">Controls</a></li></ul><h2>Playing together</h2><ul><li><a href="../play/playing-online.html">Playing online</a></li><li><a href="../play/dedicated-server.html">Dedicated server</a></li></ul><h2>Help</h2><ul><li><a href="../play/troubleshooting.html">Troubleshooting</a></li><li><a href="../play/faq.html">FAQ</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../play/index.html">Play</a></li><li aria-current="page">Saves and backups</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#where-the-saves-live">Where the saves live</a></li><li class="l2"><a href="#the-three-game-files">The three game files</a></li><li class="l2"><a href="#saving-while-playing">Saving while playing</a></li><li class="l3"><a href="#autosave">Autosave</a></li><li class="l3"><a href="#save-states">Save states</a></li><li class="l2"><a href="#the-launchers-backups">The launcher&#x27;s backups</a></li><li class="l3"><a href="#when-one-is-made">When one is made</a></li><li class="l3"><a href="#bringing-a-backup-back">Bringing a backup back</a></li><li class="l3"><a href="#exporting-and-importing-game-files">Exporting and importing game files</a></li><li class="l2"><a href="#the-saves-page">The Saves page</a></li><li class="l2"><a href="#nothing-is-lost-by-a-click">Nothing is lost by a click</a></li></ul></details><h1>Saves and backups</h1>
+<p>A profile has three game files, as the cartridge had. The game saves them; the launcher keeps dated copies of them and can export, import and bring them back.</p>
+<h2 id="where-the-saves-live">Where the saves live<a class="anchor" href="#where-the-saves-live" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Everything a profile saves is in its own folder, inside the Triforge folder (<a href="../play/installing.html#where-your-files-are">where it is on your system</a>):</p>
+<div class="code" data-lang="text"><pre tabindex="0"><code>Profiles\&lt;profile&gt;\saves\</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">File</th><th scope="col">Content</th></tr></thead><tbody><tr><td><code>sram.dat</code></td><td>The three game files, as the cartridge's save memory holds them</td></tr><tr><td><code>file1.json</code>, <code>file2.json</code>, <code>file3.json</code></td><td>Each game file's options (the GAME FILE tab of <a href="../play/game-options.html">Game Options</a>)</td></tr><tr><td><code>file1.achievements.json</code> … <code>file3.achievements.json</code></td><td>Each game file's achievements, its time played and the place Link was last</td></tr><tr><td><code>achievements.json</code></td><td>The list of every achievement the profile's game knows (see <a href="../play/achievements.html">Achievements</a>)</td></tr><tr><td><code>save0.sav</code> … <code>save9.sav</code></td><td>The save states</td></tr><tr><td>Other files</td><td>What the profile's mods keep</td></tr></tbody></table></div>
+<p>The profile's general settings are beside that folder, in <code>Profiles\&lt;profile&gt;\settings.json</code>, and the launcher's copies in <code>Profiles\&lt;profile&gt;\backups\</code>. See <a href="../play/profiles.html">Profiles</a>.</p>
+<h2 id="the-three-game-files">The three game files<a class="anchor" href="#the-three-game-files" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The file select screen is the original game's: it starts a game file, copies one to another place and erases one. A game file copied or erased there takes its options, its achievements and its time played with it. The time played on each game file is shown on the file select.</p>
+<p>A game file saved with other mods than the ones installed opens a screen, <strong>Game file N: other mods</strong>, which lists the missing mods, the mods in another version and the mods installed since, with <strong>Play anyway</strong> and <strong>Back</strong>. What a missing mod kept for the file is not lost: it comes back when the mod is installed again.</p>
+<h2 id="saving-while-playing">Saving while playing<a class="anchor" href="#saving-while-playing" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A game file is saved:</p>
+<ul>
+<li>by the original game itself, as on the Super Nintendo (its Save and Quit, and after a Game Over);</li>
+<li>at any time from the pause menu: press <code>Esc</code>, choose <strong>Save</strong>. <strong>Saved</strong> shows beside the line. <strong>Save</strong> is greyed while no game file is played and during a transition.</li>
+</ul>
+<p>The pause menu's <strong>Save</strong> stores the same progress as the game's own save and leaves you playing. A game file holds Link's progress, not the exact spot where he stands: to resume at the exact spot, use <a href="#autosave">Autosave</a>.</p>
+<p><strong>Reset</strong> and <strong>Quit game</strong> always ask first. With progress not saved, the question says "Your progress since the last save will be lost." and offers <strong>Save and reset</strong> / <strong>Save and quit</strong>, <strong>Reset without saving</strong> / <strong>Quit without saving</strong>, and <strong>Back</strong>. Closing the window asks the same question.</p>
+<h3 id="autosave">Autosave<a class="anchor" href="#autosave" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p><strong>Autosave</strong> is an option of the SYSTEM tab, off by default. It does not save at intervals. With it on:</p>
+<ol>
+<li>When the game closes, the whole game is written as it is, in save state 1 (<code>save0.sav</code>).</li>
+<li>At the next start, the game resumes from that state, right where you were.</li>
+</ol>
+<p>Nothing is written when the game is closed on its loading screen, nor while a replay or another player's game is shown.</p>
+<blockquote class="callout callout--note"><p><strong>Note:</strong> Resuming loads a state, so the achievements earned in that session are not clean. See <a href="../play/achievements.html#clean-achievements">Achievements</a>.</p></blockquote>
+<h3 id="save-states">Save states<a class="anchor" href="#save-states" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>A <em>save state</em> is a copy of the whole game at one instant, in one of ten slots. It is separate from the three game files.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Keys</th><th scope="col">Does</th></tr></thead><tbody><tr><td><code>Shift</code> + <code>F1</code> … <code>F10</code></td><td>Saves the state in slot 1 … 10</td></tr><tr><td><code>F1</code> … <code>F10</code></td><td>Loads the state of slot 1 … 10</td></tr></tbody></table></div>
+<p>Slot 1 (<code>F1</code>, <code>save0.sav</code>) is the one <strong>Autosave</strong> writes when the game closes: with Autosave on, keep your own states in slots 2 to 10.</p>
+<h2 id="the-launchers-backups">The launcher's backups<a class="anchor" href="#the-launchers-backups" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A <em>backup</em> (the launcher also calls it a <em>copy</em>) is a <code>.zip</code> of the profile's whole <code>saves\</code> folder, named with its date and time, in <code>Profiles\&lt;profile&gt;\backups\</code>.</p>
+<h3 id="when-one-is-made">When one is made<a class="anchor" href="#when-one-is-made" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<ul>
+<li><strong>Before each game</strong>: the launcher makes one each time it starts the game on a profile that has saves. This is the setting <strong>Back up before each game</strong> (on by default).</li>
+<li><strong>When you ask</strong>: the <strong>Back up</strong> button of a profile's page, or <strong>Make a copy</strong> on the <strong>Saves</strong> page.</li>
+<li><strong>Before the launcher replaces the game files</strong>: bringing a copy back, or importing game files, first copies what is there.</li>
+</ul>
+<p>Each profile keeps its newest backups, 20 by default; the oldest go. The launcher's <strong>Settings</strong> page, panel <strong>Backups</strong>, has both settings:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Setting</th><th scope="col">Choices</th><th scope="col">Default</th></tr></thead><tbody><tr><td>Back up before each game</td><td>Off, On</td><td>On</td></tr><tr><td>Backups kept per profile</td><td>5, 10, 20, 50</td><td>20</td></tr></tbody></table></div>
+<h3 id="bringing-a-backup-back">Bringing a backup back<a class="anchor" href="#bringing-a-backup-back" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<ol>
+<li>Close the game.</li>
+<li>In the launcher, open the profile. On its <strong>Overview</strong> tab, panel <strong>Backups</strong>, choose <strong>Bring one back</strong>.</li>
+<li>Choose the copy by its date, then <strong>Bring it back</strong>.</li>
+</ol>
+<p>The copy takes the place of the current game files (the whole <code>saves\</code> folder). The files that were there are copied first, so the step can be undone the same way.</p>
+<h3 id="exporting-and-importing-game-files">Exporting and importing game files<a class="anchor" href="#exporting-and-importing-game-files" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Both are in the <strong>More</strong> menu of a profile's page.</p>
+<ul>
+<li><strong>Export the game files…</strong> writes the profile's <code>saves\</code> folder as one <code>.zip</code> where you choose.</li>
+<li><strong>Import game files…</strong> asks, then puts the game files of a <code>.zip</code> in place of the profile's. The current ones are copied to a backup first. The launcher refuses a <code>.zip</code> that has no <code>sram.dat</code>. The game must be closed.</li>
+</ul>
+<p>To move saves from one profile to another, export them from the first and import them into the second: all three game files go together. A single game file cannot be sent to another profile; inside a profile, the file select copies a game file to another place.</p>
+<p>Two other entries of the <strong>More</strong> menu concern saves:</p>
+<ul>
+<li><strong>Duplicate</strong> makes a new profile with the same mods, game files, settings and notes (not its backups).</li>
+<li><strong>Share…</strong> writes the profile's mods and settings as a <code>.zip</code>, with no game file.</li>
+</ul>
+<h2 id="the-saves-page">The Saves page<a class="anchor" href="#the-saves-page" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><strong>Saves</strong>, in the launcher's menu, shows every profile at once: its three game files (name, hearts, time played, or <strong>Empty</strong>), how many copies it has and when the last one was made, with <strong>Make a copy</strong> and <strong>Open profile</strong>.</p>
+<p>A profile's <strong>Overview</strong> tab shows the same three files as cards, with the pendants and crystals won, the place Link was last, and <strong>Last played</strong> on the most recent one.</p>
+<h2 id="nothing-is-lost-by-a-click">Nothing is lost by a click<a class="anchor" href="#nothing-is-lost-by-a-click" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Deleting a profile, or removing a mod from a profile, does not erase it: the launcher moves it to</p>
+<div class="code" data-lang="text"><pre tabindex="0"><code>LauncherData\deleted\</code></pre></div>
+<p>in a folder named with the date and time. A deleted profile goes there whole, with its game files and its backups.</p>
+<p>The launcher's <strong>Settings</strong> page, panel <strong>Removed profiles and mods</strong>, shows how many items are kept there and their size. <strong>Delete for good…</strong> empties the folder; that cannot be undone.</p>
+<p>The launcher has no button to bring a deleted profile back. With the launcher closed, move its folder from <code>LauncherData\deleted\</code> back into <code>Profiles\</code>.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../play/installing-mods.html" rel="prev"><span>Previous</span><strong>Installing and updating mods</strong></a><a class="next" href="../play/achievements.html" rel="next"><span>Next</span><strong>Achievements</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#where-the-saves-live">Where the saves live</a></li><li class="l2"><a href="#the-three-game-files">The three game files</a></li><li class="l2"><a href="#saving-while-playing">Saving while playing</a></li><li class="l3"><a href="#autosave">Autosave</a></li><li class="l3"><a href="#save-states">Save states</a></li><li class="l2"><a href="#the-launchers-backups">The launcher&#x27;s backups</a></li><li class="l3"><a href="#when-one-is-made">When one is made</a></li><li class="l3"><a href="#bringing-a-backup-back">Bringing a backup back</a></li><li class="l3"><a href="#exporting-and-importing-game-files">Exporting and importing game files</a></li><li class="l2"><a href="#the-saves-page">The Saves page</a></li><li class="l2"><a href="#nothing-is-lost-by-a-click">Nothing is lost by a click</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

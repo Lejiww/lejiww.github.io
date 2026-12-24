@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A complete game · Triforge</title>
+<meta name="description" content="A mod can be a whole game of its own: its title, its world, its dungeons, its items, its bosses, its story and its ending, with nothing left of the original adventure. This page builds one, piece by piece. It is Small Quest, the example of the repository (mods/SmallQuest), made with the API alone an">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/a-complete-game.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="A complete game · Triforge">
+<meta property="og:description" content="A mod can be a whole game of its own: its title, its world, its dungeons, its items, its bosses, its story and its ending, with nothing left of the original adventure. This page builds one, piece by piece. It is Small Quest, the example of the repository (mods/SmallQuest), made with the API alone an">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/a-complete-game.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html" aria-current="page">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">A complete game</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-mod">The mod</a></li><li class="l2"><a href="#the-item">The item</a></li><li class="l2"><a href="#the-boss">The boss</a></li><li class="l2"><a href="#the-ending">The ending</a></li><li class="l2"><a href="#what-makes-it-a-game-of-its-own">What makes it a game of its own</a></li><li class="l2"><a href="#with-no-code">With no code</a></li></ul></details><h1>A complete game</h1>
+<p>A mod can be a whole game of its own: its title, its world, its dungeons, its items, its bosses, its story and its
+ending, with nothing left of the original adventure. This page builds one, piece by piece. It is Small Quest, the
+example of the repository (<code>mods/SmallQuest</code>), made with the API alone and no game data of its own.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody><tr><td>The Meadow</td><td>A world of the mod, where every new file begins.</td></tr><tr><td>The elder</td><td>He tells of the Warden; once it is beaten, he thanks Link and the game ends.</td></tr><tr><td>The Hollow</td><td>A dungeon of two rooms: a chest with the Bell, then the Warden.</td></tr><tr><td>The Bell</td><td>An item of the mod: rung near the Warden, it stuns it. Only then do weapons hurt it.</td></tr></tbody></table></div>
+<h2 id="the-mod">The mod<a class="anchor" href="#the-mod" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><code>Load</code> builds everything, telling the loading screen where it is.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">SmallQuestMod</span> : <a class="t" href="../api/Mod.html">Mod</a>
+{
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Id =&gt; <span class="s">"SmallQuest"</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Name =&gt; <span class="s">"Small Quest"</span>;
+    <span class="k">public</span> <span class="k">override</span> Version Version =&gt; <span class="k">new</span>(<span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>);
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Author =&gt; <span class="s">"Triforge"</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Description =&gt; <span class="s">"A small complete game: a world, a dungeon, a boss, a story."</span>;
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">LoadServer</span>(<a class="t" href="../api/ModServer.html">ModServer</a> server) { }      <span class="c">// a game for one player</span>
+
+    <span class="k">private</span> <span class="k">static</span> <span class="k">readonly</span> <a class="t" href="../api/WorldCell.html">WorldCell</a> Cell = <a class="t" href="../api/AreaId.html">AreaId</a>.LinksHouse;         <span class="c">// the Meadow's one area, at the house area's place</span>
+    <span class="c">// the Hollow's two rooms, one above the other in a bank of rooms of the mod's own</span>
+    <span class="k">private</span> <span class="k">static</span> <a class="t" href="../api/RoomId.html">RoomId</a> BossRoom =&gt; <a class="t" href="../api/Game.html">Game</a>.World.Rooms.<span class="f">NewId</span>(bank: <span class="n">34</span>, column: <span class="n">0</span>, row: <span class="n">0</span>);
+    <span class="k">private</span> <span class="k">static</span> <a class="t" href="../api/RoomId.html">RoomId</a> FirstRoom =&gt; BossRoom + <span class="n">16</span>;
+    <span class="k">private</span> <span class="k">const</span> <span class="k">int</span> WardenBeaten = <span class="n">1</span>;                        <span class="c">// the story's switch</span>
+
+    <span class="k">private</span> <a class="t" href="../api/ModWorld.html">ModWorld</a> _meadow;
+    <span class="k">private</span> Bell _bell;
+    <span class="k">private</span> <a class="t" href="../api/Person.html">Person</a> _elder;
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Load</span>(<a class="t" href="../api/ModContext.html">ModContext</a> context)
+    {
+        context.<span class="f">Progress</span>(<span class="s">"The title"</span>, <span class="n">0</span>, <span class="n">4</span>);
+        <a class="t" href="../api/Game.html">Game</a>.Ui.Title.<span class="f">ReplaceWithName</span>(<span class="s">"Small Quest"</span>);
+
+        context.<span class="f">Progress</span>(<span class="s">"The Meadow"</span>, <span class="n">1</span>, <span class="n">4</span>);
+        <span class="f">BuildMeadow</span>(context);
+
+        context.<span class="f">Progress</span>(<span class="s">"The Hollow"</span>, <span class="n">2</span>, <span class="n">4</span>);
+        _bell = context.<span class="f">RegisterItem</span>(<span class="k">new</span> <span class="f">Bell</span>());
+        <span class="f">BuildHollow</span>(context, context.<span class="f">RegisterSprite</span>(<span class="k">new</span> <span class="f">Warden</span>()));
+
+        context.<span class="f">Progress</span>(<span class="s">"The story"</span>, <span class="n">3</span>, <span class="n">4</span>);
+        <span class="f">BuildStory</span>();
+    }
+
+    <span class="c">// The world: one area made from an area of the game, and how a new file starts.</span>
+    <span class="k">private</span> <span class="k">void</span> <span class="f">BuildMeadow</span>(<a class="t" href="../api/ModContext.html">ModContext</a> context)
+    {
+        _meadow = context.<span class="f">CreateWorld</span>(<span class="s">"Meadow"</span>);
+        _meadow.Name = <span class="s">"Meadow"</span>;
+        _meadow.<span class="f">CopyArea</span>(Cell, <a class="t" href="../api/AreaId.html">AreaId</a>.LinksHouse);
+        _meadow.<span class="f">SetMusic</span>(Cell, <a class="t" href="../api/MusicTrack.html">MusicTrack</a>.LightWorld);
+
+        <a class="t" href="../api/Game.html">Game</a>.Story.NewFile.<span class="f">StartOutdoors</span>(_meadow, Cell, <span class="n">10</span>, <span class="n">25</span>);
+        <a class="t" href="../api/Game.html">Game</a>.Story.NewFile.Hearts = <span class="n">3</span>;
+        <a class="t" href="../api/Game.html">Game</a>.Story.NewFile.<span class="f">SetEquipment</span>(<a class="t" href="../api/Equipment.html">Equipment</a>.Sword, <span class="n">1</span>);
+        <a class="t" href="../api/Game.html">Game</a>.Story.NewFile.<span class="f">SetEquipment</span>(<a class="t" href="../api/Equipment.html">Equipment</a>.Shield, <span class="n">1</span>);
+    }
+
+    <span class="c">// The dungeon: two new rooms, a chest, the boss, the way in and the way out.</span>
+    <span class="k">private</span> <span class="k">void</span> <span class="f">BuildHollow</span>(<a class="t" href="../api/ModContext.html">ModContext</a> context, Warden warden)
+    {
+        <span class="k">var</span> plain = <a class="t" href="../api/Game.html">Game</a>.World.Rooms[<a class="t" href="../api/RoomId.html">RoomId</a>.KakarikoElderHouseWest].Definition;     <span class="c">// the look of a plain room of the game</span>
+
+        <span class="k">var</span> first = <span class="k">new</span> <a class="t" href="../api/RoomDefinition.html">RoomDefinition</a> { Layout = <a class="t" href="../api/RoomLayout.html">RoomLayout</a>.OneRoom, Floor1 = <span class="n">1</span>, Floor2 = <span class="n">14</span> };
+        first.<span class="f">CopyLookFrom</span>(plain);
+        first.Doors[<span class="n">2</span>].<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/RoomDoor.html">RoomDoor</a>(<a class="t" href="../api/Facing.html">Facing</a>.Up, <span class="n">1</span>, <a class="t" href="../api/RoomDoorType.html">RoomDoorType</a>.Normal));
+        first.Doors[<span class="n">2</span>].<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/RoomDoor.html">RoomDoor</a>(<a class="t" href="../api/Facing.html">Facing</a>.Down, <span class="n">7</span>, <a class="t" href="../api/RoomDoorType.html">RoomDoorType</a>.Normal));
+        first.Doors[<span class="n">2</span>].<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/RoomDoor.html">RoomDoor</a>(<a class="t" href="../api/Facing.html">Facing</a>.Down, <span class="n">7</span>, <a class="t" href="../api/RoomDoorType.html">RoomDoorType</a>.ExitToOverworld));
+        first.Objects[<span class="n">2</span>].<span class="f">Add</span>(<a class="t" href="../api/RoomObject.html">RoomObject</a>.<span class="f">Chest</span>(<span class="n">31</span>, <span class="n">30</span>));
+        first.Chests.<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/RoomChest.html">RoomChest</a>(_bell));
+        <a class="t" href="../api/Game.html">Game</a>.World.Rooms[FirstRoom].<span class="f">Set</span>(first);
+
+        <span class="k">var</span> boss = <span class="k">new</span> <a class="t" href="../api/RoomDefinition.html">RoomDefinition</a> { Layout = <a class="t" href="../api/RoomLayout.html">RoomLayout</a>.OneRoom, Floor1 = <span class="n">1</span>, Floor2 = <span class="n">14</span> };
+        boss.<span class="f">CopyLookFrom</span>(plain);
+        boss.Doors[<span class="n">2</span>].<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/RoomDoor.html">RoomDoor</a>(<a class="t" href="../api/Facing.html">Facing</a>.Down, <span class="n">7</span>, <a class="t" href="../api/RoomDoorType.html">RoomDoorType</a>.Normal));
+        boss.ModSprites.<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/RoomModSprite.html">RoomModSprite</a>(warden, <span class="n">248</span>, <span class="n">160</span>));
+        <a class="t" href="../api/Game.html">Game</a>.World.Rooms[BossRoom].<span class="f">Set</span>(boss);
+
+        <span class="k">var</span> hollow = context.<span class="f">CreateDungeon</span>(<span class="s">"Hollow"</span>);
+        hollow.Name = <span class="s">"The Hollow"</span>;
+        hollow.BossRoom = BossRoom;
+        hollow.<span class="f">AddRoom</span>(FirstRoom, floor: -<span class="n">1</span>);
+        hollow.<span class="f">AddRoom</span>(BossRoom, floor: -<span class="n">1</span>);
+
+        <span class="k">var</span> entrance = <a class="t" href="../api/Game.html">Game</a>.World.Entrances.<span class="f">Add</span>(FirstRoom, <span class="n">15</span>, <span class="n">26</span>, dungeon: hollow.DungeonId, music: <a class="t" href="../api/MusicTrack.html">MusicTrack</a>.Cave);
+        _meadow.<span class="f">AddDoor</span>(Cell, <span class="n">8</span>, <span class="n">22</span>, entrance);
+        <a class="t" href="../api/Exit.html">Exit</a> exit = _meadow.<span class="f">AddExit</span>(Cell, <span class="n">8</span>, <span class="n">24</span>);
+        <a class="t" href="../api/Game.html">Game</a>.World.Rooms[FirstRoom].Exit = exit;
+        <a class="t" href="../api/Game.html">Game</a>.World.Rooms[BossRoom].Exit = exit;
+
+        <span class="c">// beaten once, for good: kept in the game file by the story's switch</span>
+        warden.IsBeaten = () =&gt; <a class="t" href="../api/Game.html">Game</a>.Scripts.<span class="f">Switch</span>(WardenBeaten);
+        warden.Beaten += () =&gt; <a class="t" href="../api/Game.html">Game</a>.Scripts.<span class="f">SetSwitch</span>(WardenBeaten, <span class="k">true</span>);
+    }
+
+    <span class="c">// The story: the elder appears in the Meadow and says what the switch tells him to.</span>
+    <span class="k">private</span> <span class="k">void</span> <span class="f">BuildStory</span>()
+    {
+        <a class="t" href="../api/Game.html">Game</a>.Events.World.AreaEntered.<span class="f">Subscribe</span>(e =&gt;
+        {
+            <span class="k">if</span> (e.World != _meadow || _elder <span class="k">is</span> { Exists: <span class="k">true</span> }) <span class="k">return</span>;
+            _elder = <a class="t" href="../api/Game.html">Game</a>.Actors.<span class="f">Spawn</span>(<a class="t" href="../api/PersonId.html">PersonId</a>.Sahasrahla, <span class="n">4</span> * <span class="n">512</span> + <span class="n">11</span> * <span class="n">16</span>, <span class="n">5</span> * <span class="n">512</span> + <span class="n">23</span> * <span class="n">16</span>);
+            <span class="k">if</span> (_elder == <span class="k">null</span>) <span class="k">return</span>;
+            _elder.LooksAtLink = <span class="k">true</span>;
+            _elder.Talked.<span class="f">Subscribe</span>(Talk);
+        });
+    }
+
+    <span class="k">private</span> <span class="k">void</span> <span class="f">Talk</span>()
+    {
+        <span class="k">if</span> (!<a class="t" href="../api/Game.html">Game</a>.Scripts.<span class="f">Switch</span>(WardenBeaten))
+            <a class="t" href="../api/Game.html">Game</a>.Scripts.<span class="f">Run</span>(<span class="k">new</span>[]
+            {
+                <a class="t" href="../api/EventCommand.html">EventCommand</a>.<span class="f">Say</span>(<span class="s">"A Warden has taken the Hollow, [Name]. Weapons cannot touch it..."</span>),
+                <a class="t" href="../api/EventCommand.html">EventCommand</a>.<span class="f">Say</span>(<span class="s">"It fears the old Bell, kept in the Hollow's first room."</span>),
+            });
+        <span class="k">else</span>
+            <a class="t" href="../api/Game.html">Game</a>.Scripts.<span class="f">Run</span>(<span class="k">new</span>[]
+            {
+                <a class="t" href="../api/EventCommand.html">EventCommand</a>.<span class="f">Say</span>(<span class="s">"The Hollow is quiet again. Thank you, [Name]."</span>),
+                <span class="k">new</span> <a class="t" href="../api/EventCommand.html">EventCommand</a>(<span class="s">"endgame"</span>),
+            });
+    }
+}</code></pre></div>
+<h2 id="the-item">The item<a class="anchor" href="#the-item" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">Bell</span> : <a class="t" href="../api/ModItemType.html">ModItemType</a>
+{
+    <span class="k">private</span> <span class="k">readonly</span> <a class="t" href="../api/ModImage.html">ModImage</a> _icon = <span class="k">new</span>(<span class="n">16</span>, <span class="n">16</span>, Enumerable.<span class="f">Repeat</span>(<span class="n">0xFF30C0F0u</span>, <span class="n">256</span>).<span class="f">ToArray</span>());   <span class="c">// a gold square</span>
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Id =&gt; <span class="s">"Bell"</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Name =&gt; <span class="s">"BELL"</span>;
+    <span class="k">public</span> <span class="k">override</span> <a class="t" href="../api/ModImage.html">ModImage</a> Icon =&gt; _icon;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">int</span> Cooldown =&gt; <span class="n">40</span>;
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Use</span>(<a class="t" href="../api/ItemUse.html">ItemUse</a> use)
+    {
+        <a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">PlayEffect</span>(<a class="t" href="../api/SoundEffect.html">SoundEffect</a>.SwordShine);
+        Warden.<span class="f">Ring</span>(use.X, use.Y);
+    }
+}</code></pre></div>
+<h2 id="the-boss">The boss<a class="anchor" href="#the-boss" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The Warden keeps its own hit points: the game's health is kept full and each hit taken off its own, so that it
+ends as the game's bosses do rather than as a common enemy.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">Warden</span> : <a class="t" href="../api/ModSpriteType.html">ModSpriteType</a>
+{
+    <span class="k">private</span> <span class="k">const</span> <span class="k">int</span> HitPoints = <span class="n">24</span>, Full = <span class="n">200</span>, StunFrames = <span class="n">180</span>;
+    <span class="k">private</span> <span class="k">sealed</span> <span class="k">class</span> <a class="t" href="../api/State.html">State</a> { <span class="k">public</span> <span class="k">int</span> Hits = HitPoints, Stunned, Step; <span class="k">public</span> <span class="k">bool</span> Beaten; }
+
+    <span class="k">private</span> <span class="k">static</span> <span class="k">readonly</span> List&lt;<a class="t" href="../api/Sprite.html">Sprite</a>&gt; Live = <span class="k">new</span>();
+    <span class="k">private</span> <span class="k">readonly</span> <a class="t" href="../api/ModImage.html">ModImage</a> _calm = <span class="k">new</span>(<span class="n">32</span>, <span class="n">32</span>, Enumerable.<span class="f">Repeat</span>(<span class="n">0xFF8030A0u</span>, <span class="n">1024</span>).<span class="f">ToArray</span>());
+    <span class="k">private</span> <span class="k">readonly</span> <a class="t" href="../api/ModImage.html">ModImage</a> _stunned = <span class="k">new</span>(<span class="n">32</span>, <span class="n">32</span>, Enumerable.<span class="f">Repeat</span>(<span class="n">0xFFC0C0C0u</span>, <span class="n">1024</span>).<span class="f">ToArray</span>());
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Id =&gt; <span class="s">"Warden"</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">int</span> Health =&gt; Full;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">int</span> ContactDamage =&gt; <span class="n">2</span>;
+    <span class="k">public</span> <span class="k">override</span> <a class="t" href="../api/HitBoxShape.html">HitBoxShape</a>? <a class="t" href="../api/HitBoxShape.html">HitBoxShape</a> =&gt; Triforge.Api.HitBoxShape.Box32x28;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">bool</span> StaysOffScreen =&gt; <span class="k">true</span>;
+
+    <span class="k">public</span> <span class="k">event</span> Action Beaten;
+    <span class="k">public</span> Func&lt;<span class="k">bool</span>&gt; IsBeaten { <span class="k">get</span>; <span class="k">set</span>; } = () =&gt; <span class="k">false</span>;
+
+    <span class="c">// the Bell rung at (x, y): a Warden within six tiles is stunned</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">Ring</span>(<span class="k">int</span> x, <span class="k">int</span> y)
+    {
+        <span class="k">foreach</span> (<span class="k">var</span> sprite <span class="k">in</span> Live)
+            <span class="k">if</span> (sprite.Exists &amp;&amp; Math.<span class="f">Abs</span>(sprite.X - x) &lt; <span class="n">96</span> &amp;&amp; Math.<span class="f">Abs</span>(sprite.Y - y) &lt; <span class="n">96</span>)
+                sprite.<span class="f">Data</span>&lt;<a class="t" href="../api/State.html">State</a>&gt;().Stunned = StunFrames;
+    }
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">OnSpawn</span>(<a class="t" href="../api/Sprite.html">Sprite</a> sprite)
+    {
+        <span class="k">if</span> (<span class="f">IsBeaten</span>()) { sprite.<span class="f">Remove</span>(); <span class="k">return</span>; }    <span class="c">// it does not come back</span>
+        Live.<span class="f">RemoveAll</span>(s =&gt; !s.Exists);
+        Live.<span class="f">Add</span>(sprite);
+        sprite.Invincible = <span class="k">true</span>;
+    }
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Update</span>(<a class="t" href="../api/Sprite.html">Sprite</a> sprite)
+    {
+        <span class="k">var</span> state = sprite.<span class="f">Data</span>&lt;<a class="t" href="../api/State.html">State</a>&gt;();
+        <span class="k">if</span> (state.Beaten) <span class="k">return</span>;
+        <span class="k">if</span> (state.Stunned &gt; <span class="n">0</span>) state.Stunned--;
+        sprite.Invincible = state.Stunned == <span class="n">0</span>;         <span class="c">// weapons go through it unless it is stunned</span>
+        sprite.<span class="f">CheckContactWithLink</span>();
+        <span class="k">if</span> (sprite.Health &lt; Full)                       <span class="c">// hits taken this frame</span>
+        {
+            state.Hits -= Full - sprite.Health;
+            sprite.Health = Full;
+            <span class="k">if</span> (state.Hits &lt;= <span class="n">0</span>)
+            {
+                state.Beaten = <span class="k">true</span>;
+                <a class="t" href="../api/Game.html">Game</a>.Effects.<span class="f">DefeatBoss</span>(sprite, heartContainer: <span class="k">true</span>, died: () =&gt; Beaten?.<span class="f">Invoke</span>());
+                <span class="k">return</span>;
+            }
+        }
+        <span class="k">if</span> (state.Stunned &gt; <span class="n">0</span> || ++state.Step % <span class="n">2</span> != <span class="n">0</span>) <span class="k">return</span>;
+        sprite.X += Math.<span class="f">Sign</span>(<a class="t" href="../api/Game.html">Game</a>.Link.X - sprite.X);  <span class="c">// it floats toward Link</span>
+        sprite.Y += Math.<span class="f">Sign</span>(<a class="t" href="../api/Game.html">Game</a>.Link.Y - sprite.Y);
+    }
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Draw</span>(<a class="t" href="../api/Sprite.html">Sprite</a> sprite) =&gt;
+        <a class="t" href="../api/Game.html">Game</a>.Graphics.<span class="f">DrawWorld</span>(sprite.<span class="f">Data</span>&lt;<a class="t" href="../api/State.html">State</a>&gt;().Stunned &gt; <span class="n">0</span> ? _stunned : _calm, <span class="n">0</span>, sprite.X - <span class="n">8</span>, sprite.Y - <span class="n">16</span>);
+}</code></pre></div>
+<h2 id="the-ending">The ending<a class="anchor" href="#the-ending" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The <code>endgame</code> command plays the game's ending. Small Quest shows its own instead, a screen of the mod
+(<a href="../mod/screens-and-menus.html">Screens and menus</a>), set in <code>Load</code>:</p>
+<div class="code" data-lang="text"><pre tabindex="0"><code>Game.Story.Ending = () =&gt; new EndingScreen();</code></pre></div>
+<h2 id="what-makes-it-a-game-of-its-own">What makes it a game of its own<a class="anchor" href="#what-makes-it-a-game-of-its-own" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><strong>Its title</strong> (<a class="codelink" href="../api/UiLayer.html#Title"><code>Game.Ui.Title</code></a>) and <strong>its ending</strong> (<a class="codelink" href="../api/GameStory.html#Ending"><code>Game.Story.Ending</code></a>).</li>
+<li><strong>Where a new file begins and with what</strong> (<a class="codelink" href="../api/GameStory.html#NewFile"><code>Game.Story.NewFile</code></a>): the original story is never started.</li>
+<li><strong>Its world</strong> (<a class="codelink" href="../api/ModContext.html#CreateWorld"><code>context.CreateWorld</code></a>), <strong>its rooms</strong> (<a class="codelink" href="../api/WorldRegistry.html#Rooms"><code>Game.World.Rooms</code></a>), <strong>its dungeon</strong>
+(<a class="codelink" href="../api/ModContext.html#CreateDungeon"><code>context.CreateDungeon</code></a>).</li>
+<li><strong>Its memory</strong>: the story's switches and variables (<a class="codelink" href="../api/Game.html#Scripts"><code>Game.Scripts</code></a>), kept in the game file.</li>
+<li><strong>Nothing of the game in its files</strong>: the Meadow is copied from the player's own game as the mod loads.</li>
+</ul>
+<h2 id="with-no-code">With no code<a class="anchor" href="#with-no-code" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The same game can be made in the GD Editor, started from Triforge's launcher: maps painted, events written as
+lists of commands, a database of enemies, items and texts. It works on game data of its own and uses what this
+page uses.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/multiplayer.html" rel="prev"><span>Previous</span><strong>Multiplayer</strong></a><a class="next" href="../mod/debug-tools.html" rel="next"><span>Next</span><strong>Debug tools</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#the-mod">The mod</a></li><li class="l2"><a href="#the-item">The item</a></li><li class="l2"><a href="#the-boss">The boss</a></li><li class="l2"><a href="#the-ending">The ending</a></li><li class="l2"><a href="#what-makes-it-a-game-of-its-own">What makes it a game of its own</a></li><li class="l2"><a href="#with-no-code">With no code</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

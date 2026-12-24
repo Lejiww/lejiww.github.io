@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screens and menus · Triforge</title>
+<meta name="description" content="A mod has its own menus and screens, its drawings on the HUD, its notices, its page in Link&#x27;s item menu, and can replace the title screen. Everything works with the keyboard, a controller and the mouse.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/screens-and-menus.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Screens and menus · Triforge">
+<meta property="og:description" content="A mod has its own menus and screens, its drawings on the HUD, its notices, its page in Link&#x27;s item menu, and can replace the title screen. Everything works with the keyboard, a controller and the mouse.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/screens-and-menus.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html" aria-current="page">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Screens and menus</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#a-menu">A menu</a></li><li class="l2"><a href="#a-screen-in-the-engines-look">A screen in the engine&#x27;s look</a></li><li class="l3"><a href="#on-a-phone">On a phone</a></li><li class="l2"><a href="#a-screen-in-the-games-look">A screen in the game&#x27;s look</a></li><li class="l2"><a href="#on-the-hud">On the HUD</a></li><li class="l2"><a href="#notices">Notices</a></li><li class="l2"><a href="#the-title-screen">The title screen</a></li><li class="l2"><a href="#a-page-of-the-item-menu">A page of the item menu</a></li><li class="l2"><a href="#the-buttons">The buttons</a></li><li class="l2"><a href="#the-mouse-and-the-fingers">The mouse and the fingers</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Screens and menus</h1>
+<p>A mod has its own menus and screens, its drawings on the HUD, its notices, its page in Link's item menu, and can
+replace the title screen. Everything works with the keyboard, a controller and the mouse.</p>
+<h2 id="a-menu">A menu<a class="anchor" href="#a-menu" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The mod describes its menu; the engine draws and runs it, in its own look. <a class="codelink" href="../api/ModContext.html#AddMenu"><code>context.AddMenu</code></a> adds a line under
+Options &gt; Mods that opens it.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">bool</span> hard = context.Settings.<span class="f">Get</span>(<span class="s">"Hard"</span>, <span class="k">false</span>);
+<span class="k">int</span> hearts = <span class="n">3</span>;
+
+context.<span class="f">AddMenu</span>(<span class="s">"Settings"</span>, () =&gt; <span class="k">new</span> <a class="t" href="../api/ModMenu.html">ModMenu</a>(<span class="s">"My mod"</span>, <span class="s">"What it changes"</span>)
+    .<span class="f">Header</span>(<span class="s">"Gameplay"</span>)
+    .<span class="f">Toggle</span>(<span class="s">"Hard mode"</span>, () =&gt; hard, v =&gt; { hard = v; context.Settings.<span class="f">Set</span>(<span class="s">"Hard"</span>, v); },
+            help: <span class="s">"Enemies hit twice as hard."</span>)
+    .<span class="f">Slider</span>(<span class="s">"Extra hearts"</span>, <span class="n">0</span>, <span class="n">20</span>, () =&gt; hearts, v =&gt; hearts = v, format: v =&gt; <span class="s">$"{v} hearts"</span>)
+    .<span class="f">Choice</span>(<span class="s">"Weather"</span>, <span class="k">new</span>[] { <span class="s">"Sun"</span>, <span class="s">"Rain"</span> }, () =&gt; <span class="n">0</span>, v =&gt; { })
+    .<span class="f">Button</span>(<span class="s">"Heal Link"</span>, () =&gt; <a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">Heal</span>(<span class="n">160</span>), enabled: () =&gt; <a class="t" href="../api/Game.html">Game</a>.World.IsPlaying)
+    .<span class="f">Submenu</span>(<span class="s">"About"</span>, () =&gt; <span class="k">new</span> <a class="t" href="../api/ModMenu.html">ModMenu</a>(<span class="s">"About"</span>).<span class="f">Text</span>(<span class="s">"Made with Triforge."</span>))
+    .<span class="f">Text</span>(() =&gt; <span class="s">$"Link has {Game.Link.Health / 8} hearts"</span>));</code></pre></div>
+<p>Every line that can be chosen takes a <code>help</code> text and an <code>enabled</code> function. <a class="codelink" href="../api/ModContext.html#Settings"><code>context.Settings</code></a> keeps the mod's
+settings from one run to the next. A menu is also opened from code:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Ui.Screens.<span class="f">Open</span>(<span class="k">new</span> <a class="t" href="../api/ModMenu.html">ModMenu</a>(<span class="s">"Paused by the mod"</span>).<span class="f">Button</span>(<span class="s">"Go on"</span>, () =&gt; <a class="t" href="../api/Game.html">Game</a>.Ui.<span class="f">CloseMenus</span>()));</code></pre></div>
+<h2 id="a-screen-in-the-engines-look">A screen in the engine's look<a class="anchor" href="#a-screen-in-the-engines-look" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A <a href="../api/ModHdScreen.html">ModHdScreen</a> draws itself with the engine's painter (<a href="../api/UiPainter.html">UiPainter</a>): texts in any size,
+panels, pictures, at the window's own resolution.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">using</span> Triforge.Presentation.Ui;
+
+<span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">EndingScreen</span> : <a class="t" href="../api/ModHdScreen.html">ModHdScreen</a>
+{
+    <span class="k">private</span> <span class="k">static</span> <span class="k">readonly</span> <span class="k">string</span>[] Lines = { <span class="s">"THE END"</span>, <span class="s">""</span>, <span class="s">"The valley sleeps in peace."</span>, <span class="s">"Thank you for playing."</span> };
+    <span class="k">private</span> <span class="k">float</span> _top = <span class="n">1</span>;
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Update</span>(<a class="t" href="../api/UiInput.html">UiInput</a> input)
+    {
+        _top = Math.<span class="f">Max</span>(<span class="n">0.25f</span>, _top - <span class="n">0.002f</span>);
+        <span class="k">if</span> (_top &lt;= <span class="n">0.25f</span> &amp;&amp; (input.Confirm || input.Back))
+            <span class="f">Close</span>();
+    }
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Draw</span>(<a class="t" href="../api/UiPainter.html">UiPainter</a> p)
+    {
+        p.<span class="f">Background</span>();
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; Lines.Length; i++)
+            p.<span class="f">TextCentered</span>(Lines[i], p.Width / <span class="n">2f</span>, _top * p.Height + i * <span class="n">40</span> * p.S,
+                           i == <span class="n">0</span> ? <a class="t" href="../api/UiTheme.html">UiTheme</a>.Gold : <a class="t" href="../api/UiTheme.html">UiTheme</a>.Text, i == <span class="n">0</span> ? <a class="t" href="../api/UiTextSize.html">UiTextSize</a>.Title : <a class="t" href="../api/UiTextSize.html">UiTextSize</a>.Normal);
+    }
+}</code></pre></div>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Story.Ending = () =&gt; <span class="k">new</span> <span class="f">EndingScreen</span>();      <span class="c">// in place of the game's ending</span>
+<a class="t" href="../api/Game.html">Game</a>.Ui.Screens.<span class="f">Open</span>(<span class="k">new</span> <span class="f">EndingScreen</span>());          <span class="c">// or now</span></code></pre></div>
+<p><code>p.S</code> is the scale of the window: multiply sizes by it so that the screen looks the same at every resolution.</p>
+<h3 id="on-a-phone">On a phone<a class="anchor" href="#on-a-phone" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Left as it is, the screen is drawn between two columns of the controller's buttons, small. Say that it is made for the
+fingers and it has the whole phone, everything bigger, with a Back button at the bottom left:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">using</span> Microsoft.Xna.Framework;
+<span class="k">using</span> Triforge.Presentation.Ui;
+
+<span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">PlacesScreen</span> : <a class="t" href="../api/ModHdScreen.html">ModHdScreen</a>
+{
+    <span class="k">private</span> <span class="k">readonly</span> List&lt;(Rectangle Place, <span class="k">string</span> Name)&gt; _rows = <span class="k">new</span>();
+    <span class="k">private</span> <span class="k">float</span> _scroll;
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">bool</span> MadeForTouch =&gt; <span class="k">true</span>;
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Update</span>(<a class="t" href="../api/UiInput.html">UiInput</a> input)
+    {
+        <span class="k">if</span> (input.Back)
+            <span class="f">Close</span>();
+        _scroll = Math.<span class="f">Max</span>(<span class="n">0</span>, _scroll - input.Drag - input.Wheel * <span class="n">60</span>);     <span class="c">// Drag: a finger, by the pixel</span>
+        <span class="k">if</span> (input.Click &amp;&amp; _rows.<span class="f">Find</span>(r =&gt; r.Place.<span class="f">Contains</span>(input.Mouse)) <span class="k">is</span> { Name: { } name })
+            <a class="t" href="../api/Game.html">Game</a>.Ui.Notifications.<span class="f">Show</span>(<span class="k">null</span>, <span class="n">0</span>, name);
+    }
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Draw</span>(<a class="t" href="../api/UiPainter.html">UiPainter</a> p)
+    {
+        p.<span class="f">Background</span>();
+        _rows.<span class="f">Clear</span>();
+        <span class="k">float</span> high = (p.Touching ? <span class="n">48</span> : <span class="n">32</span>) * p.S;                          <span class="c">// what is touched: 44 or more</span>
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">20</span>; i++)
+        {
+            <span class="k">var</span> place = <span class="k">new</span> <span class="f">Rectangle</span>((<span class="k">int</span>)(<span class="n">44</span> * p.S), (<span class="k">int</span>)(<span class="n">20</span> * p.S + i * high - _scroll), (<span class="k">int</span>)(<span class="n">400</span> * p.S), (<span class="k">int</span>)high);
+            <span class="k">if</span> (place.Bottom &gt; p.Height - <span class="n">64</span> * p.S)                         <span class="c">// the Back button's place</span>
+                <span class="k">break</span>;
+            _rows.<span class="f">Add</span>((place, <span class="s">"Place "</span> + (i + <span class="n">1</span>)));
+            p.<span class="f">Text</span>(<span class="s">"Place "</span> + (i + <span class="n">1</span>), place.X, place.Y, <a class="t" href="../api/UiTheme.html">UiTheme</a>.Text);
+        }
+    }
+}</code></pre></div>
+<p>A phone held sideways is about 1080 x 500 times <code>p.S</code>: check that everything fits.</p>
+<h2 id="a-screen-in-the-games-look">A screen in the game's look<a class="anchor" href="#a-screen-in-the-games-look" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A <a href="../api/ModScreen.html">ModScreen</a> draws on a canvas of the game's size (256 x 224), in the game's pixels and letters.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">Scores</span> : <a class="t" href="../api/ModScreen.html">ModScreen</a>
+{
+    <span class="k">public</span> <span class="k">override</span> <span class="k">bool</span> RunsGame =&gt; <span class="k">false</span>;         <span class="c">// the game waits under it</span>
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Update</span>(<a class="t" href="../api/ScreenInput.html">ScreenInput</a> input)
+    {
+        <span class="k">if</span> (input.<span class="f">IsPressed</span>(<a class="t" href="../api/Buttons.html">Buttons</a>.B) || input.<span class="f">IsPressed</span>(<a class="t" href="../api/Buttons.html">Buttons</a>.Start))
+            <span class="f">Close</span>();
+    }
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Draw</span>(<a class="t" href="../api/Canvas.html">Canvas</a> canvas)
+    {
+        canvas.<span class="f">DrawBox</span>(<span class="n">4</span>, <span class="n">4</span>, <span class="n">24</span>, <span class="n">12</span>, <a class="t" href="../api/Canvas.html">Canvas</a>.Gold);
+        canvas.<span class="f">DrawText</span>(<span class="n">48</span>, <span class="n">48</span>, <span class="s">"BEST TIMES"</span>, <a class="t" href="../api/Canvas.html">Canvas</a>.White);
+        canvas.<span class="f">DrawText</span>(<span class="n">48</span>, <span class="n">64</span>, <span class="s">"1. 12:40"</span>, <a class="t" href="../api/Canvas.html">Canvas</a>.Green);
+    }
+}</code></pre></div>
+<h2 id="on-the-hud">On the HUD<a class="anchor" href="#on-the-hud" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">using</span> Triforge.Presentation.Ui;
+
+<a class="t" href="../api/Game.html">Game</a>.Ui.Hud.<span class="f">Add</span>(p =&gt;
+{
+    <span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.World.IsPlaying)
+        p.<span class="f">TextRight</span>(<span class="s">$"Wave {3}"</span>, p.Width - <span class="n">24</span> * p.S, <span class="n">24</span> * p.S, <a class="t" href="../api/UiTheme.html">UiTheme</a>.Gold);
+});
+<a class="t" href="../api/Game.html">Game</a>.Ui.Hud.<span class="f">SetPart</span>(<a class="t" href="../api/HudPart.html">HudPart</a>.Rupees, dx: <span class="n">0</span>, dy: <span class="n">0</span>, hidden: <span class="k">true</span>);     <span class="c">// the game's rupee counter hidden</span></code></pre></div>
+<p>Pictures in the game's pixels are drawn with <a class="codelink" href="../api/GraphicsRegistry.html#DrawHud"><code>Game.Graphics.DrawHud</code></a> (<a href="../mod/graphics.html">Graphics</a>).</p>
+<h2 id="notices">Notices<a class="anchor" href="#notices" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A notice slides in at the right edge of the game's picture, stays three seconds and fades.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> star = context.<span class="f">LoadImage</span>(<span class="s">"Content/star.png"</span>);
+<a class="t" href="../api/Game.html">Game</a>.Ui.Notifications.<span class="f">Show</span>(star, <span class="n">0</span>, <span class="s">"Secret found"</span>, <span class="s">"3 of 12"</span>);</code></pre></div>
+<h2 id="the-title-screen">The title screen<a class="anchor" href="#the-title-screen" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Ui.Title.<span class="f">ReplaceWithName</span>(<span class="s">"Small Quest"</span>);                     <span class="c">// the name alone, in the engine's look</span>
+<a class="t" href="../api/Game.html">Game</a>.Ui.Title.<span class="f">ReplaceWithPicture</span>(context.<span class="f">PathOf</span>(<span class="s">"Content/title.png"</span>));</code></pre></div>
+<p><a class="codelink" href="../api/TitleScreen.html#Replace"><code>Game.Ui.Title.Replace(draw)</code></a> draws it all. A mod can also show a screen of its own before the title
+(<a class="codelink" href="../api/ModContext.html#AddStartupScreen"><code>context.AddStartupScreen</code></a>).</p>
+<h2 id="a-page-of-the-item-menu">A page of the item menu<a class="anchor" href="#a-page-of-the-item-menu" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>An <a href="../api/InventoryPage.html">InventoryPage</a> is a page of the mod's beside the game's item menu, reached with L and R.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">using</span> Microsoft.Xna.Framework;
+<span class="k">using</span> Triforge.Presentation.Ui;
+
+<span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">QuestPage</span> : <a class="t" href="../api/InventoryPage.html">InventoryPage</a>
+{
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Title =&gt; <span class="s">"QUESTS"</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Draw</span>(<a class="t" href="../api/UiPainter.html">UiPainter</a> p, Rectangle area)
+        =&gt; p.<span class="f">Text</span>(<span class="s">"Find the old bell."</span>, area.X + <span class="n">16</span> * p.S, area.Y + <span class="n">16</span> * p.S, <a class="t" href="../api/UiTheme.html">UiTheme</a>.Text);
+}</code></pre></div>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Items.Inventory.<span class="f">AddPage</span>(<span class="k">new</span> <span class="f">QuestPage</span>());</code></pre></div>
+<h2 id="the-buttons">The buttons<a class="anchor" href="#the-buttons" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a class="codelink" href="../api/Game.html#Controls"><code>Game.Controls</code></a> reads the game's buttons as the player set them.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Events.Frame.Ended.<span class="f">Subscribe</span>(e =&gt;
+{
+    <span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.World.IsPlaying &amp;&amp; <a class="t" href="../api/Game.html">Game</a>.Controls.<span class="f">IsHeld</span>(<a class="t" href="../api/Buttons.html">Buttons</a>.L) &amp;&amp; <a class="t" href="../api/Game.html">Game</a>.Controls.<span class="f">IsHeld</span>(<a class="t" href="../api/Buttons.html">Buttons</a>.R))
+        <a class="t" href="../api/Game.html">Game</a>.Ui.<span class="f">ShowSelectMenu</span>();
+});</code></pre></div>
+<h2 id="the-mouse-and-the-fingers">The mouse and the fingers<a class="anchor" href="#the-mouse-and-the-fingers" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>A right click goes back, as B and Escape do: <code>input.Back</code> says it.</li>
+<li>The help of the keys drawn with <code>p.Hints</code> (or <code>p.Glyph</code>) can be clicked: the screen then sees the key, not the
+click. A screen that writes the words itself gives their place with <code>p.HintArea</code>.</li>
+<li><code>input.Click</code> with <code>input.Mouse</code> is a click or a tap; <code>input.Wheel</code> and <code>input.Drag</code> scroll.</li>
+<li>On a phone or a tablet, <code>p.Touching</code> is true for a screen with <code>MadeForTouch</code>: make what is tapped 44 × <code>p.S</code>
+high or more.</li>
+<li>On the HUD, <code>p.FingerHeight</code> is the height a finger needs (0 when the game is not played by touch), and
+<a class="codelink" href="../api/GameControls.html#Fingers"><code>Game.Controls.Fingers</code></a> gives the fingers that are on none of the game's buttons.</li>
+</ul>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>A function of a menu or a screen that throws is written to <code>Mods/mods.log</code>; the screen closes, the game goes on.</li>
+<li>The texts of the engine's own screens can be changed: <a href="../mod/texts.html">Texts</a>.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/events-with-commands.html" rel="prev"><span>Previous</span><strong>Events with commands</strong></a><a class="next" href="../mod/data-files.html" rel="next"><span>Next</span><strong>Data files</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#a-menu">A menu</a></li><li class="l2"><a href="#a-screen-in-the-engines-look">A screen in the engine&#x27;s look</a></li><li class="l3"><a href="#on-a-phone">On a phone</a></li><li class="l2"><a href="#a-screen-in-the-games-look">A screen in the game&#x27;s look</a></li><li class="l2"><a href="#on-the-hud">On the HUD</a></li><li class="l2"><a href="#notices">Notices</a></li><li class="l2"><a href="#the-title-screen">The title screen</a></li><li class="l2"><a href="#a-page-of-the-item-menu">A page of the item menu</a></li><li class="l2"><a href="#the-buttons">The buttons</a></li><li class="l2"><a href="#the-mouse-and-the-fingers">The mouse and the fingers</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behaviors · Triforge</title>
+<meta name="description" content="A behavior makes an actor act, each frame it is active, in place of the game&#x27;s own code. Put one on a type (all its actors: a game type, a mod&#x27;s type, an ancilla type) or on a single actor.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/writing-behaviors.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Behaviors · Triforge">
+<meta property="og:description" content="A behavior makes an actor act, each frame it is active, in place of the game&#x27;s own code. Put one on a type (all its actors: a game type, a mod&#x27;s type, an ancilla type) or on a single actor.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/writing-behaviors.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html" aria-current="page">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Behaviors</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#ready-ones">Ready ones</a></li><li class="l2"><a href="#the-games-behavior-and-yours">The game&#x27;s behavior, and yours</a></li><li class="l2"><a href="#states">States</a></li><li class="l2"><a href="#your-own">Your own</a></li><li class="l2"><a href="#taking-a-behavior-away">Taking a behavior away</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Behaviors</h1>
+<p>A behavior makes an actor act, each frame it is active, <strong>in place of</strong> the game's own code. Put one on a type
+(all its actors: a game type, a mod's type, an ancilla type) or on a single actor.</p>
+<h2 id="ready-ones">Ready ones<a class="anchor" href="#ready-ones" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a href="../api/Behaviors.html">Behaviors</a> has the common moves, to use as they are or to put together.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="c">// wanders far from Link; near him, keeps its distance and shoots</span>
+<a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Moblin].Behavior = <a class="t" href="../api/Behaviors.html">Behaviors</a>.<span class="f">Near</span>(<span class="n">96</span>,
+    near: <a class="t" href="../api/Behaviors.html">Behaviors</a>.<span class="f">All</span>(
+        <a class="t" href="../api/Behaviors.html">Behaviors</a>.<span class="f">KeepDistance</span>(<span class="n">48</span>, <span class="n">80</span>, <span class="n">12</span>),
+        <a class="t" href="../api/Behaviors.html">Behaviors</a>.<span class="f">Shoot</span>(<a class="t" href="../api/Game.html">Game</a>.Projectiles[<a class="t" href="../api/ProjectileId.html">ProjectileId</a>.OctorokRock], every: <span class="n">40</span>, speed: <span class="n">24</span>)),
+    far: <a class="t" href="../api/Behaviors.html">Behaviors</a>.<span class="f">Wander</span>(<span class="n">8</span>));
+
+<span class="c">// one actor only: a patrol around three points</span>
+<span class="k">var</span> guard = <a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Octorok].<span class="f">Spawn</span>(<a class="t" href="../api/Game.html">Game</a>.Link.X + <span class="n">48</span>, <a class="t" href="../api/Game.html">Game</a>.Link.Y);
+<span class="k">if</span> (guard != <span class="k">null</span>)
+{
+    <span class="k">int</span> x = guard.X, y = guard.Y;
+    guard.Behavior = <a class="t" href="../api/Behaviors.html">Behaviors</a>.<span class="f">Patrol</span>(<span class="n">16</span>, loop: <span class="k">true</span>, (x, y), (x + <span class="n">64</span>, y), (x + <span class="n">64</span>, y + <span class="n">64</span>));
+}</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Behavior</th><th scope="col">What the actor does</th></tr></thead><tbody><tr><td><code>Still()</code></td><td>Stays where it is.</td></tr><tr><td><code>Chase(speed)</code>, <code>Flee(speed)</code></td><td>Goes to Link, or away from him (or from another target).</td></tr><tr><td><code>KeepDistance(min, max, speed)</code></td><td>Stays between two distances.</td></tr><tr><td><code>Wander(speed, radius, turnEvery)</code></td><td>Walks around where it appeared.</td></tr><tr><td><code>Patrol(speed, loop, points...)</code></td><td>Walks from point to point.</td></tr><tr><td><code>Shoot(projectile, every, speed)</code></td><td>Shoots at Link every so many frames.</td></tr><tr><td><code>All(parts...)</code></td><td>Several at once.</td></tr><tr><td><code>When(test, then, otherwise)</code>, <code>Near(range, near, far)</code></td><td>One or the other.</td></tr><tr><td><code>Original</code></td><td>The game's own behavior.</td></tr></tbody></table></div>
+<h2 id="the-games-behavior-and-yours">The game's behavior, and yours<a class="anchor" href="#the-games-behavior-and-yours" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><code>RunOriginal()</code> runs the game's behavior for this frame (for a mod's sprite: its type's <code>Update</code>): before yours,
+after it, or in place of it. <code>RunOriginal(move: false)</code> does the same and leaves the actor where it is. Without
+it, a game sprite is neither drawn nor hurt by the game.</p>
+<h2 id="states">States<a class="anchor" href="#states" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a href="../api/StateBehavior.html">StateBehavior</a> is a behavior made of named states: each a function run every frame, with the time
+spent in the state and a way to go to another.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Octorok].Behavior = <span class="k">new</span> <a class="t" href="../api/StateBehavior.html">StateBehavior</a>(<span class="s">"watch"</span>)
+    .<span class="f">On</span>(<span class="s">"watch"</span>, s =&gt;
+    {
+        s.Actor.<span class="f">RunOriginal</span>();                       <span class="c">// the game's Octorok</span>
+        <span class="k">if</span> (s.Actor.<span class="f">DistanceTo</span>(<a class="t" href="../api/Game.html">Game</a>.Link) &lt; <span class="n">64</span>) s.<span class="f">Go</span>(<span class="s">"charge"</span>);
+    })
+    .<span class="f">On</span>(<span class="s">"charge"</span>, s =&gt;
+    {
+        s.Actor.<span class="f">RunOriginal</span>(move: <span class="k">false</span>);            <span class="c">// drawn, attacking and hurt by the game; moved by us</span>
+        s.Actor.<span class="f">SetVelocityToward</span>(<a class="t" href="../api/Game.html">Game</a>.Link, <span class="n">24</span>);
+        s.Actor.<span class="f">Step</span>();                              <span class="c">// moves, and stops at walls as the game's sprites do</span>
+        <span class="k">if</span> (s.Time &gt;= <span class="n">60</span>) s.<span class="f">Go</span>(<span class="s">"watch"</span>);
+    })
+    .<span class="f">WhenDamaged</span>((s, damage) =&gt; s.<span class="f">Go</span>(<span class="s">"watch"</span>));</code></pre></div>
+<h2 id="your-own">Your own<a class="anchor" href="#your-own" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Derive from <a href="../api/Behavior.html">Behavior</a>, or from <code>Behavior&lt;Enemy&gt;</code>, <code>Behavior&lt;Ancilla&gt;</code>... for one class of actor.
+<code>Update</code> is the only method to write; <code>Start</code>, <code>Stop</code>, <code>Damaged</code> and <code>Died</code> are there when needed, and <code>Data&lt;T&gt;</code>
+gives each actor its own data.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">Orbit</span> : <a class="t" href="../api/Behavior-T.html">Behavior</a>&lt;<a class="t" href="../api/Enemy.html">Enemy</a>&gt;
+{
+    <span class="k">private</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">Turn</span> { <span class="k">public</span> <span class="k">double</span> Angle; }
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Update</span>(<a class="t" href="../api/Enemy.html">Enemy</a> enemy)
+    {
+        enemy.<span class="f">RunOriginal</span>(move: <span class="k">false</span>);
+        <span class="k">var</span> turn = <span class="f">Data</span>&lt;Turn&gt;(enemy);
+        turn.Angle += <span class="n">0.05</span>;
+        enemy.X = <a class="t" href="../api/Game.html">Game</a>.Link.X + (<span class="k">int</span>)(Math.<span class="f">Cos</span>(turn.Angle) * <span class="n">48</span>);
+        enemy.Y = <a class="t" href="../api/Game.html">Game</a>.Link.Y + (<span class="k">int</span>)(Math.<span class="f">Sin</span>(turn.Angle) * <span class="n">48</span>);
+    }
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Damaged</span>(<a class="t" href="../api/Enemy.html">Enemy</a> enemy, <span class="k">int</span> amount) =&gt; <span class="f">Data</span>&lt;Turn&gt;(enemy).Angle += Math.PI;
+}</code></pre></div>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Keese].Behavior = <span class="k">new</span> <span class="f">Orbit</span>();
+
+<span class="c">// or with no class at all</span>
+<a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Stalfos].Behavior = <a class="t" href="../api/Behavior.html">Behavior</a>.<span class="f">From</span>(actor =&gt;
+{
+    actor.<span class="f">RunOriginal</span>();
+    <span class="k">if</span> (actor.<span class="f">DistanceTo</span>(<a class="t" href="../api/Game.html">Game</a>.Link) &lt; <span class="n">24</span>) actor.<span class="f">SetVelocityAwayFrom</span>(<a class="t" href="../api/Game.html">Game</a>.Link, <span class="n">32</span>);
+});</code></pre></div>
+<h2 id="taking-a-behavior-away">Taking a behavior away<a class="anchor" href="#taking-a-behavior-away" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Octorok].Behavior = <span class="k">null</span>;      <span class="c">// the game's own again</span></code></pre></div>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>An actor's own behavior comes before its type's. <code>ActiveBehavior</code> says which one runs.</li>
+<li>A behavior that throws is written to <code>Mods/mods.log</code> and stops; the game's behavior takes over.</li>
+<li>For anything that changes the game, take chance from <a class="codelink" href="../api/Game.html#Random"><code>Game.Random</code></a>, never <code>System.Random</code>
+(<a href="../mod/rules-and-limits.html">Rules and limits</a>).</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/actors.html" rel="prev"><span>Previous</span><strong>Actors</strong></a><a class="next" href="../mod/new-enemies-and-bosses.html" rel="next"><span>Next</span><strong>New enemies and bosses</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#ready-ones">Ready ones</a></li><li class="l2"><a href="#the-games-behavior-and-yours">The game&#x27;s behavior, and yours</a></li><li class="l2"><a href="#states">States</a></li><li class="l2"><a href="#your-own">Your own</a></li><li class="l2"><a href="#taking-a-behavior-away">Taking a behavior away</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

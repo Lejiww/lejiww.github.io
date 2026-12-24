@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actors · Triforge</title>
+<meta name="description" content="Everything alive in the game is an actor: Link, the enemies, the bosses, the people, the things to pick up, the shots, and what Link&#x27;s items put in the world (arrows, bombs, the boomerang: the ancillas).">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/actors.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Actors · Triforge">
+<meta property="og:description" content="Everything alive in the game is an actor: Link, the enemies, the bosses, the people, the things to pick up, the shots, and what Link&#x27;s items put in the world (arrows, bombs, the boomerang: the ancillas).">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/actors.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html" aria-current="page">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Actors</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#types">Types</a></li><li class="l2"><a href="#the-actors-there-now">The actors there now</a></li><li class="l2"><a href="#what-every-actor-has">What every actor has</a></li><li class="l2"><a href="#link">Link</a></li><li class="l2"><a href="#making-actors-appear">Making actors appear</a></li><li class="l2"><a href="#people">People</a></li><li class="l2"><a href="#next">Next</a></li></ul></details><h1>Actors</h1>
+<p>Everything alive in the game is an <strong>actor</strong>: Link, the enemies, the bosses, the people, the things to pick up, the
+shots, and what Link's items put in the world (arrows, bombs, the boomerang: the <em>ancillas</em>).</p>
+<p>There are two things to tell apart:</p>
+<ul>
+<li>a <strong>type</strong> is what a kind of actor is, the same for all of them: every Octorok. Types are in the registries
+(<a class="codelink" href="../api/Game.html#Enemies"><code>Game.Enemies</code></a>, <a class="codelink" href="../api/Game.html#Bosses"><code>Game.Bosses</code></a>...);</li>
+<li>an <strong>actor</strong> is one of them, there now. Actors are in <a class="codelink" href="../api/Game.html#Actors"><code>Game.Actors</code></a>, and Link is <a class="codelink" href="../api/Game.html#Link"><code>Game.Link</code></a>.</li>
+</ul>
+<h2 id="types">Types<a class="anchor" href="#types" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">Registry</th><th scope="col">Its types</th><th scope="col">Named by</th></tr></thead><tbody><tr><td><a class="codelink" href="../api/Game.html#Sprites"><code>Game.Sprites</code></a></td><td>Every sprite type of the game, whatever its kind</td><td><a href="../api/SpriteId.html">SpriteId</a></td></tr><tr><td><a class="codelink" href="../api/Game.html#Enemies"><code>Game.Enemies</code></a>, <a class="codelink" href="../api/Game.html#Bosses"><code>Game.Bosses</code></a></td><td>Enemies, bosses</td><td><a href="../api/EnemyId.html">EnemyId</a>, <a href="../api/BossId.html">BossId</a></td></tr><tr><td><a class="codelink" href="../api/Game.html#Npcs"><code>Game.Npcs</code></a></td><td>People and animals</td><td><a href="../api/NpcId.html">NpcId</a></td></tr><tr><td><a class="codelink" href="../api/Game.html#Pickups"><code>Game.Pickups</code></a>, <a class="codelink" href="../api/Game.html#Props"><code>Game.Props</code></a>, <a class="codelink" href="../api/Game.html#Hazards"><code>Game.Hazards</code></a>, <a class="codelink" href="../api/Game.html#Projectiles"><code>Game.Projectiles</code></a></td><td>Things to pick up, objects, traps, shots</td><td><a href="../api/PickupId.html">PickupId</a>, <a href="../api/PropId.html">PropId</a>, <a href="../api/HazardId.html">HazardId</a>, <a href="../api/ProjectileId.html">ProjectileId</a></td></tr><tr><td><a class="codelink" href="../api/Game.html#Ancillas"><code>Game.Ancillas</code></a></td><td>What Link's items and the scenes put in the world</td><td><a href="../api/AncillaId.html">AncillaId</a></td></tr><tr><td><a class="codelink" href="../api/Game.html#ModTypes"><code>Game.ModTypes</code></a></td><td>The mods' own sprite types</td><td>their full name, <code>"MyMod.Slime"</code></td></tr></tbody></table></div>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> octorok = <a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Octorok];
+octorok.Health = <span class="n">12</span>;                                   <span class="c">// their health as they appear</span>
+octorok.ContactDamage = <span class="n">3</span>;                             <span class="c">// what their touch does</span>
+<a class="t" href="../api/Game.html">Game</a>.Enemies[<span class="s">"green sword soldier"</span>].Health = <span class="n">8</span>;        <span class="c">// by name too</span>
+octorok.<span class="f">Reset</span>();                                       <span class="c">// the game's own numbers again</span>
+
+octorok.Spawned.<span class="f">Subscribe</span>(e =&gt; context.<span class="f">Log</span>(<span class="s">$"{e.Actor.Name} appeared"</span>));
+<a class="t" href="../api/Game.html">Game</a>.Bosses[<a class="t" href="../api/BossId.html">BossId</a>.Moldorm].Died.<span class="f">Subscribe</span>(e =&gt; <a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">Heal</span>(<span class="n">8</span> * <span class="n">4</span>));</code></pre></div>
+<p>A type's events (<code>Spawned</code>, <code>Removed</code>, and for what has health <code>Damaged</code> and <code>Died</code>) are for all its actors.
+<code>Spawned</code> comes once the game has set the actor up: a health changed there stays.</p>
+<h2 id="the-actors-there-now">The actors there now<a class="anchor" href="#the-actors-there-now" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a class="codelink" href="../api/Game.html#Actors"><code>Game.Actors</code></a> is a query, read anew each time it is walked. Its members narrow it down and can be chained in any
+order.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">foreach</span> (<span class="k">var</span> enemy <span class="k">in</span> <a class="t" href="../api/Game.html">Game</a>.Actors.Enemies.Alive.<span class="f">Near</span>(<a class="t" href="../api/Game.html">Game</a>.Link, <span class="n">64</span>))
+    enemy.<span class="f">Damage</span>(<span class="n">2</span>);
+
+<span class="k">var</span> nearest = <a class="t" href="../api/Game.html">Game</a>.Actors.Npcs.<span class="f">NearestTo</span>(<a class="t" href="../api/Game.html">Game</a>.Link);
+<span class="k">if</span> (nearest != <span class="k">null</span>)
+    context.<span class="f">Log</span>(<span class="s">$"{nearest.Name} is {nearest.DistanceTo(Game.Link)} pixels away"</span>);
+
+<span class="k">int</span> rocks = <a class="t" href="../api/Game.html">Game</a>.Actors.Projectiles.<span class="f">OfType</span>(<a class="t" href="../api/SpriteId.html">SpriteId</a>.OctorokRock).<span class="f">Count</span>();
+<span class="k">bool</span> bombOut = <a class="t" href="../api/Game.html">Game</a>.Actors.Ancillas.<span class="f">OfType</span>(<a class="t" href="../api/AncillaId.html">AncillaId</a>.Bomb).<span class="f">Any</span>();</code></pre></div>
+<p>An actor is one object for one life. Once it is gone, or its slot was taken by something else (an enemy turned into
+its prize), <code>Exists</code> is false and whatever comes next is another object. Check <code>Exists</code> before using an actor kept
+from an earlier frame.</p>
+<h2 id="what-every-actor-has">What every actor has<a class="anchor" href="#what-every-actor-has" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a href="../api/Actor.html">Actor</a>: its place (<code>X</code>, <code>Y</code>, <code>Z</code> its height, <code>Floor</code>), its speed (<code>VelocityX</code>, <code>VelocityY</code>, <code>VelocityZ</code>),
+<a class="codelink" href="../api/Facing.html"><code>Facing</code></a>, <code>HitBox</code>, <code>Type</code>, <code>Properties</code> for a mod's data, and what helps to move it:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">foreach</span> (<span class="k">var</span> enemy <span class="k">in</span> <a class="t" href="../api/Game.html">Game</a>.Actors.Enemies.Alive)
+{
+    <span class="k">if</span> (enemy.<span class="f">DistanceTo</span>(<a class="t" href="../api/Game.html">Game</a>.Link) &lt; <span class="n">40</span>)
+        enemy.<span class="f">SetVelocityAwayFrom</span>(<a class="t" href="../api/Game.html">Game</a>.Link, <span class="n">16</span>);
+    <span class="k">else</span> <span class="k">if</span> (enemy.<span class="f">Touches</span>(<a class="t" href="../api/Game.html">Game</a>.Link))
+        enemy.<span class="f">Kill</span>();
+}</code></pre></div>
+<ul>
+<li>What has health (<a href="../api/Creature.html">Creature</a>: every sprite, Link) adds <code>Health</code>, <code>Damage</code>, <code>Kill</code>, and the events
+<code>Damaged</code> and <code>Died</code>.</li>
+<li>A <a href="../api/Sprite.html">Sprite</a> adds the game's own state: <a class="codelink" href="../api/State.html"><code>State</code></a>, <code>AiState</code>, the timers, <code>Frame</code>, <code>Palette</code>, the flags
+(<code>Invincible</code>, <code>Harmless</code>, <code>IsFrozen</code>...), <code>Remove</code>.</li>
+<li>An <a href="../api/Ancilla.html">Ancilla</a> adds <code>Timer</code>, <code>Step</code>, <code>Remove</code>.</li>
+</ul>
+<h2 id="link">Link<a class="anchor" href="#link" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a class="codelink" href="../api/Game.html#Link"><code>Game.Link</code></a> is a <a href="../api/PlayerCharacter.html">PlayerCharacter</a>: where he is, what he is doing, his health and counters, his
+items.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> link = <a class="t" href="../api/Game.html">Game</a>.Link;
+link.<span class="f">Heal</span>(<span class="n">8</span>);                        <span class="c">// one heart: health counts in eighths of a heart</span>
+link.MaxHealth += <span class="n">8</span>;                 <span class="c">// one more heart container</span>
+link.Rupees = <span class="n">500</span>;
+link.Magic = <span class="n">128</span>;                    <span class="c">// a full meter</span>
+<span class="k">if</span> (link.IsBunny) link.<span class="f">ForceNotBunny</span>();
+context.<span class="f">Log</span>(<span class="s">$"{link.State}, facing {link.Facing}, at {link.X},{link.Y}"</span>);</code></pre></div>
+<p><code>Damage</code> and <code>Kill</code> on Link go through the game: he flashes, the sound plays, the game is over when he is out of
+health. His items are in <a href="../mod/items-and-the-game-file.html">Items and the game file</a>.</p>
+<h2 id="making-actors-appear">Making actors appear<a class="anchor" href="#making-actors-appear" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> guard = <a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Octorok].<span class="f">Spawn</span>(<a class="t" href="../api/Game.html">Game</a>.Link.X + <span class="n">32</span>, <a class="t" href="../api/Game.html">Game</a>.Link.Y);
+<span class="k">if</span> (guard != <span class="k">null</span>)
+    guard.Health = <span class="n">20</span>;
+
+<span class="k">var</span> bomb = <a class="t" href="../api/Game.html">Game</a>.Ancillas[<a class="t" href="../api/AncillaId.html">AncillaId</a>.Bomb].<span class="f">LaunchFromLink</span>();      <span class="c">// as Link places one</span>
+<span class="k">var</span> arrow = <a class="t" href="../api/Game.html">Game</a>.Effects.<span class="f">ShootArrowWithoutBow</span>();                <span class="c">// the game's own effects, started for a mod</span></code></pre></div>
+<p><code>Spawn</code> gives null when the game has no free slot. <code>LaunchFromLink</code> exists for what Link's items launch (bombs,
+arrows, the boomerang, the rods' shots, the lantern's fire, the Somaria block, the powder): <code>CanLaunch</code> says so.</p>
+<h2 id="people">People<a class="anchor" href="#people" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A person put in the world by a mod is a <a href="../api/Person.html">Person</a>: he looks and walks as the game draws him, stands in
+Link's way, and can be talked to.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> hello = <a class="t" href="../api/Game.html">Game</a>.Texts.<span class="f">Add</span>(<span class="s">"Lovely day, [Name]."</span>);
+<a class="t" href="../api/Person.html">Person</a> lady = <span class="k">null</span>;
+<a class="t" href="../api/Game.html">Game</a>.Events.World.AreaEntered.<span class="f">Subscribe</span>(e =&gt;
+{
+    <span class="k">if</span> (e.Area.Id != <a class="t" href="../api/AreaId.html">AreaId</a>.LinksHouse) <span class="k">return</span>;
+    lady = <a class="t" href="../api/Game.html">Game</a>.Actors.<span class="f">Spawn</span>(<a class="t" href="../api/PersonId.html">PersonId</a>.YoungLady, <a class="t" href="../api/Game.html">Game</a>.Link.X + <span class="n">24</span>, <a class="t" href="../api/Game.html">Game</a>.Link.Y + <span class="n">40</span>);
+    lady.LooksAtLink = <span class="k">true</span>;
+    lady.<span class="f">Wander</span>(<span class="n">32</span>);
+    lady.Talked.<span class="f">Subscribe</span>(() =&gt; hello.<span class="f">Show</span>());
+});</code></pre></div>
+<h2 id="next">Next<a class="anchor" href="#next" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><a href="../mod/writing-behaviors.html">Behaviors</a>: how actors act.</li>
+<li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a>: a sprite type of your own.</li>
+<li><a href="../mod/graphics.html">Graphics</a>: an actor's look.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/events.html" rel="prev"><span>Previous</span><strong>Events</strong></a><a class="next" href="../mod/writing-behaviors.html" rel="next"><span>Next</span><strong>Behaviors</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#types">Types</a></li><li class="l2"><a href="#the-actors-there-now">The actors there now</a></li><li class="l2"><a href="#what-every-actor-has">What every actor has</a></li><li class="l2"><a href="#link">Link</a></li><li class="l2"><a href="#making-actors-appear">Making actors appear</a></li><li class="l2"><a href="#people">People</a></li><li class="l2"><a href="#next">Next</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

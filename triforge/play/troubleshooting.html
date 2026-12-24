@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · Triforge</title>
+<meta name="description" content="Paths are written from the Triforge folder (where it is on your system), with \ as on Windows; on Linux and macOS, read /.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/play/troubleshooting.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Troubleshooting · Triforge">
+<meta property="og:description" content="Paths are written from the Triforge folder (where it is on your system), with \ as on Windows; on Linux and macOS, read /.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/play/troubleshooting.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html" aria-current="true">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../play/index.html">Player guide</a></li></ul><h2>Getting started</h2><ul><li><a href="../play/installing.html">Installing</a></li><li><a href="../play/first-start-and-your-rom.html">First start and your ROM</a></li><li><a href="../play/supported-game-versions.html">Supported game versions</a></li></ul><h2>The launcher</h2><ul><li><a href="../play/profiles.html">Profiles</a></li><li><a href="../play/game-data.html">Game data</a></li><li><a href="../play/installing-mods.html">Installing and updating mods</a></li><li><a href="../play/saves-and-backups.html">Saves and backups</a></li><li><a href="../play/achievements.html">Achievements</a></li></ul><h2>The game</h2><ul><li><a href="../play/game-options.html">Game options</a></li><li><a href="../play/controls.html">Controls</a></li></ul><h2>Playing together</h2><ul><li><a href="../play/playing-online.html">Playing online</a></li><li><a href="../play/dedicated-server.html">Dedicated server</a></li></ul><h2>Help</h2><ul><li><a href="../play/troubleshooting.html" aria-current="page">Troubleshooting</a></li><li><a href="../play/faq.html">FAQ</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../play/index.html">Play</a></li><li aria-current="page">Troubleshooting</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#starting-triforge">Starting Triforge</a></li><li class="l3"><a href="#the-launchers-window-does-not-open-on-linux">The launcher&#x27;s window does not open on Linux</a></li><li class="l3"><a href="#macos-refuses-to-open-triforge">macOS refuses to open Triforge</a></li><li class="l3"><a href="#windows-shows-windows-protected-your-pc">Windows shows &quot;Windows protected your PC&quot;</a></li><li class="l3"><a href="#the-game-says-triforge-starts-from-its-launcher">The game says &quot;Triforge starts from its launcher&quot;</a></li><li class="l3"><a href="#the-launcher-says-the-games-files-are-missing">The launcher says &quot;The game&#x27;s files are missing.&quot;</a></li><li class="l3"><a href="#the-games-data-is-missing">&quot;The game&#x27;s data is missing&quot;</a></li><li class="l3"><a href="#the-game-is-running-already">&quot;The game is running already.&quot;</a></li><li class="l2"><a href="#your-rom">Your ROM</a></li><li class="l3"><a href="#the-rom-is-not-recognised">The ROM is not recognised</a></li><li class="l3"><a href="#triforge-cannot-play-this-version-yet">&quot;Triforge cannot play this version yet&quot;</a></li><li class="l2"><a href="#mods">Mods</a></li><li class="l3"><a href="#a-mod-does-not-install">A mod does not install</a></li><li class="l3"><a href="#a-mod-does-not-load">A mod does not load</a></li><li class="l3"><a href="#a-mods-line-cannot-be-changed-in-the-launcher">A mod&#x27;s line cannot be changed in the launcher</a></li><li class="l3"><a href="#joining-an-online-game-is-refused">Joining an online game is refused</a></li><li class="l2"><a href="#files-and-folders">Files and folders</a></li><li class="l3"><a href="#settings-saves-or-profiles-are-not-kept">Settings, saves or profiles are not kept</a></li><li class="l3"><a href="#something-was-removed-by-mistake">Something was removed by mistake</a></li><li class="l2"><a href="#where-the-logs-are">Where the logs are</a></li><li class="l2"><a href="#reporting-a-bug">Reporting a bug</a></li></ul></details><h1>Troubleshooting</h1>
+<p>Paths are written from the Triforge folder (<a href="../play/installing.html#where-your-files-are">where it is on your system</a>), with <code>\</code> as
+on Windows; on Linux and macOS, read <code>/</code>.</p>
+<h2 id="starting-triforge">Starting Triforge<a class="anchor" href="#starting-triforge" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<h3 id="the-launchers-window-does-not-open-on-linux">The launcher's window does not open on Linux<a class="anchor" href="#the-launchers-window-does-not-open-on-linux" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>The launcher's window is drawn by WebKitGTK. Install the package of your distribution that provides
+<code>libwebkit2gtk-4.1</code>, then start <code>Launcher/TriforgeLauncher</code> again. If your distribution has none, take the <code>.flatpak</code>
+file instead: it brings its own. See <a href="../play/installing.html#on-linux">Installing</a>.</p>
+<h3 id="macos-refuses-to-open-triforge">macOS refuses to open Triforge<a class="anchor" href="#macos-refuses-to-open-triforge" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Triforge is not signed with an Apple certificate. Allow it once in System Settings &gt; Privacy &amp; Security ("Open Anyway"):
+see <a href="../play/installing.html#on-macos">Installing</a>. A Mac older than macOS 14 cannot open it.</p>
+<h3 id="windows-shows-windows-protected-your-pc">Windows shows "Windows protected your PC"<a class="anchor" href="#windows-shows-windows-protected-your-pc" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>The programs are not signed, and SmartScreen warns about an unknown program the first times. Choose "More info",
+then "Run anyway". Check your download first if you are unsure of it: see
+<a href="../play/installing.html#checking-the-download">Installing</a>.</p>
+<h3 id="the-game-says-triforge-starts-from-its-launcher">The game says "Triforge starts from its launcher"<a class="anchor" href="#the-game-says-triforge-starts-from-its-launcher" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>The game was started alone (<code>Triforge.exe</code>, or <code>Triforge</code> on Linux and macOS). It does not play that way: it plays
+a profile, which the launcher gives it. Press <strong>Open the launcher</strong> in the message, or start
+the launcher yourself: the shortcut or <code>Launcher\TriforgeLauncher.exe</code> on Windows, <code>Launcher/TriforgeLauncher</code> on
+Linux, the application on macOS.</p>
+<p>If the message adds "The launcher is missing", a part of Triforge was removed: install or unpack it again, whole.</p>
+<h3 id="the-launcher-says-the-games-files-are-missing">The launcher says "The game's files are missing."<a class="anchor" href="#the-launcher-says-the-games-files-are-missing" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>The launcher was moved or copied without the rest of Triforge. Install or unpack it again, and keep its folder whole.</p>
+<h3 id="the-games-data-is-missing">"The game's data is missing"<a class="anchor" href="#the-games-data-is-missing" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>The game was started without the game data the launcher makes. Start Triforge from its launcher and give your ROM:
+see <a href="../play/first-start-and-your-rom.html">First start and your ROM</a>.</p>
+<h3 id="the-game-is-running-already">"The game is running already."<a class="anchor" href="#the-game-is-running-already" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Play was pressed while the game started from this launcher is still open. Close the game first.</p>
+<h2 id="your-rom">Your ROM<a class="anchor" href="#your-rom" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<h3 id="the-rom-is-not-recognised">The ROM is not recognised<a class="anchor" href="#the-rom-is-not-recognised" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>"This ROM is not one Triforge knows" means the file's contents are not those of a version Triforge knows.</p>
+<ol>
+<li>Check that the file is an unmodified ROM of a playable version: see
+<a href="../play/supported-game-versions.html">Supported game versions</a>. A patched, translated or changed ROM is another file.</li>
+<li>Check that the file is the ROM itself, ending in <code>.sfc</code> or <code>.smc</code>, and not an archive holding it.</li>
+<li>Compare its SHA-1 with the list in <a href="../play/supported-game-versions.html#checking-a-roms-sha-1-yourself">Supported game versions</a>.</li>
+</ol>
+<p>Every message the launcher gives for a ROM is explained in
+<a href="../play/first-start-and-your-rom.html#when-the-rom-is-refused">First start and your ROM</a>.</p>
+<h3 id="triforge-cannot-play-this-version-yet">"Triforge cannot play this version yet"<a class="anchor" href="#triforge-cannot-play-this-version-yet" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>The ROM is a version Triforge recognises but cannot make game data from. Give one of the playable versions named in
+the message.</p>
+<h2 id="mods">Mods<a class="anchor" href="#mods" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<h3 id="a-mod-does-not-install">A mod does not install<a class="anchor" href="#a-mod-does-not-install" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>When the launcher installs a mod into a profile, the game checks the package. A refused package is reported in a
+dialog titled with the mod's name and "could not be installed", or "installed, with problems". Each line names the
+profile, the file and the reason.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Reason given</th><th scope="col">What it means</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>"… is damaged or was changed (its SHA-256 differs from mod.json's)"</td><td>A file of the package is not the one its author packed. Every file is checked against the SHA-256 the package lists.</td><td>Download the <code>.tfmod</code> again from its author and add it again.</td></tr><tr><td>"… is missing", "… is not listed in mod.json", "it lists no file", "no mod.json in it"</td><td>The package is incomplete or was altered.</td><td>The same.</td></tr><tr><td>"made for a newer Triforge (modding API X.Y, this game has A.B): update the game"</td><td>The mod needs a newer version of Triforge than yours.</td><td>Use a newer Triforge, or an older version of the mod.</td></tr><tr><td>"made for an older Triforge (modding API X.Y, this game has A.B): it needs its author's update"</td><td>The mod was built for a modding API this Triforge no longer has.</td><td>Get a newer version of the mod from its author.</td></tr><tr><td>"made for a newer Triforge (package format N): update the game"</td><td>The package itself is of a kind this Triforge does not read.</td><td>Use a newer Triforge.</td></tr><tr><td>"… needs … which the library does not have."</td><td>The mod needs another mod that is not in the library.</td><td>Add the needed mod's <code>.tfmod</code> to the library, then install again.</td></tr></tbody></table></div>
+<p>The modding API is the set of functions the game offers to mods. It has a version of two numbers. A mod runs when
+the first number is the same as the game's and the second is not higher than the game's.</p>
+<h3 id="a-mod-does-not-load">A mod does not load<a class="anchor" href="#a-mod-does-not-load" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>A mod that is installed but cannot run is not loaded; the rest of the game and the other mods still start. The game
+shows the problem on its loading screen and writes it in the profile's mod log
+(<code>Profiles\&lt;id&gt;\Mods\mods.log</code>), as a line of this form:</p>
+<div class="code" data-lang="text"><pre tabindex="0"><code>14:02:11 [ExampleMod] ERROR cannot run: needs the mod 'OtherMod'</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">After "cannot run:"</th><th scope="col">What it means</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>"made for a newer Triforge (modding API X.Y, this game has A.B): update the game"</td><td>See the table above.</td><td>Use a newer Triforge, or an older version of the mod.</td></tr><tr><td>"made for an older Triforge (modding API X.Y, this game has A.B): it needs its author's update"</td><td>See the table above.</td><td>Get a newer version of the mod.</td></tr><tr><td>"needs the mod 'OtherMod'"</td><td>A mod it needs is not in the profile, or is turned off.</td><td>Install or turn on that mod in the same profile.</td></tr><tr><td>"needs OtherMod 1.2 or newer, the one here is 1.0"</td><td>The needed mod is there, in too old a version.</td><td>Update the needed mod in that profile.</td></tr><tr><td>"needs the mod 'OtherMod', which cannot run"</td><td>The needed mod has a problem of its own.</td><td>Look for that mod's own line in the log.</td></tr><tr><td>"'A' and 'B' need each other (a circle of dependencies)"</td><td>Two mods each need the other.</td><td>Report it to their authors.</td></tr><tr><td>"id '…' already used by …"</td><td>Two mods of the profile have the same id.</td><td>Remove one of them from the profile.</td></tr></tbody></table></div>
+<p>A line reading "… cannot be installed: …" under <code>[packages]</code> in the same log is a package the game refused at its
+start: see <a href="#a-mod-does-not-install">A mod does not install</a>.</p>
+<h3 id="a-mods-line-cannot-be-changed-in-the-launcher">A mod's line cannot be changed in the launcher<a class="anchor" href="#a-mods-line-cannot-be-changed-in-the-launcher" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>"Close the game before changing its files." Mods cannot be turned on, turned off, updated or removed while the game
+runs.</p>
+<h3 id="joining-an-online-game-is-refused">Joining an online game is refused<a class="anchor" href="#joining-an-online-game-is-refused" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Joining needs the same game and exactly the same mods at the same versions as the host. See
+<a href="../play/playing-online.html">Playing online</a>.</p>
+<h2 id="files-and-folders">Files and folders<a class="anchor" href="#files-and-folders" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<h3 id="settings-saves-or-profiles-are-not-kept">Settings, saves or profiles are not kept<a class="anchor" href="#settings-saves-or-profiles-are-not-kept" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Look at the place your files are kept on your system: <a href="../play/installing.html#where-your-files-are">Where your files are</a>. It is
+another place when Triforge was moved into a folder it may not write to (<code>Program Files</code>, <code>/opt</code>), or when you went from
+one kind of file to another (from the Linux archive to the Flatpak). Close Triforge and copy <code>Profiles</code> and
+<code>LauncherData</code> from the old place to the new one.</p>
+<h3 id="something-was-removed-by-mistake">Something was removed by mistake<a class="anchor" href="#something-was-removed-by-mistake" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Profiles, mods and game data removed in the launcher are moved to <code>LauncherData\deleted\</code> and stay there until
+<strong>Settings &gt; Removed profiles and mods &gt; Delete for good…</strong> is used. See <a href="../play/profiles.html#removed-things">Removed things</a>.</p>
+<p>Game files that were replaced can be brought back from a profile's backups: see
+<a href="../play/saves-and-backups.html">Saves and backups</a>.</p>
+<h2 id="where-the-logs-are">Where the logs are<a class="anchor" href="#where-the-logs-are" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">File</th><th scope="col">Written by</th><th scope="col">What it holds</th></tr></thead><tbody><tr><td><code>zelda_debug.log</code></td><td>The game</td><td>The game's own log. It is written anew at each start of the game: copy it before starting the game again.</td></tr><tr><td><code>Profiles\&lt;id&gt;\Mods\mods.log</code></td><td>The game</td><td>The mods of that profile: what was loaded, what each mod logged, every error a mod caused. Each line has the time, the mod's id in brackets, and the message. Written anew at each start.</td></tr><tr><td><code>LauncherData\launcher-error.log</code></td><td>The launcher</td><td>The reason of each crash of the launcher, with its date.</td></tr><tr><td><code>LauncherData\editor-errors.log</code></td><td>The GD Editor</td><td>The GD Editor's errors.</td></tr></tbody></table></div>
+<p><code>&lt;id&gt;</code> is the profile's folder name. <strong>More &gt; Open the folder</strong> in a profile's page opens that folder
+(<strong>Show in Finder</strong> on macOS, <strong>Show in Files</strong> on Android).</p>
+<h2 id="reporting-a-bug">Reporting a bug<a class="anchor" href="#reporting-a-bug" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Report bugs in <a href="https://github.com/Lejiww/Triforge/issues" class="ext" rel="noopener">the project's issues</a>. Give:</p>
+<ul>
+<li>the version of Triforge (the launcher's <strong>Settings &gt; About</strong>) and your system;</li>
+<li>the version of the game you play, as the launcher names it (USA, France, Japan 1.0…);</li>
+<li>the mods of the profile, with their versions, or "no mod";</li>
+<li>what you did, what you expected and what happened, and whether it happens again with every mod turned off;</li>
+<li><code>zelda_debug.log</code> and the profile's <code>mods.log</code>, copied right after the problem; <code>launcher-error.log</code> for a
+problem of the launcher.</li>
+</ul>
+<blockquote class="callout callout--warning"><p><strong>Warning:</strong> Never attach a ROM, nor anything made from one: no <code>.sfc</code> or <code>.smc</code> file, and nothing from
+<code>LauncherData\roms\</code> (<code>rom.sfc</code>, <code>zelda3_assets.dat</code>, <code>zelda3_assets.tables</code>).</p></blockquote></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../play/dedicated-server.html" rel="prev"><span>Previous</span><strong>Dedicated server</strong></a><a class="next" href="../play/faq.html" rel="next"><span>Next</span><strong>FAQ</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#starting-triforge">Starting Triforge</a></li><li class="l3"><a href="#the-launchers-window-does-not-open-on-linux">The launcher&#x27;s window does not open on Linux</a></li><li class="l3"><a href="#macos-refuses-to-open-triforge">macOS refuses to open Triforge</a></li><li class="l3"><a href="#windows-shows-windows-protected-your-pc">Windows shows &quot;Windows protected your PC&quot;</a></li><li class="l3"><a href="#the-game-says-triforge-starts-from-its-launcher">The game says &quot;Triforge starts from its launcher&quot;</a></li><li class="l3"><a href="#the-launcher-says-the-games-files-are-missing">The launcher says &quot;The game&#x27;s files are missing.&quot;</a></li><li class="l3"><a href="#the-games-data-is-missing">&quot;The game&#x27;s data is missing&quot;</a></li><li class="l3"><a href="#the-game-is-running-already">&quot;The game is running already.&quot;</a></li><li class="l2"><a href="#your-rom">Your ROM</a></li><li class="l3"><a href="#the-rom-is-not-recognised">The ROM is not recognised</a></li><li class="l3"><a href="#triforge-cannot-play-this-version-yet">&quot;Triforge cannot play this version yet&quot;</a></li><li class="l2"><a href="#mods">Mods</a></li><li class="l3"><a href="#a-mod-does-not-install">A mod does not install</a></li><li class="l3"><a href="#a-mod-does-not-load">A mod does not load</a></li><li class="l3"><a href="#a-mods-line-cannot-be-changed-in-the-launcher">A mod&#x27;s line cannot be changed in the launcher</a></li><li class="l3"><a href="#joining-an-online-game-is-refused">Joining an online game is refused</a></li><li class="l2"><a href="#files-and-folders">Files and folders</a></li><li class="l3"><a href="#settings-saves-or-profiles-are-not-kept">Settings, saves or profiles are not kept</a></li><li class="l3"><a href="#something-was-removed-by-mistake">Something was removed by mistake</a></li><li class="l2"><a href="#where-the-logs-are">Where the logs are</a></li><li class="l2"><a href="#reporting-a-bug">Reporting a bug</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

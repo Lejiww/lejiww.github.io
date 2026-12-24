@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules and limits · Triforge</title>
+<meta name="description" content="Never share any data of the original game: no byte of the ROM, no graphic taken out of it, no music, no .zspr holding the original sheet. Each player brings their own game. What a mod needs of it, it makes as the game runs, from the game the player loaded: Game.Graphics gives every sheet, Game.Sprit">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/rules-and-limits.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Rules and limits · Triforge">
+<meta property="og:description" content="Never share any data of the original game: no byte of the ROM, no graphic taken out of it, no music, no .zspr holding the original sheet. Each player brings their own game. What a mod needs of it, it makes as the game runs, from the game the player loaded: Game.Graphics gives every sheet, Game.Sprit">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/rules-and-limits.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html" aria-current="page">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Rules and limits</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#rules">Rules</a></li><li class="l3"><a href="#nothing-of-the-original-game-in-a-mod">Nothing of the original game in a mod</a></li><li class="l3"><a href="#changes-happen-between-frames">Changes happen between frames</a></li><li class="l3"><a href="#what-a-mod-draws-lasts-one-frame">What a mod draws lasts one frame</a></li><li class="l3"><a href="#the-game-is-deterministic-keep-it-so">The game is deterministic: keep it so</a></li><li class="l3"><a href="#a-mod-that-fails-does-not-stop-the-game">A mod that fails does not stop the game</a></li><li class="l3"><a href="#with-other-mods">With other mods</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#the-versions-of-the-game">The versions of the game</a></li><li class="l2"><a href="#the-versions-of-the-api">The versions of the API</a></li></ul></details><h1>Rules and limits</h1>
+<h2 id="rules">Rules<a class="anchor" href="#rules" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<h3 id="nothing-of-the-original-game-in-a-mod">Nothing of the original game in a mod<a class="anchor" href="#nothing-of-the-original-game-in-a-mod" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Never share any data of the original game: no byte of the ROM, no graphic taken out of it, no music, no <code>.zspr</code>
+holding the original sheet. Each player brings their own game. What a mod needs of it, it makes as the game runs,
+from the game the player loaded: <a class="codelink" href="../api/Game.html#Graphics"><code>Game.Graphics</code></a> gives every sheet, <code>Game.Sprites[...].Pictures</code> the game's
+sprites, <a class="codelink" href="../api/ModWorld.html#CopyArea"><code>ModWorld.CopyArea</code></a> an area.</p>
+<p>The build warns (<code>warning TFGAME</code>) and the package refuses a ROM or a game data file
+(<a href="../mod/publishing-a-mod.html">Publishing a mod</a>).</p>
+<h3 id="changes-happen-between-frames">Changes happen between frames<a class="anchor" href="#changes-happen-between-frames" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Events are raised at the end of a frame of the game, except <a class="codelink" href="../api/EventHub.InputEvents.html#Read"><code>Game.Events.Input.Read</code></a>. A handler may change the
+game freely; the change applies at the next frame.</p>
+<h3 id="what-a-mod-draws-lasts-one-frame">What a mod draws lasts one frame<a class="anchor" href="#what-a-mod-draws-lasts-one-frame" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Draw again each frame.</p>
+<h3 id="the-game-is-deterministic-keep-it-so">The game is deterministic: keep it so<a class="anchor" href="#the-game-is-deterministic-keep-it-so" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>With the same start and the same buttons each frame, the game plays the same. Replays, races and playing together
+rely on it.</p>
+<ul>
+<li>Take chance from <a class="codelink" href="../api/Game.html#Random"><code>Game.Random</code></a>, never from <code>new System.Random()</code>. It has a seed, it is apart from the game's
+own, and it is kept in the game file and in save states.</li>
+<li>Never let the clock (<code>DateTime</code>, <code>Stopwatch</code>) decide anything of the game.</li>
+<li>Nothing that changes the game may depend on the picture or on its speed.</li>
+<li>What the mod must find again with a saved state goes in <a class="codelink" href="../api/ModContext.html#FileData"><code>context.FileData</code></a>.</li>
+</ul>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Random.Seed = <span class="n">1234</span>;                             <span class="c">// a race: the same chance for everyone</span>
+<span class="k">int</span> prize = <a class="t" href="../api/Game.html">Game</a>.Random.<span class="f">Next</span>(<span class="n">3</span>);</code></pre></div>
+<h3 id="a-mod-that-fails-does-not-stop-the-game">A mod that fails does not stop the game<a class="anchor" href="#a-mod-that-fails-does-not-stop-the-game" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>An error is written once to <code>Mods/mods.log</code> and the game goes on. A sprite type at fault is removed, a screen at
+fault closes.</p>
+<h3 id="with-other-mods">With other mods<a class="anchor" href="#with-other-mods" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<ul>
+<li>Names, never numbers: the game's things have names in the API (<a class="codelink" href="../api/SpriteId.html#Octorok"><code>SpriteId.Octorok</code></a>, <a class="codelink" href="../api/MusicTrack.html#Kakariko"><code>MusicTrack.Kakariko</code></a>).
+They hold for every version of the game.</li>
+<li>Other mods change the game too. Read the state when it is needed rather than keeping a copy, and undo with
+<code>Reset</code> rather than by writing an old value back.</li>
+<li>New rooms, entrances and types get their numbers from the API (<code>FirstFreeRoom</code>, <code>Add</code>, <code>Register</code>): two mods
+never take the same.</li>
+</ul>
+<h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><strong>Rendering.</strong> A mod cannot add its own rendering passes (shaders): it draws pictures and changes colors and
+light.</li>
+<li><strong>Japanese versions.</strong> The letters a mod adds to the font (accents...) do not exist there.</li>
+<li><strong>Worlds.</strong> A world is a grid of 8 x 8 cells of 512 pixels. For more, several worlds are joined by their edges.
+An area takes any rectangle of cells.</li>
+<li><strong>Rooms.</strong> A room is 512 x 512 pixels. A big room joins several, played as one. In a room: 16 pots, blocks and
+torches at most, together.</li>
+<li><strong>Controllers.</strong> The second controller is not read.</li>
+<li><strong>The mod kit</strong> (the template, its setup, the dev panel) is for Windows. A finished mod runs wherever the game
+runs.</li>
+</ul>
+<h2 id="the-versions-of-the-game">The versions of the game<a class="anchor" href="#the-versions-of-the-game" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Triforge plays every official version of the game, and a mod is the same for all of them. Where versions differ
+(a text, a letter, a tune), the API answers for the version the player has. A mod that names things rather than
+counting bytes has nothing to do.</p>
+<h2 id="the-versions-of-the-api">The versions of the API<a class="anchor" href="#the-versions-of-the-api" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The API has a version: major, minor (<a class="codelink" href="../api/ModApi.html#Version"><code>ModApi.Version</code></a>). A new minor version adds things and breaks nothing. A new
+major version may change or remove things.</p>
+<ul>
+<li>A mod's library records the version it was built with; nothing is written by hand (<a class="codelink" href="../api/Mod.html#ApiVersion"><code>Mod.ApiVersion</code></a> reads it).</li>
+<li>The game runs a mod built for the same major version and for its own minor version or an older one. Any other is
+refused, when its package is installed and when it loads, and the loading screen says why: made for an older
+Triforge (its author rebuilds it), or for a newer one (the player updates the game).</li>
+<li>What changes in each version is listed in the repository's <code>docs/API-CHANGELOG.md</code>.</li>
+<li>A member about to go is first marked obsolete, for at least one minor version: the build of a mod using it warns,
+and says what to use instead.</li>
+</ul>
+<p><strong>Outside this promise</strong>, and free to change at any version: <a class="codelink" href="../api/Game.html#Memory"><code>Game.Memory</code></a> (the game's own memory, by its names in the
+original code), the bytes the game stores things as (<code>FromStored</code>, <a class="codelink" href="../api/RoomDefinition.html#Header"><code>RoomDefinition.Header</code></a>, <a class="codelink" href="../api/RoomDefinition.html#Decode"><code>RoomDefinition.Decode</code></a>),
+and anything reached without the API. A mod's package whose library references the game's own code is refused.</p>
+<p><a class="codelink" href="../api/Game.html#Version"><code>Game.Version</code></a> is Triforge's own version, not the API's.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/compatibility-and-versioning.html" rel="prev"><span>Previous</span><strong>Compatibility and versioning</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#rules">Rules</a></li><li class="l3"><a href="#nothing-of-the-original-game-in-a-mod">Nothing of the original game in a mod</a></li><li class="l3"><a href="#changes-happen-between-frames">Changes happen between frames</a></li><li class="l3"><a href="#what-a-mod-draws-lasts-one-frame">What a mod draws lasts one frame</a></li><li class="l3"><a href="#the-game-is-deterministic-keep-it-so">The game is deterministic: keep it so</a></li><li class="l3"><a href="#a-mod-that-fails-does-not-stop-the-game">A mod that fails does not stop the game</a></li><li class="l3"><a href="#with-other-mods">With other mods</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#the-versions-of-the-game">The versions of the game</a></li><li class="l2"><a href="#the-versions-of-the-api">The versions of the API</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a mod works · Triforge</title>
+<meta name="description" content="A C# class library in its own folder, Mods/&lt;Id&gt;/, with its Content and Data folders beside it. The game loads every library it finds there and makes one instance of each class deriving from Mod. There is nothing to enable: a mod in the folder is loaded. Players get a mod as one file, a .tfmod, that ">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/how-a-mod-works.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="How a mod works · Triforge">
+<meta property="og:description" content="A C# class library in its own folder, Mods/&lt;Id&gt;/, with its Content and Data folders beside it. The game loads every library it finds there and makes one instance of each class deriving from Mod. There is nothing to enable: a mod in the folder is loaded. Players get a mod as one file, a .tfmod, that ">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/how-a-mod-works.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html" aria-current="page">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">How a mod works</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#what-a-mod-is">What a mod is</a></li><li class="l2"><a href="#when-its-code-runs">When its code runs</a></li><li class="l2"><a href="#a-frame-of-the-game">A frame of the game</a></li><li class="l2"><a href="#the-mods-own-things">The mod&#x27;s own things</a></li><li class="l2"><a href="#identity-versions-dependencies">Identity, versions, dependencies</a></li><li class="l2"><a href="#when-a-mod-fails">When a mod fails</a></li><li class="l2"><a href="#the-rules-that-matter">The rules that matter</a></li></ul></details><h1>How a mod works</h1>
+<h2 id="what-a-mod-is">What a mod is<a class="anchor" href="#what-a-mod-is" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A C# class library in its own folder, <code>Mods/&lt;Id&gt;/</code>, with its <code>Content</code> and <code>Data</code> folders beside it. The game loads
+every library it finds there and makes one instance of each class deriving from <a href="../api/Mod.html">Mod</a>. There is nothing to
+enable: a mod in the folder is loaded. Players get a mod as one file, a <code>.tfmod</code>, that the game installs into that
+folder (<a href="../mod/publishing-a-mod.html">Publishing a mod</a>).</p>
+<p>A mod is built against two libraries of the game:</p>
+<ul>
+<li><code>Triforge.Api</code>: everything, as objects under <a href="../api/Game.html">Game</a>. One line reaches it all: <code>using Triforge.Api;</code></li>
+<li><code>Triforge.Presentation</code>: the HD screens (<a href="../mod/screens-and-menus.html">Screens and menus</a>).</li>
+</ul>
+<p>The original game's code and the engine are not reached directly: a mod goes through the API.</p>
+<h2 id="when-its-code-runs">When its code runs<a class="anchor" href="#when-its-code-runs" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">Method</th><th scope="col">When</th><th scope="col">What it is for</th></tr></thead><tbody><tr><td><code>Load(context)</code></td><td>Once at start, after the game's data is read. Mods load in the order of their dependencies.</td><td>Subscribe to events, register sprites, items, rooms, worlds, texts.</td></tr><tr><td><code>LoadContent(context)</code></td><td>After every mod's <code>Load</code>.</td><td>Load pictures, sounds and files; <a class="codelink" href="../api/ModContext.html#Progress"><code>context.Progress</code></a> shows each step on the loading screen.</td></tr><tr><td><code>LoadServer(server)</code></td><td>Once at start, after <code>Load</code>.</td><td>The mod's part on the server (<a href="../mod/multiplayer.html">Multiplayer</a>).</td></tr><tr><td><code>PostLoad(context)</code></td><td>Once every mod is loaded.</td><td>Work with what other mods registered.</td></tr><tr><td><code>OnSaving(data)</code></td><td>Each time the game writes the game file.</td><td>Put the last values in the mod's file data.</td></tr><tr><td><code>Unload()</code></td><td>When the game closes.</td><td></td></tr></tbody></table></div>
+<p>After that, a mod runs only when the game calls it: an event's handler, a behavior's <code>Update</code>, a sprite type's
+<code>Update</code> and <code>Draw</code>, a screen's methods.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Load</span>(<a class="t" href="../api/ModContext.html">ModContext</a> context)
+{
+    <a class="t" href="../api/Game.html">Game</a>.Events.Game.FileStarted.<span class="f">Subscribe</span>(e =&gt; <span class="f">Log</span>(<span class="s">"A game file is played"</span>));
+}
+
+<span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">LoadContent</span>(<a class="t" href="../api/ModContext.html">ModContext</a> context)
+{
+    context.<span class="f">Progress</span>(<span class="s">"Reading the pictures"</span>, <span class="n">1</span>, <span class="n">2</span>);
+}
+
+<span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">PostLoad</span>(<a class="t" href="../api/ModContext.html">ModContext</a> context)
+{
+    <span class="k">foreach</span> (<span class="k">var</span> type <span class="k">in</span> <a class="t" href="../api/Game.html">Game</a>.ModTypes)
+        <span class="f">Log</span>(<span class="s">$"A mod's sprite type: {type.Name}"</span>);
+}</code></pre></div>
+<h2 id="a-frame-of-the-game">A frame of the game<a class="anchor" href="#a-frame-of-the-game" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The game runs 60 frames a second. Each frame it reads the buttons, runs the original game's logic for one frame,
+then draws. Events are raised at the end of the frame, except <a class="codelink" href="../api/EventHub.InputEvents.html#Read"><code>Game.Events.Input.Read</code></a>, raised as the buttons are
+read. In a handler a mod may change the game freely: the change is what the game reads at its next frame.</p>
+<p>What a mod draws lasts one frame. To keep a picture on the screen, draw it each frame from
+<a class="codelink" href="../api/EventHub.FrameEvents.html#Ended"><code>Game.Events.Frame.Ended</code></a>.</p>
+<h2 id="the-mods-own-things">The mod's own things<a class="anchor" href="#the-mods-own-things" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a href="../api/ModContext.html">ModContext</a>, given to <code>Load</code>, is what belongs to the mod:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">string</span> file = context.<span class="f">PathOf</span>(<span class="s">"Content/notes.txt"</span>);          <span class="c">// a file of the mod's folder</span>
+<a class="t" href="../api/ModImage.html">ModImage</a> icon = context.<span class="f">LoadImage</span>(<span class="s">"Content/icon.png"</span>);      <span class="c">// a picture of it</span>
+<span class="k">bool</span> hard = context.Settings.<span class="f">Get</span>(<span class="s">"hard"</span>, <span class="k">false</span>);            <span class="c">// a choice of the player, for every game file</span>
+<span class="k">int</span> score = context.FileData.<span class="f">Get</span>(<span class="s">"score"</span>, <span class="n">0</span>);               <span class="c">// a value of the game file played</span>
+context.<span class="f">Log</span>(<span class="s">$"hard mode: {hard}, score: {score}"</span>);</code></pre></div>
+<ul>
+<li><code>Settings</code> is written to the mod's <code>settings.json</code>. <code>FileData</code> is saved with the game file, and restored with a
+save state. Values a mod keeps only in its own fields do not come back with a save state.</li>
+<li>A mod's data on any object of the game goes in that object's <code>Properties</code>, under a key the mod declares:</li>
+</ul>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> enraged = <span class="k">new</span> <a class="t" href="../api/PropertyKey-T.html">PropertyKey</a>&lt;<span class="k">bool</span>&gt;(<span class="s">"enraged"</span>, <span class="k">false</span>);
+<a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Octorok].Spawned.<span class="f">Subscribe</span>(e =&gt; e.Actor.Properties.<span class="f">Set</span>(enraged, <span class="k">true</span>));</code></pre></div>
+<h2 id="identity-versions-dependencies">Identity, versions, dependencies<a class="anchor" href="#identity-versions-dependencies" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">Property</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>Id</code></td><td>The internal name: letters, digits and <code>_</code>. It names the mod's folder, its saved data and what it registers; other mods depend on it. Never change it once the mod is shared.</td></tr><tr><td><code>Name</code>, <code>Author</code>, <code>Description</code>, <code>Website</code></td><td>Shown to the player in the MODS tab.</td></tr><tr><td><code>Version</code></td><td>major.minor.patch. A fix is published with a new version: the game replaces an installed mod when the version differs.</td></tr><tr><td><code>ApiVersion</code></td><td>The API the mod was built for. A mod built for another major version of the API is refused, and the loading screen says so.</td></tr><tr><td><code>Dependencies</code></td><td>The mods it needs, loaded before it: <code>"OtherMod"</code>, or <code>"OtherMod&gt;=1.2"</code>. If one is missing or too old, the mod is not loaded and the loading screen says why.</td></tr></tbody></table></div>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Website =&gt; <span class="s">"https://example.org/my-mod"</span>;
+<span class="k">public</span> <span class="k">override</span> <span class="k">string</span>[] Dependencies =&gt; <span class="k">new</span>[] { <span class="s">"OtherMod&gt;=1.2"</span> };</code></pre></div>
+<h2 id="when-a-mod-fails">When a mod fails<a class="anchor" href="#when-a-mod-fails" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>An exception in a mod is written once to <code>Mods/mods.log</code>, with its stack, and the game goes on. A sprite type that
+fails is removed, a screen that fails closes, a behavior that fails stops and the game's own takes over. A mod that
+fails in <code>Load</code> keeps the game on its loading screen, which shows the error.</p>
+<h2 id="the-rules-that-matter">The rules that matter<a class="anchor" href="#the-rules-that-matter" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A mod never contains the original game's files, takes its randomness from <a class="codelink" href="../api/Game.html#Random"><code>Game.Random</code></a>, and reads the buttons
+from the game. The full list, and why: <a href="../mod/rules-and-limits.html">Rules and limits</a>.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/your-first-mod.html" rel="prev"><span>Previous</span><strong>Your first mod</strong></a><a class="next" href="../mod/events.html" rel="next"><span>Next</span><strong>Events</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#what-a-mod-is">What a mod is</a></li><li class="l2"><a href="#when-its-code-runs">When its code runs</a></li><li class="l2"><a href="#a-frame-of-the-game">A frame of the game</a></li><li class="l2"><a href="#the-mods-own-things">The mod&#x27;s own things</a></li><li class="l2"><a href="#identity-versions-dependencies">Identity, versions, dependencies</a></li><li class="l2"><a href="#when-a-mod-fails">When a mod fails</a></li><li class="l2"><a href="#the-rules-that-matter">The rules that matter</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

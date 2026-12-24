@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound · Triforge</title>
+<meta name="description" content="Game.Sound (GameSound) plays the game&#x27;s sound effects and music, replaces them with files, plays the mod&#x27;s own sounds and loops, and lets a mod process chosen sounds itself.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/sound.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Sound · Triforge">
+<meta property="og:description" content="Game.Sound (GameSound) plays the game&#x27;s sound effects and music, replaces them with files, plays the mod&#x27;s own sounds and loops, and lets a mod process chosen sounds itself.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/sound.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html" aria-current="page">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Sound</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-games-sounds">The game&#x27;s sounds</a></li><li class="l2"><a href="#your-files">Your files</a></li><li class="l2"><a href="#replacing-the-games-sounds">Replacing the game&#x27;s sounds</a></li><li class="l2"><a href="#loops">Loops</a></li><li class="l2"><a href="#send-buses-your-own-effects">Send buses: your own effects</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Sound</h1>
+<p><a class="codelink" href="../api/Game.html#Sound"><code>Game.Sound</code></a> (<a href="../api/GameSound.html">GameSound</a>) plays the game's sound effects and music, replaces them with files, plays the
+mod's own sounds and loops, and lets a mod process chosen sounds itself.</p>
+<h2 id="the-games-sounds">The game's sounds<a class="anchor" href="#the-games-sounds" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">PlayEffect</span>(<a class="t" href="../api/SoundEffect.html">SoundEffect</a>.Secret);            <span class="c">// the little tune of a secret found</span>
+<a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">PlayMusic</span>(<a class="t" href="../api/MusicTrack.html">MusicTrack</a>.DarkWorld);
+<a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">PlayAmbient</span>(<a class="t" href="../api/AmbientSound.html">AmbientSound</a>.HeavyRain);       <span class="c">// the game sets its own again at each change of place</span>
+<a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">FadeOutMusic</span>();</code></pre></div>
+<p><a href="../api/SoundEffect.html">SoundEffect</a>, <a href="../api/MusicTrack.html">MusicTrack</a> and <a href="../api/AmbientSound.html">AmbientSound</a> name every sound of the game.</p>
+<h2 id="your-files">Your files<a class="anchor" href="#your-files" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Sound files go in the mod's <code>Content</code> folder.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">PlayEffectFile</span>(context, <span class="s">"Content/click.ogg"</span>);
+<a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">PlayEffectFile</span>(context, <span class="s">"Content/click.ogg"</span>, pan: -<span class="n">0.5f</span>, volume: <span class="n">0.6f</span>);   <span class="c">// to the left, softer</span>
+<a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">PlayMusicFile</span>(context, <span class="s">"Content/theme.ogg"</span>, loopSeconds: <span class="n">4.2</span>);            <span class="c">// loops back to 4.2 s</span></code></pre></div>
+<h2 id="replacing-the-games-sounds">Replacing the game's sounds<a class="anchor" href="#replacing-the-games-sounds" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">ReplaceEffect</span>(context, <a class="t" href="../api/SoundEffect.html">SoundEffect</a>.Secret, <span class="s">"Content/chime.ogg"</span>);
+<a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">ReplaceMusic</span>(context, <a class="t" href="../api/MusicTrack.html">MusicTrack</a>.Kakariko, <span class="s">"Content/village.ogg"</span>, loopSeconds: <span class="n">0</span>);
+<a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">ResetEffect</span>(<a class="t" href="../api/SoundEffect.html">SoundEffect</a>.Secret);           <span class="c">// the game's own again</span>
+<a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">ResetMusic</span>(<a class="t" href="../api/MusicTrack.html">MusicTrack</a>.Kakariko);</code></pre></div>
+<p>A whole music pack (one file a track, as the MSU-1 packs) is given as a function from the track's number to its
+file:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">string</span> folder = context.<span class="f">PathOf</span>(<span class="s">"Content/pack"</span>);
+<a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">UseMusicPack</span>(track =&gt; Path.<span class="f">Combine</span>(folder, <span class="s">$"track-{track}.ogg"</span>));</code></pre></div>
+<h2 id="loops">Loops<a class="anchor" href="#loops" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A stream, crickets, the wind: <code>PlayLoop</code> plays without end, with a volume and a position that can change at any
+time without a click, and <code>Stop</code> fades it out.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> crickets = <a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">PlayLoop</span>(context, <span class="s">"Content/crickets.ogg"</span>, volume: <span class="n">0</span>);
+<a class="t" href="../api/Game.html">Game</a>.Events.Frame.Ended.<span class="f">Subscribe</span>(e =&gt;
+{
+    <span class="k">if</span> (crickets != <span class="k">null</span>)
+        crickets.Volume = <a class="t" href="../api/Game.html">Game</a>.Time.IsNight ? <span class="n">0.5f</span> : <span class="n">0f</span>;      <span class="c">// it rises and falls smoothly</span>
+});</code></pre></div>
+<h2 id="send-buses-your-own-effects">Send buses: your own effects<a class="anchor" href="#send-buses-your-own-effects" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A mod can process chosen sounds of the game itself (reverb, echo, filters) without touching the original sound. It
+opens a <strong>bus</strong>, sends sounds to it, and gives a function that receives the bus and writes the processed sound.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> bus = <a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">CreateBus</span>(context, <span class="s">"echo"</span>);
+<span class="k">if</span> (bus != <span class="k">null</span>)
+{
+    <span class="k">var</span> delay = <span class="k">new</span> <span class="k">float</span>[bus.SampleRate];             <span class="c">// half a second, stereo</span>
+    <span class="k">int</span> at = <span class="n">0</span>;
+    bus.Effects = <span class="n">0.6f</span>;                                <span class="c">// every sound effect, at 60 %</span>
+    bus.<span class="f">SetEffect</span>(<a class="t" href="../api/SoundEffect.html">SoundEffect</a>.LowHealthBeep, <span class="n">0</span>);       <span class="c">// except the low health beep</span>
+    bus.Process = block =&gt;
+    {
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; block.Frames * <span class="n">2</span>; i++)
+        {
+            <span class="k">float</span> echoed = delay[at];
+            delay[at] = block.Input[i] + echoed * <span class="n">0.4f</span>;
+            block.Output[i] = echoed;                  <span class="c">// the processed sound alone</span>
+            at = (at + <span class="n">1</span>) % delay.Length;
+        }
+    };
+}</code></pre></div>
+<ul>
+<li><strong>What is sent</strong>, each with a send level from 0 to 1 (nothing at first): the sound effects (<code>Effects</code>, or one by
+one with <code>SetEffect</code>), the ambient loops (<code>Ambients</code>, <code>SetAmbient</code>), the music (<code>Music</code>), and the mod's own files
+(<code>bus.PlayEffectFile</code>).</li>
+<li><strong>The function</strong> receives one <a href="../api/SoundBusBlock.html">SoundBusBlock</a> a frame of the game: <code>Input</code> is the bus in
+interleaved stereo from -1 to 1, <code>Frames</code> its length; it writes the processed sound into <code>Output</code>, which is mixed
+with the game's at the level <code>Return</code>.</li>
+<li>It runs while the sound is being made: do sound only, quickly, with no allocation, touching nothing of the game,
+and keep nothing of the block after the call. A function that throws is logged and removed.</li>
+<li>Change the settings from the game's side (an event, a frame): the function reads them at the next block.</li>
+<li>There are 4 buses for all mods together: <code>CreateBus</code> gives null when none is left. <code>bus.Close()</code> gives one back.</li>
+</ul>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>The original sound is never changed: with no mod, the game sounds as it always did.</li>
+<li>The player's options (music or effects off) apply to everything a mod plays.</li>
+<li>Never ship music or samples taken out of the game.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/graphics.html" rel="prev"><span>Previous</span><strong>Graphics</strong></a><a class="next" href="../mod/the-world.html" rel="next"><span>Next</span><strong>The world</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#the-games-sounds">The game&#x27;s sounds</a></li><li class="l2"><a href="#your-files">Your files</a></li><li class="l2"><a href="#replacing-the-games-sounds">Replacing the game&#x27;s sounds</a></li><li class="l2"><a href="#loops">Loops</a></li><li class="l2"><a href="#send-buses-your-own-effects">Send buses: your own effects</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

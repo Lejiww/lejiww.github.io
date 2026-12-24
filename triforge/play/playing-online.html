@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playing online · Triforge</title>
+<meta name="description" content="Several players can play together, each in their own game file, on one server: a player&#x27;s own game that hosts, or a dedicated server. This page is for the players who join and for the player who hosts from the game.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/play/playing-online.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Playing online · Triforge">
+<meta property="og:description" content="Several players can play together, each in their own game file, on one server: a player&#x27;s own game that hosts, or a dedicated server. This page is for the players who join and for the player who hosts from the game.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/play/playing-online.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html" aria-current="true">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../play/index.html">Player guide</a></li></ul><h2>Getting started</h2><ul><li><a href="../play/installing.html">Installing</a></li><li><a href="../play/first-start-and-your-rom.html">First start and your ROM</a></li><li><a href="../play/supported-game-versions.html">Supported game versions</a></li></ul><h2>The launcher</h2><ul><li><a href="../play/profiles.html">Profiles</a></li><li><a href="../play/game-data.html">Game data</a></li><li><a href="../play/installing-mods.html">Installing and updating mods</a></li><li><a href="../play/saves-and-backups.html">Saves and backups</a></li><li><a href="../play/achievements.html">Achievements</a></li></ul><h2>The game</h2><ul><li><a href="../play/game-options.html">Game options</a></li><li><a href="../play/controls.html">Controls</a></li></ul><h2>Playing together</h2><ul><li><a href="../play/playing-online.html" aria-current="page">Playing online</a></li><li><a href="../play/dedicated-server.html">Dedicated server</a></li></ul><h2>Help</h2><ul><li><a href="../play/troubleshooting.html">Troubleshooting</a></li><li><a href="../play/faq.html">FAQ</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../play/index.html">Play</a></li><li aria-current="page">Playing online</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#what-the-game-gives-and-what-needs-a-mod">What the game gives and what needs a mod</a></li><li class="l2"><a href="#the-rule-same-game-same-mods">The rule: same game, same mods</a></li><li class="l2"><a href="#opening-the-menu">Opening the menu</a></li><li class="l2"><a href="#joining">Joining</a></li><li class="l3"><a href="#from-the-server-list">From the server list</a></li><li class="l3"><a href="#on-the-local-network">On the local network</a></li><li class="l3"><a href="#by-address">By address</a></li><li class="l3"><a href="#passwords">Passwords</a></li><li class="l3"><a href="#when-joining-fails">When joining fails</a></li><li class="l2"><a href="#the-lobby-and-the-start">The lobby and the start</a></li><li class="l2"><a href="#hosting-from-your-own-game">Hosting from your own game</a></li><li class="l2"><a href="#the-chat">The chat</a></li><li class="l3"><a href="#commands">Commands</a></li><li class="l3"><a href="#limits">Limits</a></li><li class="l3"><a href="#chat-settings">Chat settings</a></li><li class="l2"><a href="#operators">Operators</a></li></ul></details><h1>Playing online</h1>
+<p>Several players can play together, each in their own game file, on one server: a player's own game that hosts, or a <a href="../play/dedicated-server.html">dedicated server</a>. This page is for the players who join and for the player who hosts from the game.</p>
+<h2 id="what-the-game-gives-and-what-needs-a-mod">What the game gives and what needs a mod<a class="anchor" href="#what-the-game-gives-and-what-needs-a-mod" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">Part</th><th scope="col">Where it is</th></tr></thead><tbody><tr><td>The network itself: joining and hosting by address and port, finding games on the local network, the server's rules (password, whitelist, bans, operators), the check of the game and its mods</td><td>The game</td></tr><tr><td>The dedicated server program</td><td>The game (<a href="../play/dedicated-server.html">Dedicated Server</a>)</td></tr><tr><td>Everything a player sees and uses: the home screen on the title, the <strong>MULTIPLAYER</strong> menu, the server list, the lobby, the other players' Links, the chat, the quick phrases, what is shared, the races</td><td>The <strong>Multiplayer</strong> mod</td></tr></tbody></table></div>
+<p>A package of Triforge comes with no mod: the Multiplayer mod is published apart from the game and installed like any other (see <a href="../play/installing-mods.html">Installing Mods</a>). <strong>Without it, the game has no menu to host or join.</strong></p>
+<blockquote class="callout callout--note"><p><strong>Note:</strong> The Multiplayer mod is <strong>not released yet</strong>: it is not in the catalogue of Triforge 1.0.0. The Randomizer (beta) has its own
+online play, in its own screens, and does not need it.</p></blockquote>
+<p>The rest of this page describes the game with the Multiplayer mod installed.</p>
+<h2 id="the-rule-same-game-same-mods">The rule: same game, same mods<a class="anchor" href="#the-rule-same-game-same-mods" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A server takes only the players who have:</p>
+<ul>
+<li>the same version of Triforge as the server;</li>
+<li>exactly the same mods, each at the same version: none missing, none more.</li>
+</ul>
+<p><strong>The server never sends a file.</strong> A player who lacks a mod gets it themselves and installs it in the profile they play with.</p>
+<p>When a server refuses for that reason, the box shows <strong>MODS DIFFER</strong>, then a page of that name lists every difference, one per line:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Line</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>Another version of the game</code></td><td>The server runs another version of Triforge</td></tr><tr><td><code>Missing &lt;mod&gt; &lt;version&gt;</code></td><td>The server has that mod and you do not</td></tr><tr><td><code>&lt;mod&gt; is not on the server</code></td><td>You have a mod the server does not</td></tr><tr><td><code>&lt;mod&gt; &lt;version&gt; needed (yours &lt;version&gt;)</code></td><td>Same mod, another version</td></tr></tbody></table></div>
+<p>The first differences also show as <strong>CANNOT JOIN</strong> notices. The server list shows <strong>MODS DIFFER</strong> before you even try.</p>
+<blockquote class="callout callout--note"><p><strong>Note:</strong> Because the Multiplayer mod is itself one of the mods compared, the server must have it too, at the same version.</p></blockquote>
+<h2 id="opening-the-menu">Opening the menu<a class="anchor" href="#opening-the-menu" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>With the Multiplayer mod, the title screen has a home box: <strong>SOLO</strong>, <strong>MULTIPLAYER</strong>, <strong>REPLAYS</strong>, <strong>OPTIONS</strong>, <strong>QUIT</strong>. <strong>MULTIPLAYER</strong> opens:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Line</th><th scope="col">Does</th></tr></thead><tbody><tr><td><strong>HOST A GAME</strong></td><td>Hosts a game from your own game</td></tr><tr><td><strong>SERVERS</strong></td><td>Your list of servers</td></tr><tr><td><strong>JOIN A GAME</strong></td><td>The games found on the local network, and joining by address</td></tr><tr><td><strong>NAME</strong></td><td>The name the other players see (10 characters at most; <code>LINK</code> until you change it)</td></tr></tbody></table></div>
+<p>Texts are typed as on the game's naming screen: move over the letters with the directions, A types, B rubs out, Start (or <strong>END</strong>) keeps the text.</p>
+<h2 id="joining">Joining<a class="anchor" href="#joining" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<h3 id="from-the-server-list">From the server list<a class="anchor" href="#from-the-server-list" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p><strong>SERVERS</strong> keeps the servers you added. Each one is asked how it is every 5 seconds; the box shows, for the chosen one, its players and ping (<code>2/8  35MS</code>), <strong>MODS DIFFER</strong>, or <strong>OFFLINE</strong>.</p>
+<ol>
+<li>Choose <strong>ADD SERVER</strong>.</li>
+<li>Type a name for it (12 characters at most).</li>
+<li>Type its address: a name or an IP address. Add <code>:port</code> only when the server does not use the game's port, 47631 (for example <code>example.org:47700</code>).</li>
+<li>Choose the server in the list, then <strong>JOIN</strong>.</li>
+</ol>
+<p>A server's page also has <strong>RENAME</strong>, <strong>ADDRESS</strong> and <strong>DELETE</strong>, and shows the server's message.</p>
+<h3 id="on-the-local-network">On the local network<a class="anchor" href="#on-the-local-network" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p><strong>JOIN A GAME</strong> lists the games hosted on your local network, each with its host's name and its number of players; <strong>LOOKING...</strong> shows while none is found. Choose one to join it. A host announces itself once a second by a broadcast on UDP port 47630: a firewall that blocks it hides the game, which can still be joined by address.</p>
+<h3 id="by-address">By address<a class="anchor" href="#by-address" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p><strong>JOIN A GAME</strong>, then <strong>BY ADDRESS</strong>, joins a host by its IP address (digits and dots) on port 47631. For a host name, another port or a password, add the server to <strong>SERVERS</strong> instead.</p>
+<h3 id="passwords">Passwords<a class="anchor" href="#passwords" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>A server with a password asks for it when you choose <strong>JOIN</strong> in <strong>SERVERS</strong>. The password is kept with the server in your list. Capital and small letters are the same.</p>
+<p>The password never travels on the network: the server sends a random value, and your game answers with a proof computed from that value and the password.</p>
+<p>A wrong password is refused with the number of tries left. After 3 wrong passwords from the same address (the server's setting), the address is banned for 30 minutes.</p>
+<h3 id="when-joining-fails">When joining fails<a class="anchor" href="#when-joining-fails" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>The box shows why in a word:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Shown</th><th scope="col">Reason</th></tr></thead><tbody><tr><td><strong>MODS DIFFER</strong></td><td>Not the same version of Triforge, or not the same mods</td></tr><tr><td><strong>PASSWORD</strong> / <strong>WRONG PASSWORD</strong></td><td>The server asks a password / the one given is wrong</td></tr><tr><td><strong>BANNED</strong></td><td>Your name or address is banned, for good or for a while</td></tr><tr><td><strong>NOT WHITELISTED</strong></td><td>The server takes only the names on its whitelist</td></tr><tr><td><strong>GAME FULL</strong></td><td>The server has its most players (8 by default)</td></tr><tr><td><strong>NOT FOUND</strong></td><td>Nothing answered at that address</td></tr><tr><td><strong>NOT AN ADDRESS</strong></td><td>The address cannot be read</td></tr><tr><td><strong>CONNECTION LOST</strong></td><td>The session ended (the host left, the network dropped)</td></tr><tr><td><strong>REFUSED</strong></td><td>Any other refusal</td></tr></tbody></table></div>
+<h2 id="the-lobby-and-the-start">The lobby and the start<a class="anchor" href="#the-lobby-and-the-start" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Once in, the box shows the players, each in their color, and <strong>LEAVE</strong>.</p>
+<ul>
+<li><strong>In a player's hosted game</strong>, the players wait (<strong>WAIT FOR HOST</strong>) until an operator chooses <strong>PLAY</strong>. Everyone then goes to the file select and plays their own game file. A player who joins after the start plays at once.</li>
+<li><strong>On a dedicated server</strong>, nobody gives the start: a player who arrives plays at once.</li>
+</ul>
+<p>While playing, the other players' Links are seen where they play the same place, in their colors.</p>
+<h2 id="hosting-from-your-own-game">Hosting from your own game<a class="anchor" href="#hosting-from-your-own-game" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ol>
+<li>On the title screen choose <strong>MULTIPLAYER</strong>, then <strong>HOST A GAME</strong>. The box becomes <strong>YOUR GAME</strong>.</li>
+<li>Let the others join: on the same local network they find the game in <strong>JOIN A GAME</strong>; from elsewhere they join your address.</li>
+<li>Choose what is shared (the line cycles through <strong>SHARE NONE</strong>, <strong>SHARE ITEMS</strong>, <strong>SHARE ALL</strong>: nothing, the items found, the items and the hearts).</li>
+<li>Choose <strong>PLAY</strong>.</li>
+</ol>
+<p>Your game is then the server: it applies the rules of the file <code>server.json</code> of your profile (<code>Profiles\&lt;profile&gt;\server.json</code>), written with its defaults the first time you host. Port, most players, message, password, whitelist, bans and operators are the same as a dedicated server's: see <a href="../play/dedicated-server.html#serverjson">the server.json table</a>.</p>
+<p>To be joined from the Internet, your router must let the server's port in (UDP, 47631 by default) and send it to your computer: see <a href="../play/dedicated-server.html#opening-the-port">Opening the port</a>.</p>
+<p>If hosting fails, the box shows <strong>ANOTHER GAME HOSTS HERE</strong> (the port is already used on this computer) or <strong>NO NETWORK</strong>.</p>
+<p>When the host leaves, the game ends for everyone. For a server that stays up without a player hosting, use a <a href="../play/dedicated-server.html">dedicated server</a>.</p>
+<h2 id="the-chat">The chat<a class="anchor" href="#the-chat" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>While playing together, <code>T</code> on the keyboard, or L3 (a click of the left stick) on a controller, opens the chat line at the bottom left. The game goes on under it.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Key</th><th scope="col">Does</th></tr></thead><tbody><tr><td><code>Enter</code></td><td>Sends the line</td></tr><tr><td><code>Esc</code></td><td>Closes the chat line</td></tr><tr><td><code>↑</code> / <code>↓</code></td><td>Brings back the lines you sent before</td></tr><tr><td><code>Tab</code></td><td>Completes a player's name</td></tr><tr><td><code>Page Up</code> / <code>Page Down</code>, mouse wheel</td><td>Scrolls through the older lines</td></tr><tr><td><code>Ctrl</code> + <code>Backspace</code></td><td>Erases a word</td></tr></tbody></table></div>
+<p>Opened with L3, the line offers ten quick phrases ("Hello!", "Wait for me!", "Need help!" …): up / down choose one, A says it, B or Start closes. The same phrases are in the mod's page, under <strong>Say</strong>.</p>
+<h3 id="commands">Commands<a class="anchor" href="#commands" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th scope="col">Command</th><th scope="col">Does</th></tr></thead><tbody><tr><td><code>/me &lt;action&gt;</code></td><td>Says what you do, as an action line</td></tr><tr><td><code>/msg &lt;name&gt; &lt;words&gt;</code></td><td>A private message to one player (the start of the name is enough). <code>/tell</code> and <code>/w</code> do the same</td></tr><tr><td><code>/list</code></td><td>The players in the game</td></tr></tbody></table></div>
+<h3 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>The server keeps the chat readable: a line has 120 characters at most, and a player may send 6 lines in 8 seconds (beyond that: "Slow down a little.").</p>
+<h3 id="chat-settings">Chat settings<a class="anchor" href="#chat-settings" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>They are yours, not the server's: Options, tab MODS, <strong>Multiplayer</strong>.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Setting</th><th scope="col">Choices</th><th scope="col">Default</th></tr></thead><tbody><tr><td>Show the chat</td><td>Off, On</td><td>On</td></tr><tr><td>Lines shown</td><td>3, 5, 8</td><td>5</td></tr><tr><td>Text size</td><td>Small, Normal</td><td>Small</td></tr><tr><td>Lines fade after</td><td>5 seconds, 10 seconds, 20 seconds, Never</td><td>10 seconds</td></tr></tbody></table></div>
+<p>The same page lists the players with their ping and place, and has <strong>Leave the game</strong> (for the host: <strong>End the game for everyone</strong>).</p>
+<h2 id="operators">Operators<a class="anchor" href="#operators" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>An <em>operator</em> is a player who runs the game on the server. The player who hosts from their own game always is one. The others are named in the server's <code>Operators</code> list (<code>server.json</code>, or the console commands <code>op</code> and <code>deop</code> of a dedicated server).</p>
+<p>With the Multiplayer mod, an operator:</p>
+<ul>
+<li>gives the start (<strong>PLAY</strong>) in a player's hosted game;</li>
+<li>chooses what the players share;</li>
+<li>starts a race from where their game is (the mod's page, <strong>Race</strong>).</li>
+</ul>
+<p>Sending a player away, bans, the whitelist and the password are the server's: see <a href="../play/dedicated-server.html">Dedicated Server</a>.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../play/controls.html" rel="prev"><span>Previous</span><strong>Controls</strong></a><a class="next" href="../play/dedicated-server.html" rel="next"><span>Next</span><strong>Dedicated server</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#what-the-game-gives-and-what-needs-a-mod">What the game gives and what needs a mod</a></li><li class="l2"><a href="#the-rule-same-game-same-mods">The rule: same game, same mods</a></li><li class="l2"><a href="#opening-the-menu">Opening the menu</a></li><li class="l2"><a href="#joining">Joining</a></li><li class="l3"><a href="#from-the-server-list">From the server list</a></li><li class="l3"><a href="#on-the-local-network">On the local network</a></li><li class="l3"><a href="#by-address">By address</a></li><li class="l3"><a href="#passwords">Passwords</a></li><li class="l3"><a href="#when-joining-fails">When joining fails</a></li><li class="l2"><a href="#the-lobby-and-the-start">The lobby and the start</a></li><li class="l2"><a href="#hosting-from-your-own-game">Hosting from your own game</a></li><li class="l2"><a href="#the-chat">The chat</a></li><li class="l3"><a href="#commands">Commands</a></li><li class="l3"><a href="#limits">Limits</a></li><li class="l3"><a href="#chat-settings">Chat settings</a></li><li class="l2"><a href="#operators">Operators</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

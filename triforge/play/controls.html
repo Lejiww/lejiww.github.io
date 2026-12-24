@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controls · Triforge</title>
+<meta name="description" content="The game is played with the twelve buttons of the Super Nintendo controller. Each button has one keyboard key and one controller input; the keyboard and every connected controller work at the same time.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/play/controls.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Controls · Triforge">
+<meta property="og:description" content="The game is played with the twelve buttons of the Super Nintendo controller. Each button has one keyboard key and one controller input; the keyboard and every connected controller work at the same time.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/play/controls.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html" aria-current="true">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../play/index.html">Player guide</a></li></ul><h2>Getting started</h2><ul><li><a href="../play/installing.html">Installing</a></li><li><a href="../play/first-start-and-your-rom.html">First start and your ROM</a></li><li><a href="../play/supported-game-versions.html">Supported game versions</a></li></ul><h2>The launcher</h2><ul><li><a href="../play/profiles.html">Profiles</a></li><li><a href="../play/game-data.html">Game data</a></li><li><a href="../play/installing-mods.html">Installing and updating mods</a></li><li><a href="../play/saves-and-backups.html">Saves and backups</a></li><li><a href="../play/achievements.html">Achievements</a></li></ul><h2>The game</h2><ul><li><a href="../play/game-options.html">Game options</a></li><li><a href="../play/controls.html" aria-current="page">Controls</a></li></ul><h2>Playing together</h2><ul><li><a href="../play/playing-online.html">Playing online</a></li><li><a href="../play/dedicated-server.html">Dedicated server</a></li></ul><h2>Help</h2><ul><li><a href="../play/troubleshooting.html">Troubleshooting</a></li><li><a href="../play/faq.html">FAQ</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../play/index.html">Play</a></li><li aria-current="page">Controls</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-super-nintendo-buttons">The Super Nintendo buttons</a></li><li class="l2"><a href="#the-engines-keys">The engine&#x27;s keys</a></li><li class="l2"><a href="#in-the-menus">In the menus</a></li><li class="l2"><a href="#on-a-touch-screen">On a touch screen</a></li><li class="l2"><a href="#the-controllers-stick-and-dead-zone">The controller&#x27;s stick and dead zone</a></li><li class="l2"><a href="#several-controllers">Several controllers</a></li><li class="l2"><a href="#changing-the-keys-and-buttons">Changing the keys and buttons</a></li><li class="l3"><a href="#in-the-options">In the options</a></li><li class="l3"><a href="#by-hand-in-settingsjson">By hand, in settings.json</a></li><li class="l2"><a href="#playing-online">Playing online</a></li></ul></details><h1>Controls</h1>
+<p>The game is played with the twelve buttons of the Super Nintendo controller. Each button has one keyboard key and one controller input; the keyboard and every connected controller work at the same time.</p>
+<h2 id="the-super-nintendo-buttons">The Super Nintendo buttons<a class="anchor" href="#the-super-nintendo-buttons" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The controller column is for a controller the system recognises (Xbox, PlayStation, Switch and similar layouts), named as on an Xbox controller. The four face buttons keep their Super Nintendo <em>positions</em>: the right button is the SNES A, the bottom one the SNES B.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">SNES button</th><th scope="col">Keyboard</th><th scope="col">Controller</th></tr></thead><tbody><tr><td>Up</td><td><code>↑</code></td><td>D-pad Up</td></tr><tr><td>Down</td><td><code>↓</code></td><td>D-pad Down</td></tr><tr><td>Left</td><td><code>←</code></td><td>D-pad Left</td></tr><tr><td>Right</td><td><code>→</code></td><td>D-pad Right</td></tr><tr><td>A</td><td><code>X</code></td><td>B (right button)</td></tr><tr><td>B</td><td><code>Z</code></td><td>A (bottom button)</td></tr><tr><td>X</td><td><code>S</code></td><td>Y (top button)</td></tr><tr><td>Y</td><td><code>A</code></td><td>X (left button)</td></tr><tr><td>L</td><td><code>C</code></td><td>LB</td></tr><tr><td>R</td><td><code>V</code></td><td>RB</td></tr><tr><td>Start</td><td><code>Enter</code></td><td>Start</td></tr><tr><td>Select</td><td><code>Right Shift</code></td><td>Back</td></tr></tbody></table></div>
+<p><code>Select</code> opens the game's options while playing and in the item menu: see <a href="../play/game-options.html">Game Options</a>.</p>
+<h2 id="the-engines-keys">The engine's keys<a class="anchor" href="#the-engines-keys" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>These keys belong to Triforge itself, not to a Super Nintendo button.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Key</th><th scope="col">Does</th></tr></thead><tbody><tr><td><code>Esc</code></td><td>Opens the pause menu: <strong>Continue</strong>, <strong>Options</strong>, <strong>Achievements</strong>, <strong>Save</strong>, then <strong>Return to title screen</strong> and <strong>Quit to desktop</strong> (both ask first, with <strong>Back</strong> chosen). On a controller: a click of the right stick (R3).</td></tr><tr><td><code>P</code></td><td>Pauses the game, and resumes it.</td></tr><tr><td>Key left of <code>1</code></td><td>Turbo: while held, the game runs faster (x2, x4 or x8). It is the key under <code>Esc</code>: <code>`</code> on a QWERTY keyboard, <code>²</code> on an AZERTY one. On when <strong>Turbo key</strong> is on.</td></tr><tr><td><code>F1</code> … <code>F10</code></td><td>Loads save state 1 … 10.</td></tr><tr><td><code>Shift</code> + <code>F1</code> … <code>F10</code></td><td>Saves save state 1 … 10.</td></tr><tr><td><code>Ctrl</code> + <code>F1</code> … <code>F10</code></td><td>Replays save state 1 … 10.</td></tr><tr><td><code>F11</code></td><td>Saves the Super Nintendo picture of the frame as <code>screenshot_f&lt;frame&gt;.bmp</code> in the Triforge folder.</td></tr><tr><td><code>Ctrl</code> + <code>R</code></td><td>Resets the game to the title screen, after asking.</td></tr><tr><td><code>F12</code></td><td>A test aid of the engine (it plays buttons by itself). Not for play: press it again to turn it off.</td></tr></tbody></table></div>
+<p>A <em>save state</em> is a copy of the whole game at one instant, apart from the three game files: see <a href="../play/saves-and-backups.html#save-states">Saves and Backups</a>. Loading one, or using the turbo, makes the achievements earned afterwards not clean: see <a href="../play/achievements.html#clean-achievements">Achievements</a>.</p>
+<p>Closing the window while a game is played asks first, as <strong>Quit game</strong> does.</p>
+<p>With <strong>Debug mode</strong> on (the mod makers' tools), <code>F3</code> shows the debug overlay, <code>F3</code> + <code>B</code> the hitboxes and <code>Ctrl</code> + <code>I</code> the inspector; <code>F3</code> alone then no longer loads save state 3.</p>
+<p>Keys act only while the game's window has the focus.</p>
+<h2 id="in-the-menus">In the menus<a class="anchor" href="#in-the-menus" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The pause menu, the options, the achievements and the mods' pages are driven the same way.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Action</th><th scope="col">Keyboard</th><th scope="col">SNES button</th></tr></thead><tbody><tr><td>Move</td><td>Arrows</td><td>Directions</td></tr><tr><td>Confirm</td><td><code>Enter</code>, <code>Space</code></td><td>A</td></tr><tr><td>Back</td><td><code>Esc</code>, <code>Backspace</code></td><td>B</td></tr><tr><td>Previous / next tab</td><td><code>Q</code> / <code>E</code></td><td>L / R</td></tr><tr><td>Page up / down</td><td><code>Page Up</code> / <code>Page Down</code></td><td>Y / X</td></tr></tbody></table></div>
+<p>The mouse works too: pointing chooses, a click confirms, the wheel scrolls. A direction held repeats. The SNES buttons are read through your own bindings; the keyboard keys of this table always work.</p>
+<h2 id="on-a-touch-screen">On a touch screen<a class="anchor" href="#on-a-touch-screen" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>On Android the Super Nintendo's buttons are drawn over the game: the cross on the left, A B X Y on the right, L and R above
+them, Select and Start, and a button with three bars which opens the pause menu. The phone's Back does the same as that
+last one. They leave the screen while a controller is connected.</p>
+<p>In the menus, tap a line to choose it and drag the page to scroll it. In a mod's own screen, the buttons stand on both
+sides of it: use them, or tap the screen itself.</p>
+<p>Where the buttons are, their size and their opacity are options: see <a href="../play/game-options.html#touch">Game Options</a>.</p>
+<h2 id="the-controllers-stick-and-dead-zone">The controller's stick and dead zone<a class="anchor" href="#the-controllers-stick-and-dead-zone" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Both are in the options, tab CONTROLS, group <strong>Controller</strong>:</p>
+<ul>
+<li><strong>Stick moves Link</strong> (On by default): the left stick moves Link as the cross does.</li>
+<li><strong>Stick dead zone</strong> (30% by default; 10% to 50%): how far a stick must be pushed before it counts. Raise it if Link moves on his own with a worn stick.</li>
+</ul>
+<p>A trigger (LT, RT) counts as pressed past half of its travel.</p>
+<h2 id="several-controllers">Several controllers<a class="anchor" href="#several-controllers" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Every connected controller is read: up to four recognised controllers, and up to eight others (read by their raw buttons, axes and hats once a binding names one). They all press the same twelve buttons, so they all drive the same Link; there is no controller per player. When a direction is held on the keyboard, the controllers' directions are ignored.</p>
+<h2 id="changing-the-keys-and-buttons">Changing the keys and buttons<a class="anchor" href="#changing-the-keys-and-buttons" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The bindings are general settings of the profile, kept in its <code>settings.json</code> under <code>controls</code>. There are two ways to change them.</p>
+<h3 id="in-the-options">In the options<a class="anchor" href="#in-the-options" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Options, tab <strong>CONTROLS</strong>, <strong>Change buttons</strong> opens the buttons screen. It has one line per Super Nintendo button, plus the pause menu, and two columns: the keyboard key and the controller input.</p>
+<ol>
+<li>Choose a line and a column (<code>←</code> <code>→</code>), then confirm.</li>
+<li>Press the new key, or the new input on any controller. <code>Esc</code> cancels, and so does waiting six seconds.</li>
+<li>If another button had that input, the two are swapped and the screen says so.</li>
+</ol>
+<p><code>Delete</code> or Y clears the chosen cell. The last line, <strong>Restore every button…</strong>, asks first, then gives every button and the pause menu their first keys and controller inputs back. A key the game keeps for itself is refused with the reason: <code>Esc</code>, <code>F1</code> to <code>F12</code> (save states, screenshots), <code>P</code> (pause), the turbo key and <code>Ctrl</code>.</p>
+<p>When the screen is wide enough, the Super Nintendo controller is drawn beside the lines: the chosen button glows on it, and a button held lights up, so a press shows which button it is.</p>
+<h3 id="by-hand-in-settingsjson">By hand, in settings.json<a class="anchor" href="#by-hand-in-settingsjson" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Close the game first: it writes <code>settings.json</code> again when its options close.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Entry of <code>controls</code></th><th scope="col">Content</th><th scope="col">Default</th></tr></thead><tbody><tr><td><code>keyboard</code></td><td>Twelve key names separated by commas, in the order Up, Down, Left, Right, Select, Start, A, B, X, Y, L, R</td><td><code>Up, Down, Left, Right, Right Shift, Return, x, z, s, a, c, v</code></td></tr><tr><td><code>gamepad</code></td><td>Twelve controller input names, same order</td><td><code>DpadUp, DpadDown, DpadLeft, DpadRight, Back, Start, B, A, Y, X, Lb, Rb</code></td></tr><tr><td><code>keyboardMenu</code></td><td>The pause menu's key, or two keys held together written <code>A &amp; B</code>. <code>Esc</code> always opens it too</td><td><code>Escape</code></td></tr><tr><td><code>gamepadMenu</code></td><td>The pause menu's controller input, or two held together</td><td><code>R3</code></td></tr></tbody></table></div>
+<p>An empty entry means the defaults. An empty or unknown name between two commas leaves that button with no input.</p>
+<p>Controller input names:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Names</th><th scope="col">Input</th></tr></thead><tbody><tr><td><code>A</code>, <code>B</code>, <code>X</code>, <code>Y</code>, <code>Back</code>, <code>Guide</code>, <code>Start</code></td><td>Buttons</td></tr><tr><td><code>Lb</code>, <code>Rb</code>, <code>L2</code>, <code>R2</code></td><td>Shoulders and triggers</td></tr><tr><td><code>L3</code>, <code>R3</code></td><td>Stick clicks</td></tr><tr><td><code>DpadUp</code>, <code>DpadDown</code>, <code>DpadLeft</code>, <code>DpadRight</code></td><td>D-pad</td></tr><tr><td><code>LsUp</code>, <code>LsDown</code>, <code>LsLeft</code>, <code>LsRight</code>, <code>RsUp</code>, <code>RsDown</code>, <code>RsLeft</code>, <code>RsRight</code></td><td>A stick pushed one way</td></tr><tr><td><code>Joy Button 0</code>, <code>Joy Axis 1+</code>, <code>Joy Axis 1-</code>, <code>Joy Hat 0 Up</code></td><td>A controller the system does not recognise: a button, an axis pushed one way, a hat direction (numbers from 0)</td></tr></tbody></table></div>
+<p>Key names are a letter or a digit (<code>x</code>, <code>7</code>), <code>F1</code> … <code>F24</code>, <code>Keypad 0</code> … <code>Keypad 9</code>, or a name such as <code>Up</code>, <code>Return</code>, <code>Space</code>, <code>Tab</code>, <code>Left Shift</code>, <code>Right Shift</code>, <code>Left Ctrl</code>, <code>Right Ctrl</code>.</p>
+<p>The keys of <a href="#the-engines-keys">the engine</a> (<code>Esc</code>, <code>P</code>, <code>F1</code> … <code>F12</code>, the turbo key, <code>Ctrl</code>) keep their own function: do not give them to a button.</p>
+<h2 id="playing-online">Playing online<a class="anchor" href="#playing-online" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>In a game played together, <code>T</code> (or L3 on a controller) opens the chat. It belongs to the Multiplayer mod: see <a href="../play/playing-online.html#the-chat">Playing Online</a>.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../play/game-options.html" rel="prev"><span>Previous</span><strong>Game options</strong></a><a class="next" href="../play/playing-online.html" rel="next"><span>Next</span><strong>Playing online</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#the-super-nintendo-buttons">The Super Nintendo buttons</a></li><li class="l2"><a href="#the-engines-keys">The engine&#x27;s keys</a></li><li class="l2"><a href="#in-the-menus">In the menus</a></li><li class="l2"><a href="#on-a-touch-screen">On a touch screen</a></li><li class="l2"><a href="#the-controllers-stick-and-dead-zone">The controller&#x27;s stick and dead zone</a></li><li class="l2"><a href="#several-controllers">Several controllers</a></li><li class="l2"><a href="#changing-the-keys-and-buttons">Changing the keys and buttons</a></li><li class="l3"><a href="#in-the-options">In the options</a></li><li class="l3"><a href="#by-hand-in-settingsjson">By hand, in settings.json</a></li><li class="l2"><a href="#playing-online">Playing online</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

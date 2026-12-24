@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debug tools · Triforge</title>
+<meta name="description" content="The mod makers&#x27; tools are part of the game. They work in the debug mode: on when the game is started by Play from a mod&#x27;s project, or turned on in the options (SYSTEM &gt; Debug mode). They need a window of 1280 x 720 at least.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/debug-tools.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Debug tools · Triforge">
+<meta property="og:description" content="The mod makers&#x27; tools are part of the game. They work in the debug mode: on when the game is started by Play from a mod&#x27;s project, or turned on in the options (SYSTEM &gt; Debug mode). They need a window of 1280 x 720 at least.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/debug-tools.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html" aria-current="page">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Debug tools</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-dev-panel">The dev panel</a></li><li class="l2"><a href="#your-log">Your log</a></li><li class="l2"><a href="#the-inspector">The inspector</a></li><li class="l2"><a href="#the-debug-overlay">The debug overlay</a></li><li class="l2"><a href="#stopping-in-your-code">Stopping in your code</a></li><li class="l2"><a href="#starting-the-game-your-way">Starting the game your way</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Debug tools</h1>
+<p>The mod makers' tools are part of the game. They work in the <strong>debug mode</strong>: on when the game is started by
+<strong>Play</strong> from a mod's project, or turned on in the options (SYSTEM &gt; Debug mode). They need a window of 1280 x 720
+at least.</p>
+<h2 id="the-dev-panel">The dev panel<a class="anchor" href="#the-dev-panel" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Play opens a window beside the game.</p>
+<ul>
+<li><strong>While the game starts</strong>: its steps (game started, mods built, loaded, running) with the build's lines. A mod
+that fails stops the game on its loading screen, and the panel shows the error.</li>
+<li><strong>The log, live</strong>: the mods' lines, the build's, the engine's. Search it (text or regular expression), filter by
+level and by source, open an error's stack under it, jump to the next error with <strong>F8</strong>. A double click on a
+build error opens its file.</li>
+<li><strong>The toolbar</strong> drives the game:</li>
+</ul>
+<div class="tablewrap"><table><thead><tr><th scope="col">Button</th><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Rebuild</td><td>F5</td><td>The game closes, the mods are built again, the game starts again.</td></tr><tr><td>Restart</td><td>Ctrl+R</td><td>The game starts again with the same build.</td></tr><tr><td>Pause</td><td>F9</td><td></td></tr><tr><td>Turbo</td><td>F10</td><td>The game runs fast.</td></tr><tr><td>Inspector</td><td>Ctrl+I</td><td></td></tr><tr><td>Screenshot</td><td>F12</td><td>Saved in the project's <code>.triforge\Screenshots</code>.</td></tr><tr><td>Reload data</td><td></td><td>The <code>Data</code> files applied again.</td></tr><tr><td>Save / Load state</td><td></td><td>The whole game kept in a slot, and brought back.</td></tr></tbody></table></div>
+<ul>
+<li><strong>Beside</strong>: each mod with its errors and warnings, and the game now (place, Link, health, frame, pictures per
+second).</li>
+</ul>
+<h2 id="your-log">Your log<a class="anchor" href="#your-log" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code>context.<span class="f">Log</span>(<span class="s">"The bridge is built"</span>);
+context.<span class="f">LogWarning</span>(<span class="s">"No save found, starting fresh"</span>);
+<span class="k">try</span>
+{
+    File.<span class="f">ReadAllText</span>(context.<span class="f">PathOf</span>(<span class="s">"Data/levels.txt"</span>));
+}
+<span class="k">catch</span> (Exception error)
+{
+    context.<span class="f">LogError</span>(<span class="s">"levels.txt could not be read"</span>, error);
+}</code></pre></div>
+<p>The lines go to the panel and to <code>Mods/mods.log</code>, under the mod's id. An error a mod does not catch is written
+there too, once, with its stack; the game goes on.</p>
+<h2 id="the-inspector">The inspector<a class="anchor" href="#the-inspector" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><strong>Ctrl+I</strong> opens a panel on the right of the game, which is paused or left running. Click an actor in the game to
+choose it.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Tab</th><th scope="col">What it shows and does</th></tr></thead><tbody><tr><td>Actors</td><td>Link, every sprite and ancilla: place, speed, state, health, timers, type, behavior, look, the mods' data. Kill, hurt, remove, bring to Link.</td></tr><tr><td>Link</td><td>Health, magic, rupees, bombs, arrows, pendants and crystals, every item with its level, the bottles.</td></tr><tr><td>Place</td><td>The room or the area, its contents, the dungeon's keys, map and compass, the sprites, chests and entrances.</td></tr><tr><td>Texts</td><td>Every text, now and original. Show one in the game.</td></tr><tr><td>Graphics</td><td>Each sheet's picture, the palettes.</td></tr><tr><td>Data</td><td>The mods' JSON files and their problems. Apply them again.</td></tr><tr><td>Network</td><td>The sessions, the players, their pings.</td></tr></tbody></table></div>
+<p><strong>F5</strong> runs or pauses, <strong>F10</strong> steps one frame, <strong>Ctrl+H</strong> shows the hitboxes. A search can be typed at any time.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.Ui.Inspector.IsAvailable)
+    <a class="t" href="../api/Game.html">Game</a>.Ui.Inspector.<span class="f">Open</span>(<span class="s">"Texts"</span>);</code></pre></div>
+<h2 id="the-debug-overlay">The debug overlay<a class="anchor" href="#the-debug-overlay" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><strong>F3</strong> shows blocks of text over the game: the engine (pictures and frames per second, memory), where the game is,
+Link, the actors by slot, the mods, the network. <strong>F3+B</strong> shows the hitboxes, colored by kind. A mod adds its own
+lines:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">int</span> wave = <span class="n">1</span>;
+<a class="t" href="../api/Game.html">Game</a>.Ui.Debug.<span class="f">Add</span>(<span class="s">"MyMod"</span>, () =&gt; <span class="s">$"wave {wave}\nenemies {Game.Actors.Enemies.Alive.Count()}"</span>);</code></pre></div>
+<h2 id="stopping-in-your-code">Stopping in your code<a class="anchor" href="#stopping-in-your-code" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Play in Visual Studio starts the game under the debugger: a breakpoint in the mod stops the game there, with every
+value to read. A game restarted from the panel has no debugger; press Play again for one.</p>
+<h2 id="starting-the-game-your-way">Starting the game your way<a class="anchor" href="#starting-the-game-your-way" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A mod reads the arguments the game was started with (<a class="codelink" href="../api/Game.html#Launch"><code>Game.Launch</code></a>): a switch of its own for tests, written
+<code>--NAME=value</code>.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.Launch.<span class="f">Has</span>(<span class="s">"MYMOD_FAST"</span>))
+    context.<span class="f">Log</span>(<span class="s">"fast start"</span>);
+<span class="k">int</span> wave = <a class="t" href="../api/Game.html">Game</a>.Launch.<span class="f">Get</span>(<span class="s">"MYMOD_WAVE"</span>, <span class="n">1</span>);</code></pre></div>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>Save states keep the mods' data that is in <a class="codelink" href="../api/ModContext.html#FileData"><code>context.FileData</code></a> and in <code>sprite.Data&lt;T&gt;()</code>; a mod's own variables
+are not brought back.</li>
+<li>The API's comments show in the editor as you type.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/a-complete-game.html" rel="prev"><span>Previous</span><strong>A complete game</strong></a><a class="next" href="../mod/publishing-a-mod.html" rel="next"><span>Next</span><strong>Publishing a mod</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#the-dev-panel">The dev panel</a></li><li class="l2"><a href="#your-log">Your log</a></li><li class="l2"><a href="#the-inspector">The inspector</a></li><li class="l2"><a href="#the-debug-overlay">The debug overlay</a></li><li class="l2"><a href="#stopping-in-your-code">Stopping in your code</a></li><li class="l2"><a href="#starting-the-game-your-way">Starting the game your way</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

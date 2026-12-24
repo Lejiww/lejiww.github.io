@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Items and the game file · Triforge</title>
+<meta name="description" content="Game.Items (ItemRegistry) has every item and piece of equipment, by name.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/items-and-the-game-file.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Items and the game file · Triforge">
+<meta property="og:description" content="Game.Items (ItemRegistry) has every item and piece of equipment, by name.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/items-and-the-game-file.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html" aria-current="page">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Items and the game file</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#links-items">Link&#x27;s items</a></li><li class="l2"><a href="#what-is-given-and-where">What is given, and where</a></li><li class="l2"><a href="#new-items">New items</a></li><li class="l2"><a href="#how-the-games-items-work">How the game&#x27;s items work</a></li><li class="l2"><a href="#past-the-games-limits">Past the game&#x27;s limits</a></li><li class="l2"><a href="#shops">Shops</a></li><li class="l2"><a href="#the-game-file">The game file</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Items and the game file</h1>
+<h2 id="links-items">Link's items<a class="anchor" href="#links-items" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a class="codelink" href="../api/Game.html#Items"><code>Game.Items</code></a> (<a href="../api/ItemRegistry.html">ItemRegistry</a>) has every item and piece of equipment, by name.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Items[<a class="t" href="../api/ItemId.html">ItemId</a>.Hookshot].<span class="f">Give</span>();
+<a class="t" href="../api/Game.html">Game</a>.Items[<a class="t" href="../api/Equipment.html">Equipment</a>.Sword].Level = <span class="n">3</span>;                       <span class="c">// the tempered sword, shown at once</span>
+<a class="t" href="../api/Game.html">Game</a>.Items[<a class="t" href="../api/ItemId.html">ItemId</a>.Bow].<span class="f">Take</span>();
+<a class="t" href="../api/Game.html">Game</a>.Items.Bottles[<span class="n">1</span>].Content = <a class="t" href="../api/BottleContent.html">BottleContent</a>.RedPotion;     <span class="c">// the second bottle</span>
+
+<span class="k">var</span> item = <a class="t" href="../api/Game.html">Game</a>.Items.Equipped;                              <span class="c">// the Y item</span>
+<span class="k">if</span> (item != <span class="k">null</span>)
+    context.<span class="f">Log</span>(<span class="s">$"{item.Name}, level {item.Level} of {item.MaxLevel}"</span>);
+<span class="k">foreach</span> (<span class="k">var</span> owned <span class="k">in</span> <a class="t" href="../api/Game.html">Game</a>.Items.YItems.<span class="f">Where</span>(i =&gt; i.Has))
+    context.<span class="f">Log</span>(owned.Name);</code></pre></div>
+<p>Pendants and crystals are <a href="../api/DungeonPrize.html">DungeonPrize</a>:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/DungeonPrize.html">DungeonPrize</a>.<span class="f">Pendant</span>(<span class="n">1</span>).<span class="f">Give</span>();
+<span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.Items.Crystals.<span class="f">All</span>(c =&gt; c.Has))
+    context.<span class="f">Log</span>(<span class="s">"All seven crystals"</span>);</code></pre></div>
+<p>Giving an item as the game does, Link holding it over his head with its tune:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">Receive</span>(<a class="t" href="../api/ReceiptId.html">ReceiptId</a>.PieceOfHeart);</code></pre></div>
+<h2 id="what-is-given-and-where">What is given, and where<a class="anchor" href="#what-is-given-and-where" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a class="codelink" href="../api/EventHub.PlayerEvents.html#ItemGiving"><code>Game.Events.Player.ItemGiving</code></a> is raised before Link receives anything: a chest, a person's gift, a prize. A
+handler may give something else.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Events.Player.ItemGiving.<span class="f">Subscribe</span>(e =&gt;
+{
+    <span class="k">if</span> (e.Item == <a class="t" href="../api/ReceiptId.html">ReceiptId</a>.FiveRupees)
+        e.Item = <a class="t" href="../api/ReceiptId.html">ReceiptId</a>.TwentyRupees;         <span class="c">// every five rupees found is twenty</span>
+});
+<a class="t" href="../api/Game.html">Game</a>.Events.Player.ItemReceived.<span class="f">Subscribe</span>(e =&gt; context.<span class="f">Log</span>(<span class="s">$"Link got {e.Item}"</span>));</code></pre></div>
+<h2 id="new-items">New items<a class="anchor" href="#new-items" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A new item is a class deriving from <a href="../api/ModItemType.html">ModItemType</a>: an icon, a name, and what Y does. Once given, it
+shows on a second page of Link's item menu (right of the game's last item); equipped, its icon is in the HUD's box.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">Whistle</span> : <a class="t" href="../api/ModItemType.html">ModItemType</a>
+{
+    <span class="k">private</span> <span class="k">readonly</span> <a class="t" href="../api/ModImage.html">ModImage</a> _icon;
+    <span class="k">public</span> <span class="f">Whistle</span>(<a class="t" href="../api/ModImage.html">ModImage</a> icon) =&gt; _icon = icon;
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Id =&gt; <span class="s">"Whistle"</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> Name =&gt; <span class="s">"WHISTLE"</span>;
+    <span class="k">public</span> <span class="k">override</span> <a class="t" href="../api/ModImage.html">ModImage</a> Icon =&gt; _icon;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">int</span> MagicCost =&gt; <span class="n">4</span>;
+    <span class="k">public</span> <span class="k">override</span> <span class="k">int</span> Cooldown =&gt; <span class="n">30</span>;               <span class="c">// frames before it can be used again</span>
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Use</span>(<a class="t" href="../api/ItemUse.html">ItemUse</a> use)
+    {
+        <a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">PlayEffect</span>(<a class="t" href="../api/SoundEffect.html">SoundEffect</a>.Secret);
+        <span class="k">foreach</span> (<span class="k">var</span> enemy <span class="k">in</span> <a class="t" href="../api/Game.html">Game</a>.Actors.Enemies.Alive.<span class="f">Near</span>(use.X, use.Y, <span class="n">64</span>))
+            enemy.<span class="f">SetVelocityAwayFrom</span>(<a class="t" href="../api/Game.html">Game</a>.Link, <span class="n">32</span>);
+    }
+}</code></pre></div>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> whistle = context.<span class="f">RegisterItem</span>(<span class="k">new</span> <span class="f">Whistle</span>(context.<span class="f">LoadImage</span>(<span class="s">"Content/whistle.png"</span>)));
+<a class="t" href="../api/Game.html">Game</a>.Items.Mods.<span class="f">Give</span>(whistle);
+<a class="t" href="../api/Game.html">Game</a>.Items.Mods.<span class="f">Equip</span>(whistle);
+
+<span class="c">// in a chest of a room of the mod</span>
+<span class="k">var</span> room = <span class="k">new</span> <a class="t" href="../api/RoomDefinition.html">RoomDefinition</a>();
+room.Chests.<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/RoomChest.html">RoomChest</a>(whistle));</code></pre></div>
+<p><code>Hold</code> and <code>Release</code> are there for an item used while Y stays held.</p>
+<h2 id="how-the-games-items-work">How the game's items work<a class="anchor" href="#how-the-games-items-work" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a class="codelink" href="../api/ItemRegistry.html#Functions"><code>Game.Items.Functions</code></a> (<a href="../api/ItemFunctions.html">ItemFunctions</a>) turns the game's own rules around: what weapons do, what
+things cost, what falls out of bushes.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> rules = <a class="t" href="../api/Game.html">Game</a>.Items.Functions;
+rules.HookshotStuns = <span class="k">false</span>;
+rules.SwordBeamAtAnyHealth = <span class="k">true</span>;
+rules.PotionHealth = <span class="n">8</span> * <span class="n">6</span>;                      <span class="c">// a red potion gives six hearts</span>
+rules.<span class="f">Reset</span>();</code></pre></div>
+<h2 id="past-the-games-limits">Past the game's limits<a class="anchor" href="#past-the-games-limits" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Link.Limits.MaxHearts = <span class="n">30</span>;                 <span class="c">// set in Load</span>
+<a class="t" href="../api/Game.html">Game</a>.Link.Limits.MaxRupees = <span class="n">9999</span>;
+<a class="t" href="../api/Game.html">Game</a>.Link.Limits.MaxBombs = <span class="n">99</span>;</code></pre></div>
+<h2 id="shops">Shops<a class="anchor" href="#shops" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A shop of the mod's own, opened from code: a question and its offers.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Shops.<span class="f">Open</span>(<span class="s">"What would you like?"</span>, <span class="k">new</span>[]
+{
+    <span class="k">new</span> <a class="t" href="../api/ShopOffer.html">ShopOffer</a>(<a class="t" href="../api/ReceiptId.html">ReceiptId</a>.RedPotion, <span class="n">120</span>),
+    <span class="k">new</span> <a class="t" href="../api/ShopOffer.html">ShopOffer</a>(<a class="t" href="../api/ReceiptId.html">ReceiptId</a>.TenBombs, <span class="n">50</span>),
+    <span class="k">new</span> <a class="t" href="../api/ShopOffer.html">ShopOffer</a>(<span class="s">"A blessing"</span>, <span class="n">200</span>, () =&gt; <a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">Heal</span>(<span class="n">160</span>)),
+});</code></pre></div>
+<p>The game's own shops are stocked with <a class="codelink" href="../api/GameShops.html#SetStock"><code>Game.Shops.SetStock</code></a>.</p>
+<h2 id="the-game-file">The game file<a class="anchor" href="#the-game-file" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a class="codelink" href="../api/Game.html#File"><code>Game.File</code></a> (<a href="../api/GameFile.html">GameFile</a>) is the game file being played, as the game keeps it: its fields by name
+(<a href="../api/FileField.html">FileField</a>), any other byte by its offset, words with <code>Words</code>. What has a name in the API is better reached by its name (<a class="codelink" href="../api/PlayerCharacter.html#Rupees"><code>Game.Link.Rupees</code></a>,
+<a class="codelink" href="../api/GameStory.html#Progress"><code>Game.Story.Progress</code></a>); the bytes are for the rest.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code>context.<span class="f">Log</span>(<span class="s">$"file {Game.File.Number}, {Game.File.Size} bytes"</span>);
+<span class="k">int</span> rupees = <a class="t" href="../api/Game.html">Game</a>.File.Words[<a class="t" href="../api/FileField.html">FileField</a>.Rupees];  <span class="c">// a word of the file</span>
+<span class="k">int</span> bombs = <a class="t" href="../api/Game.html">Game</a>.File[<a class="t" href="../api/FileField.html">FileField</a>.Bombs];          <span class="c">// a byte of the file</span></code></pre></div>
+<p>A mod's own progress goes in <a class="codelink" href="../api/ModContext.html#FileData"><code>context.FileData</code></a>, saved with the file (<a href="../mod/your-first-mod.html">Your first mod</a>).</p>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>Counters set on Link (<code>Rupees</code>, <code>Bombs</code>, <code>Arrows</code>) count up or down on the HUD as the game does.</li>
+<li>The game's RAM itself is <a class="codelink" href="../api/Game.html#Memory"><code>Game.Memory</code></a>, by the names of the original variables or by address: for what nothing
+else reaches.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/the-world.html" rel="prev"><span>Previous</span><strong>The world</strong></a><a class="next" href="../mod/story-and-cutscenes.html" rel="next"><span>Next</span><strong>Story and cutscenes</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#links-items">Link&#x27;s items</a></li><li class="l2"><a href="#what-is-given-and-where">What is given, and where</a></li><li class="l2"><a href="#new-items">New items</a></li><li class="l2"><a href="#how-the-games-items-work">How the game&#x27;s items work</a></li><li class="l2"><a href="#past-the-games-limits">Past the game&#x27;s limits</a></li><li class="l2"><a href="#shops">Shops</a></li><li class="l2"><a href="#the-game-file">The game file</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

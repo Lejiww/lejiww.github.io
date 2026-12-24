@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First start and your ROM · Triforge</title>
+<meta name="description" content="Triforge ships nothing of the original game. You give your own ROM of A Link to the Past, and the launcher builds the game data from it on your computer. Triforge is not affiliated with Nintendo.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/play/first-start-and-your-rom.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="First start and your ROM · Triforge">
+<meta property="og:description" content="Triforge ships nothing of the original game. You give your own ROM of A Link to the Past, and the launcher builds the game data from it on your computer. Triforge is not affiliated with Nintendo.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/play/first-start-and-your-rom.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html" aria-current="true">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../play/index.html">Player guide</a></li></ul><h2>Getting started</h2><ul><li><a href="../play/installing.html">Installing</a></li><li><a href="../play/first-start-and-your-rom.html" aria-current="page">First start and your ROM</a></li><li><a href="../play/supported-game-versions.html">Supported game versions</a></li></ul><h2>The launcher</h2><ul><li><a href="../play/profiles.html">Profiles</a></li><li><a href="../play/game-data.html">Game data</a></li><li><a href="../play/installing-mods.html">Installing and updating mods</a></li><li><a href="../play/saves-and-backups.html">Saves and backups</a></li><li><a href="../play/achievements.html">Achievements</a></li></ul><h2>The game</h2><ul><li><a href="../play/game-options.html">Game options</a></li><li><a href="../play/controls.html">Controls</a></li></ul><h2>Playing together</h2><ul><li><a href="../play/playing-online.html">Playing online</a></li><li><a href="../play/dedicated-server.html">Dedicated server</a></li></ul><h2>Help</h2><ul><li><a href="../play/troubleshooting.html">Troubleshooting</a></li><li><a href="../play/faq.html">FAQ</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../play/index.html">Play</a></li><li aria-current="page">First start and your ROM</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-first-start">The first start</a></li><li class="l2"><a href="#which-files-are-accepted">Which files are accepted</a></li><li class="l2"><a href="#what-the-launcher-does-with-your-rom">What the launcher does with your ROM</a></li><li class="l2"><a href="#when-the-rom-is-refused">When the ROM is refused</a></li></ul></details><h1>First start and your ROM</h1>
+<p>Triforge ships nothing of the original game. You give your own ROM of <em>A Link to the Past</em>, and the launcher builds
+the game data from it on your computer. Triforge is not affiliated with Nintendo.</p>
+<p>A ROM is a file holding the contents of the game's cartridge. The game data is the file the game reads: the maps, the
+graphics, the music and the texts, taken from your ROM.</p>
+<h2 id="the-first-start">The first start<a class="anchor" href="#the-first-start" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ol>
+<li>Start the launcher (see <a href="../play/installing.html">Installing</a>). It opens on a card titled <strong>Welcome</strong>: "To play,
+choose your copy of A Link to the Past." The menu on the left stays locked until a ROM is given.</li>
+<li>Give your ROM: drop the file on the card ("Drop your ROM here"), or press <strong>Choose the file…</strong> and pick it.</li>
+<li>The launcher names the version it found, for example "A Link to the Past · USA", marked <strong>Recognised</strong>. The
+<strong>Name</strong> field holds the name of this game data, "A Link to the Past (USA)" for that version; you may type another
+while the data is made.</li>
+<li>The launcher makes the game data. It shows four steps: "Reading the ROM", "The world, the dungeons and the music",
+"The pictures and the text", "Loading data".</li>
+<li>A <strong>Ready to play</strong> dialog says the game data has been added. Press <strong>Let's go</strong>.</li>
+<li>The launcher shows its Home page. Press <strong>Play</strong>.</li>
+</ol>
+<p>The profile selected on the Home page is "My game", made by the launcher at its very first start. A profile is a
+separate way of playing, with its own mods, saves and settings: see <a href="../play/profiles.html">Profiles</a>. The ROM you gave is the
+game data of that profile.</p>
+<h2 id="which-files-are-accepted">Which files are accepted<a class="anchor" href="#which-files-are-accepted" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">What</th><th scope="col">Accepted</th></tr></thead><tbody><tr><td>Extension</td><td><code>.sfc</code> or <code>.smc</code>. The file picker shows only these, and a file dropped on the Welcome card must have one of them.</td></tr><tr><td>Size</td><td>From 512 KB to 8 MB.</td></tr><tr><td>Copier header</td><td>A 512-byte header at the start of the file (common in <code>.smc</code> files) is removed before the ROM is read.</td></tr><tr><td>Version</td><td>An unmodified ROM of one of the versions listed in <a href="../play/supported-game-versions.html">Supported game versions</a>.</td></tr></tbody></table></div>
+<p>The launcher identifies a ROM by its SHA-1, a fingerprint computed from the file's contents (without the copier
+header). The file's name does not matter. A ROM that was patched or changed in any way has another SHA-1 and is not
+recognised.</p>
+<p>A ROM inside an archive (a <code>.zip</code>, for example) must be unpacked first.</p>
+<h2 id="what-the-launcher-does-with-your-rom">What the launcher does with your ROM<a class="anchor" href="#what-the-launcher-does-with-your-rom" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>It reads the ROM once and keeps three things in <code>LauncherData\roms\&lt;SHA-1&gt;\</code>, inside the Triforge folder:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>rom.sfc</code></td><td>A copy of your file.</td></tr><tr><td><code>rom.json</code></td><td>Which version it is, its name, when it was added.</td></tr><tr><td><code>zelda3_assets.dat</code></td><td>The game data made from it. Every version also has <code>zelda3_assets.tables</code> beside it.</td></tr></tbody></table></div>
+<p>The game data is made once and serves every profile. The launcher keeps the copy of your ROM so that it can make the
+data again by itself when a version of Triforge makes it another way. The original file you chose is not changed and
+is no longer needed by Triforge.</p>
+<p>Nothing is sent anywhere: the ROM is read and the data is made on your computer.</p>
+<p>Other versions of the game can be added at any time, and each profile chooses which one it plays: see
+<a href="../play/game-data.html">Game data</a>.</p>
+<h2 id="when-the-rom-is-refused">When the ROM is refused<a class="anchor" href="#when-the-rom-is-refused" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The launcher says what is wrong inside the card, and waits for another file. The list of versions at the end of a
+message is the list of playable versions.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">The launcher says</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>"This file is empty: it holds no game."</td><td>The file has no contents.</td></tr><tr><td>"This file is not a ROM of A Link to the Past."</td><td>The file is too small or too big to be the game, or a dropped file does not end in <code>.sfc</code> or <code>.smc</code>.</td></tr><tr><td>"This ROM is not one Triforge knows. It needs an unmodified A Link to the Past: USA, Germany, France, Canada (French), Europe, Japan 1.0, Japan 1.1 or Japan 1.2."</td><td>The ROM's SHA-1 is not one in Triforge's list: another game, a patched or changed ROM, or a damaged file.</td></tr><tr><td>"This is A Link to the Past (Spanish translation). Triforge cannot play this version yet: choose USA, …"</td><td>The ROM is recognised, but it is a version Triforge cannot make game data from. The name in brackets is the version found.</td></tr><tr><td>"The game's data could not be made from this ROM: …"</td><td>The ROM is a playable version, but making its data failed; the reason follows.</td></tr><tr><td>"This file is no longer there."</td><td>The file chosen was moved or deleted before it was read.</td></tr><tr><td>"This file could not be read."</td><td>The dropped file did not reach the launcher whole. Drop it again, or use <strong>Choose the file…</strong>.</td></tr></tbody></table></div>
+<p>The difference between a playable and a recognised version is explained in
+<a href="../play/supported-game-versions.html">Supported game versions</a>.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../play/installing.html" rel="prev"><span>Previous</span><strong>Installing</strong></a><a class="next" href="../play/supported-game-versions.html" rel="next"><span>Next</span><strong>Supported game versions</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#the-first-start">The first start</a></li><li class="l2"><a href="#which-files-are-accepted">Which files are accepted</a></li><li class="l2"><a href="#what-the-launcher-does-with-your-rom">What the launcher does with your ROM</a></li><li class="l2"><a href="#when-the-rom-is-refused">When the ROM is refused</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

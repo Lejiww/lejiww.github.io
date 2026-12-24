@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compatibility and versioning · Triforge</title>
+<meta name="description" content="Three things have a version: Triforge, the modding API, and each mod. This page says which mods a game loads, what the API promises from one version to the next, and how to number a mod&#x27;s own versions.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/compatibility-and-versioning.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Compatibility and versioning · Triforge">
+<meta property="og:description" content="Three things have a version: Triforge, the modding API, and each mod. This page says which mods a game loads, what the API promises from one version to the next, and how to number a mod&#x27;s own versions.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/compatibility-and-versioning.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html" aria-current="page">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Compatibility and versioning</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-three-versions">The three versions</a></li><li class="l2"><a href="#which-mods-a-game-loads">Which mods a game loads</a></li><li class="l2"><a href="#what-the-api-promises">What the API promises</a></li><li class="l2"><a href="#what-is-outside-the-promise">What is outside the promise</a></li><li class="l2"><a href="#a-mods-own-versions">A mod&#x27;s own versions</a></li><li class="l2"><a href="#when-the-api-changes-its-major-version">When the API changes its major version</a></li></ul></details><h1>Compatibility and versioning</h1>
+<p>Three things have a version: Triforge, the modding API, and each mod. This page says which mods a game loads, what
+the API promises from one version to the next, and how to number a mod's own versions.</p>
+<h2 id="the-three-versions">The three versions<a class="anchor" href="#the-three-versions" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">Version</th><th scope="col">What it is</th><th scope="col">Where it shows</th></tr></thead><tbody><tr><td>Triforge's</td><td>The version of the programs: the game, the launcher, the GD Editor. Three numbers (<code>1.0.0</code>).</td><td>The launcher; <a class="codelink" href="../api/Game.html#Version"><code>Game.Version</code></a> for a mod.</td></tr><tr><td>The modding API's</td><td>The version of what mods can use, <code>Triforge.Api</code>. Two numbers, major and minor (<code>14.0</code>).</td><td><a class="codelink" href="../api/ModApi.html#Version"><code>ModApi.Version</code></a>.</td></tr><tr><td>A mod's</td><td>Its author's: major, minor, fix (<code>1.2.0</code>).</td><td>The mod's <code>Version</code>.</td></tr></tbody></table></div>
+<p>Triforge's version and the API's are counted apart.</p>
+<h2 id="which-mods-a-game-loads">Which mods a game loads<a class="anchor" href="#which-mods-a-game-loads" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A mod records the version of the API it was built with: it is read from the mod's library, not written by hand. The
+game then loads the mod when both hold:</p>
+<ol>
+<li><strong>the same major version</strong> as the game's API;</li>
+<li><strong>a minor version not above</strong> the game's.</li>
+</ol>
+<div class="tablewrap"><table><thead><tr><th scope="col">The mod was built with</th><th scope="col">The game has</th><th scope="col">Loaded?</th></tr></thead><tbody><tr><td>14.0</td><td>14.0</td><td>Yes.</td></tr><tr><td>14.0</td><td>14.3</td><td>Yes: a minor version only adds.</td></tr><tr><td>14.3</td><td>14.0</td><td>No: the mod may use what that game does not have. The player updates Triforge.</td></tr><tr><td>13.0</td><td>14.0</td><td>No: another major version. The mod needs its author's update.</td></tr><tr><td>15.0</td><td>14.0</td><td>No: the mod is made for a newer Triforge. The player updates Triforge.</td></tr></tbody></table></div>
+<p>A mod that is not loaded stops nothing else: the game starts without it, and the loading screen and the log say why
+in words, for example:</p>
+<div class="code" data-lang="text"><pre tabindex="0"><code>made for an older Triforge (modding API 13.0, this game has 14.0): it needs its author's update
+made for a newer Triforge (modding API 14.3, this game has 14.0): update the game</code></pre></div>
+<p>The same rule is applied when the <code>.tfmod</code> is made, and when a package is installed.</p>
+<h2 id="what-the-api-promises">What the API promises<a class="anchor" href="#what-the-api-promises" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><strong>A minor version only adds.</strong> Every type and member a mod uses is still there, with the same meaning, in every
+later minor version of the same major version. A mod built for 14.0 runs unchanged on 14.1, 14.2 and so on.</li>
+<li><strong>A major version may break mods.</strong> Types and members may be renamed, changed or removed. A mod is then built
+again with the new API, and published as a new version of the mod.</li>
+<li><strong>Every version of the game is the same for a mod.</strong> A mod is written once and runs whatever official version of
+the game the player's data comes from: the API names things, and the engine finds them in that version.</li>
+</ul>
+<p>The changes of each version of the API are listed in <code>docs/API-CHANGELOG.md</code> of Triforge's repository.</p>
+<h2 id="what-is-outside-the-promise">What is outside the promise<a class="anchor" href="#what-is-outside-the-promise" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><strong><a class="codelink" href="../api/Game.html#Memory"><code>Game.Memory</code></a></strong>, the game's RAM read and written by address or by name. It gives the original game's own
+memory, as the game's code lays it out; it is there for what the API does not cover yet. The API's objects are the
+promise, the memory under them is not.</li>
+<li><strong>The game's own libraries under the API</strong> (<code>Triforge.Game</code>, <code>Triforge.Engine</code>, the program). A mod builds against
+<code>Triforge.Api</code> and <code>Triforge.Presentation</code> only. A mod that references the libraries under them may stop working at
+any version, the game's log warns about it, and such a mod cannot be made into a <code>.tfmod</code>.</li>
+<li><strong>What is not public.</strong> Only public types and members of the reference are the API.</li>
+</ul>
+<h2 id="a-mods-own-versions">A mod's own versions<a class="anchor" href="#a-mods-own-versions" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><strong>A published version is never replaced.</strong> Once a <code>.tfmod</code> is given to players, that file is that version for
+good: a correction is a new version, with a new number. The catalogue enforces it
+(<a href="../mod/publishing-a-mod.html#the-catalogue">Publishing a mod</a>): its index names each version's SHA-256, and the launcher
+refuses any other file.</li>
+<li><strong>Players who play together need the same versions.</strong> A server takes only players who have exactly its mods at
+exactly its versions (<a href="../mod/multiplayer.html">Multiplayer</a>). That is why old versions stay available.</li>
+<li><strong>Saved data crosses versions.</strong> A game file saved with an older version of a mod is loaded by a newer one;
+<a class="codelink" href="../api/ModFileData.html#SavedVersion"><code>context.FileData.SavedVersion</code></a> says which version last saved it.</li>
+<li><strong>Dependencies name the oldest version that suits</strong>: <code>"Seasons&gt;=2.0"</code>. A mod whose dependency is missing or too old
+is not loaded, and the loading screen says which one.</li>
+</ul>
+<p>A common way to number a mod: raise the fix number for a correction, the minor number when something is added, the
+major number when saved data or other mods relying on yours must change.</p>
+<h2 id="when-the-api-changes-its-major-version">When the API changes its major version<a class="anchor" href="#when-the-api-changes-its-major-version" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ol>
+<li>Install the mod kit of the new version of Triforge and build the mod again; the compiler names every type and
+member that changed.</li>
+<li>Read that version's section of <code>docs/API-CHANGELOG.md</code> for what replaces them.</li>
+<li>Raise the mod's <code>Version</code> and publish it as a new version. The older version stays listed for players who stay on
+the older Triforge: Browse offers each player the newest version their game loads.</li>
+</ol></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/publishing-a-mod.html" rel="prev"><span>Previous</span><strong>Publishing a mod</strong></a><a class="next" href="../mod/rules-and-limits.html" rel="next"><span>Next</span><strong>Rules and limits</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#the-three-versions">The three versions</a></li><li class="l2"><a href="#which-mods-a-game-loads">Which mods a game loads</a></li><li class="l2"><a href="#what-the-api-promises">What the API promises</a></li><li class="l2"><a href="#what-is-outside-the-promise">What is outside the promise</a></li><li class="l2"><a href="#a-mods-own-versions">A mod&#x27;s own versions</a></li><li class="l2"><a href="#when-the-api-changes-its-major-version">When the API changes its major version</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

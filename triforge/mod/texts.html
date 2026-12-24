@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texts · Triforge</title>
+<meta name="description" content="Every text can be read and changed: the messages of the game&#x27;s text box (Game.Texts) and the texts of the engine&#x27;s own screens (Game.Texts.Engine: pause, options, key hints, the mods&#x27; pages, loading). Each one has its original (Original), the text shown (Text, to change) and Reset().">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/texts.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Texts · Triforge">
+<meta property="og:description" content="Every text can be read and changed: the messages of the game&#x27;s text box (Game.Texts) and the texts of the engine&#x27;s own screens (Game.Texts.Engine: pause, options, key hints, the mods&#x27; pages, loading). Each one has its original (Original), the text shown (Text, to change) and Reset().">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/texts.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html" aria-current="page">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Texts</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-games-messages">The game&#x27;s messages</a></li><li class="l2"><a href="#your-own-messages">Your own messages</a></li><li class="l2"><a href="#asking-a-question">Asking a question</a></li><li class="l2"><a href="#changing-a-text-as-it-shows">Changing a text as it shows</a></li><li class="l2"><a href="#the-engines-texts">The engine&#x27;s texts</a></li><li class="l2"><a href="#a-text-as-a-picture">A text as a picture</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Texts</h1>
+<p>Every text can be read and changed: the messages of the game's text box (<a class="codelink" href="../api/Game.html#Texts"><code>Game.Texts</code></a>) and the texts of the
+engine's own screens (<a class="codelink" href="../api/TextRegistry.html#Engine"><code>Game.Texts.Engine</code></a>: pause, options, key hints, the mods' pages, loading). Each one has its
+original (<code>Original</code>), the text shown (<code>Text</code>, to change) and <code>Reset()</code>.</p>
+<h2 id="the-games-messages">The game's messages<a class="anchor" href="#the-games-messages" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A message of the game is reached by its name (<a href="../api/MessageId.html">MessageId</a>, <a href="../api/TextRegistry.html">TextRegistry</a>, <a href="../api/Message.html">Message</a>).</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> message = <a class="t" href="../api/Game.html">Game</a>.Texts[<a class="t" href="../api/MessageId.html">MessageId</a>.SignLostWoods];
+context.<span class="f">Log</span>(message.Original);                               <span class="c">// the game's text</span>
+message.Text = <span class="s">"Ah, [Name]! Take this."</span>;                     <span class="c">// shown in its place, everywhere</span>
+message.<span class="f">SetText</span>(() =&gt; <span class="s">$"You have {Game.Link.Rupees} rupees."</span>);   <span class="c">// made each time it shows</span>
+message.<span class="f">Reset</span>();                                             <span class="c">// the game's text again</span>
+
+<span class="k">foreach</span> (<span class="k">var</span> found <span class="k">in</span> <a class="t" href="../api/Game.html">Game</a>.Texts.<span class="f">Search</span>(<span class="s">"sword"</span>))
+    context.<span class="f">Log</span>(<span class="s">$"{found.Id:X3}: {found.Original}"</span>);</code></pre></div>
+<h2 id="your-own-messages">Your own messages<a class="anchor" href="#your-own-messages" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> hello = <a class="t" href="../api/Game.html">Game</a>.Texts.<span class="f">Add</span>(<span class="s">"Hello [Name]! The bridge is to the east."</span>);
+hello.<span class="f">Show</span>();                                                <span class="c">// opens the game's text box</span>
+<a class="t" href="../api/Game.html">Game</a>.Texts.<span class="f">Show</span>(<span class="s">"One line, once."</span>);                          <span class="c">// with no message kept</span></code></pre></div>
+<p>Texts are written as the game writes them, with commands in square brackets:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>[Name]</code></td><td>The player's name.</td></tr><tr><td><code>[2]</code>, <code>[3]</code></td><td>Go to the second or third line.</td></tr><tr><td><code>[Scroll]</code></td><td>Scroll the box up one line.</td></tr><tr><td><code>[Waitkey]</code></td><td>Wait for a button.</td></tr><tr><td><code>[Clear]</code></td><td>Empty the box and go back to its first line.</td></tr><tr><td><code>[Choose]</code>, <code>[Choose2]</code>, <code>[Choose3]</code></td><td>The game's choices between lines.</td></tr><tr><td><code>[A]</code>...</td><td>A button's picture.</td></tr></tbody></table></div>
+<p>A text with no <code>[2]</code>, <code>[3]</code> or <code>[Scroll]</code> is cut into lines by itself. Accented letters are drawn from the game's
+own letters.</p>
+<h2 id="asking-a-question">Asking a question<a class="anchor" href="#asking-a-question" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Texts.<span class="f">Ask</span>(<span class="s">"Open the gate?"</span>, <span class="k">new</span>[] { <span class="s">"Yes"</span>, <span class="s">"No"</span> }, answer =&gt;
+{
+    <span class="k">if</span> (answer == <span class="n">0</span>)
+        <a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">PlayEffect</span>(<a class="t" href="../api/SoundEffect.html">SoundEffect</a>.Secret);
+});</code></pre></div>
+<h2 id="changing-a-text-as-it-shows">Changing a text as it shows<a class="anchor" href="#changing-a-text-as-it-shows" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a class="codelink" href="../api/EventHub.TextEvents.html#Showing"><code>Game.Events.Text.Showing</code></a> is raised before any message shows, the game's and the mods'. A handler may change the
+text for this time, or skip the message.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Events.Text.Showing.<span class="f">Subscribe</span>(e =&gt;
+{
+    <span class="k">if</span> (e.Message.Id == <a class="t" href="../api/MessageId.html">MessageId</a>.SignLostWoods)
+        e.Text += <span class="s">"[Scroll]Today only."</span>;
+});
+<a class="t" href="../api/Game.html">Game</a>.Events.Text.Closed.<span class="f">Subscribe</span>(e =&gt; context.<span class="f">Log</span>(<span class="s">$"{e.Message.Name} closed, answer {e.Answer}"</span>));</code></pre></div>
+<h2 id="the-engines-texts">The engine's texts<a class="anchor" href="#the-engines-texts" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The texts of the engine's screens have a key (<code>pause.continue</code>, <code>options.VIDEO.Filter.label</code>, <code>hints.back</code>...) and
+say where they show (<code>Where</code>).</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Texts.Engine[<span class="s">"pause.continue"</span>].Text = <span class="s">"Back to the adventure"</span>;
+<span class="k">foreach</span> (<span class="k">var</span> text <span class="k">in</span> <a class="t" href="../api/Game.html">Game</a>.Texts.Engine.<span class="f">Search</span>(<span class="s">"save"</span>))
+    context.<span class="f">Log</span>(<span class="s">$"{text.Key}: {text.Text} ({text.Where})"</span>);
+<a class="t" href="../api/Game.html">Game</a>.Texts.Engine.<span class="f">ResetAll</span>();</code></pre></div>
+<p>A text with <code>{0}</code>, <code>{1}</code>... receives its parts as it shows: keep them in a changed text.</p>
+<h2 id="a-text-as-a-picture">A text as a picture<a class="anchor" href="#a-text-as-a-picture" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>To write on the screen yourself, a line of text becomes a picture, in the game's letters.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> label = <a class="t" href="../api/Game.html">Game</a>.Texts.<span class="f">Picture</span>(<span class="s">"BONUS STAGE"</span>);
+<a class="t" href="../api/Game.html">Game</a>.Events.Frame.Ended.<span class="f">Subscribe</span>(e =&gt;
+{
+    <span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.World.IsPlaying)
+        <a class="t" href="../api/Game.html">Game</a>.Graphics.<span class="f">DrawScreen</span>(label, <span class="n">0</span>, <span class="n">16</span>, <span class="n">200</span>);
+});</code></pre></div>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>The words drawn as pictures in the game (the item names of the menu, the title) are graphics, not texts:
+<a href="../mod/graphics.html">Graphics</a>.</li>
+<li>On the Japanese versions of the game, the letters a mod adds to the font do not exist.</li>
+<li>Texts can be changed with no code: <a href="../mod/data-files.html">Data files</a>.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/new-enemies-and-bosses.html" rel="prev"><span>Previous</span><strong>New enemies and bosses</strong></a><a class="next" href="../mod/graphics.html" rel="next"><span>Next</span><strong>Graphics</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#the-games-messages">The game&#x27;s messages</a></li><li class="l2"><a href="#your-own-messages">Your own messages</a></li><li class="l2"><a href="#asking-a-question">Asking a question</a></li><li class="l2"><a href="#changing-a-text-as-it-shows">Changing a text as it shows</a></li><li class="l2"><a href="#the-engines-texts">The engine&#x27;s texts</a></li><li class="l2"><a href="#a-text-as-a-picture">A text as a picture</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

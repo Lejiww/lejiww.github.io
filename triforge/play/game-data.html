@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game data · Triforge</title>
+<meta name="description" content="A game data is the file the game reads: the maps, the graphics, the music and the texts of one version of A Link to the Past, made by the launcher from your own ROM. Triforge ships none: every game data on your computer was made there, from a ROM you gave.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/play/game-data.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Game data · Triforge">
+<meta property="og:description" content="A game data is the file the game reads: the maps, the graphics, the music and the texts of one version of A Link to the Past, made by the launcher from your own ROM. Triforge ships none: every game data on your computer was made there, from a ROM you gave.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/play/game-data.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html" aria-current="true">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../play/index.html">Player guide</a></li></ul><h2>Getting started</h2><ul><li><a href="../play/installing.html">Installing</a></li><li><a href="../play/first-start-and-your-rom.html">First start and your ROM</a></li><li><a href="../play/supported-game-versions.html">Supported game versions</a></li></ul><h2>The launcher</h2><ul><li><a href="../play/profiles.html">Profiles</a></li><li><a href="../play/game-data.html" aria-current="page">Game data</a></li><li><a href="../play/installing-mods.html">Installing and updating mods</a></li><li><a href="../play/saves-and-backups.html">Saves and backups</a></li><li><a href="../play/achievements.html">Achievements</a></li></ul><h2>The game</h2><ul><li><a href="../play/game-options.html">Game options</a></li><li><a href="../play/controls.html">Controls</a></li></ul><h2>Playing together</h2><ul><li><a href="../play/playing-online.html">Playing online</a></li><li><a href="../play/dedicated-server.html">Dedicated server</a></li></ul><h2>Help</h2><ul><li><a href="../play/troubleshooting.html">Troubleshooting</a></li><li><a href="../play/faq.html">FAQ</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../play/index.html">Play</a></li><li aria-current="page">Game data</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#adding-a-game-data">Adding a game data</a></li><li class="l2"><a href="#several-versions-side-by-side">Several versions side by side</a></li><li class="l2"><a href="#which-profile-plays-which">Which profile plays which</a></li><li class="l2"><a href="#renaming-and-removing">Renaming and removing</a></li><li class="l2"><a href="#projects">Projects</a></li><li class="l2"><a href="#shared-games">Shared games</a></li></ul></details><h1>Game data</h1>
+<p>A game data is the file the game reads: the maps, the graphics, the music and the texts of one version of
+<em>A Link to the Past</em>, made by the launcher from your own ROM. Triforge ships none: every game data on your computer
+was made there, from a ROM you gave.</p>
+<p>The launcher's <strong>Game data</strong> page (menu on the left) lists every game data you have.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Column</th><th scope="col">What it shows</th></tr></thead><tbody><tr><td><strong>Name</strong></td><td>Its name. At first "A Link to the Past (USA)", with the version's own name in the brackets.</td></tr><tr><td><strong>Version</strong></td><td>The version of the game, or what kind of game data it is (see <a href="#projects">Projects</a>).</td></tr><tr><td><strong>Language</strong></td><td>The language code of its texts: US, DE, FR, FR-C, EN, JA.</td></tr><tr><td><strong>Profiles</strong></td><td>The profiles that play it.</td></tr><tr><td><strong>Added</strong></td><td>When it was added.</td></tr><tr><td><strong>Size</strong></td><td>The size of the data file.</td></tr><tr><td><strong>Actions</strong></td><td><strong>Rename</strong> (the pen) and <strong>Remove</strong> (the bin).</td></tr></tbody></table></div>
+<p>Each game data is kept in its own folder in <code>LauncherData\roms\</code>. What that folder holds is described in
+<a href="../play/first-start-and-your-rom.html#what-the-launcher-does-with-your-rom">First start and your ROM</a>.</p>
+<h2 id="adding-a-game-data">Adding a game data<a class="anchor" href="#adding-a-game-data" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ol>
+<li>Open <strong>Game data</strong> and press <strong>+ Add game data</strong>.</li>
+<li>Drop your ROM on the card, or press <strong>Choose the file…</strong>.</li>
+<li>The launcher names the version found and makes the data. You may type another name in <strong>Name</strong> meanwhile.</li>
+<li>Press <strong>Let's go</strong> in the <strong>Ready to play</strong> dialog.</li>
+</ol>
+<p>The files accepted and the answers to a refused ROM are the same as at the first start: see
+<a href="../play/first-start-and-your-rom.html#which-files-are-accepted">First start and your ROM</a>.</p>
+<p>Giving a ROM that was added already adds nothing: the launcher says "Already there:" with its name.</p>
+<h2 id="several-versions-side-by-side">Several versions side by side<a class="anchor" href="#several-versions-side-by-side" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Any number of game data can be kept, one for each ROM: the USA version and the French one, for example. The playable
+versions are listed in <a href="../play/supported-game-versions.html">Supported game versions</a>. One game data serves every profile that
+plays it; it is never copied into a profile.</p>
+<h2 id="which-profile-plays-which">Which profile plays which<a class="anchor" href="#which-profile-plays-which" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Each profile plays one game data, shown in the <strong>Game data</strong> selector of its page, next to <strong>Play</strong>.</p>
+<p>To change it:</p>
+<ol>
+<li>Open the profile's page.</li>
+<li>Click <strong>Game data</strong> and choose another one in the list.</li>
+</ol>
+<p>A profile's game files stay with the profile when its game data changes.</p>
+<p>When a profile has no game data chosen (a new profile, an imported one, or one whose game data was removed), Play
+decides:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Game data on your computer</th><th scope="col">What Play does</th></tr></thead><tbody><tr><td>None</td><td>Opens the "Your copy of the game" dialog, which asks for a ROM.</td></tr><tr><td>One</td><td>Uses it.</td></tr><tr><td>Several</td><td>Opens the <strong>Which game?</strong> menu.</td></tr></tbody></table></div>
+<p>In <strong>Which game?</strong>, choose with a click or the arrow keys, then press <strong>Play</strong> or Enter; a double click chooses and
+plays. The profile keeps that choice. With several game data, the line under Play on the Home page names the one the
+selected profile plays.</p>
+<p>The game data of a profile cannot be changed while that profile is being played.</p>
+<h2 id="renaming-and-removing">Renaming and removing<a class="anchor" href="#renaming-and-removing" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><strong>Rename</strong>: press the pen, type the name, press <strong>Rename</strong>. The name is yours; it changes nothing in the game.</li>
+<li><strong>Remove</strong>: press the bin and confirm. The profiles that played it ask for a game data the next time they play. A
+game data cannot be removed while the game runs.</li>
+</ul>
+<p>A removed game data is moved to <code>LauncherData\deleted\</code> (see <a href="../play/profiles.html#removed-things">Removed things</a>). A game data
+made from a ROM can simply be added again from that ROM.</p>
+<blockquote class="callout callout--warning"><p><strong>Warning:</strong> A project or a shared game cannot be made again from a ROM. Removing it removes the work it holds; it
+is kept only until the removed things are deleted for good.</p></blockquote>
+<h2 id="projects">Projects<a class="anchor" href="#projects" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A project is a game of your own, made with the GD Editor (the Game Data Editor) from one of your game data. It is a
+whole game data with an id of its own, listed with the others and played the same way, with the profile's mods.</p>
+<p>The <strong>Version</strong> column tells them apart:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Version column</th><th scope="col">What it is</th></tr></thead><tbody><tr><td>A version's name, such as "USA"</td><td>A game data made from a ROM.</td></tr><tr><td>"Project · empty game"</td><td>A project that began as an empty game.</td></tr><tr><td>"Project · the real game (USA)"</td><td>A project that began as the whole game, here the USA version.</td></tr><tr><td>"Changed · from …"</td><td>A game data changed with a tool, and the one it came from.</td></tr></tbody></table></div>
+<p>A project is made from the launcher's <strong>Tools</strong> page: <strong>GD Editor &gt; Open</strong>, then <strong>New project</strong> ("Empty game", "The
+real game" or "An example"). The project is a copy: the game data it was made from stays as it is.</p>
+<p>To play a project, choose it as a profile's game data, as any other.</p>
+<h2 id="shared-games">Shared games<a class="anchor" href="#shared-games" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A shared game is a game someone made with the GD Editor, written as one <code>.tfgame</code> file. It holds only what its author
+made, and nothing of the original game. To play it, the launcher rebuilds it from your own ROM, which must be the
+same version as the one its author used.</p>
+<ol>
+<li>Add the game data of that version first, if you do not have it (<a href="#adding-a-game-data">Adding a game data</a>).</li>
+<li>Open <strong>Game data</strong> and press <strong>Add a shared game…</strong>. The same entry is in a profile's <strong>Game data</strong> list.</li>
+<li>Choose the <code>.tfgame</code> file.</li>
+<li>The launcher rebuilds the game and checks every part of it, then lists it as a game data of its own.</li>
+<li>When you added it from a profile's page, the launcher offers to play it there: <strong>Play it here</strong> or <strong>Not now</strong>. It
+can be chosen in any profile afterwards.</li>
+</ol>
+<div class="tablewrap"><table><thead><tr><th scope="col">The launcher says</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>"A shared game holds only what its author made: it is played with your own ROM of A Link to the Past. Add it first (Game data)."</td><td>You have no game data made from a ROM yet. Add one.</td></tr><tr><td>"This game is played with A Link to the Past (France). Add that ROM first (Game data), then this game."</td><td>The game was made from another version than the ones you have; the version is named. Add the game data of that version.</td></tr><tr><td>"This file is not a shared game."</td><td>The file is not a <code>.tfgame</code>, or it is damaged.</td></tr><tr><td>"This shared game is not whole."</td><td>The file is incomplete: get it again.</td></tr><tr><td>"This game was shared by a newer Triforge: update Triforge to play it."</td><td>Your Triforge is older than the one the game was shared with.</td></tr></tbody></table></div>
+<p>Making and sharing a game is described in <a href="../create/gd-editor-testing-and-sharing.html">Testing and sharing</a>.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../play/profiles.html" rel="prev"><span>Previous</span><strong>Profiles</strong></a><a class="next" href="../play/installing-mods.html" rel="next"><span>Next</span><strong>Installing and updating mods</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#adding-a-game-data">Adding a game data</a></li><li class="l2"><a href="#several-versions-side-by-side">Several versions side by side</a></li><li class="l2"><a href="#which-profile-plays-which">Which profile plays which</a></li><li class="l2"><a href="#renaming-and-removing">Renaming and removing</a></li><li class="l2"><a href="#projects">Projects</a></li><li class="l2"><a href="#shared-games">Shared games</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

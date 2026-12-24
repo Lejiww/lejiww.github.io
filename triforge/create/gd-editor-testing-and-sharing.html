@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GD Editor: Testing and Sharing · Triforge</title>
+<meta name="description" content="Playing what you made in the GD Editor, checking it, keeping it safe, and giving it to other players.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/create/gd-editor-testing-and-sharing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="GD Editor: Testing and Sharing · Triforge">
+<meta property="og:description" content="Playing what you made in the GD Editor, checking it, keeping it safe, and giving it to other players.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/create/gd-editor-testing-and-sharing.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html" aria-current="true">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../create/index.html">GD Editor</a></li></ul><h2>The GD Editor</h2><ul><li><a href="../create/gd-editor-maps.html">GD Editor: Maps</a></li><li><a href="../create/gd-editor-events.html">GD Editor: Events</a></li><li><a href="../create/gd-editor-database.html">GD Editor: Database</a></li><li><a href="../create/gd-editor-testing-and-sharing.html" aria-current="page">GD Editor: Testing and Sharing</a></li><li><a href="../create/gd-editor-keys.html">GD Editor: Keys</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../create/index.html">Create</a></li><li aria-current="page">GD Editor: Testing and Sharing</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#test-play">Test play</a></li><li class="l3"><a href="#links-start-tile">Link&#x27;s start tile</a></li><li class="l3"><a href="#when-the-test-refuses-to-start">When the test refuses to start</a></li><li class="l3"><a href="#your-saves-are-never-touched">Your saves are never touched</a></li><li class="l2"><a href="#what-placed-sprites-and-bosses-do">What placed sprites and bosses do</a></li><li class="l3"><a href="#placement-limits">Placement limits</a></li><li class="l2"><a href="#check-my-game">Check my game</a></li><li class="l2"><a href="#find-on-the-maps">Find on the maps</a></li><li class="l2"><a href="#what-i-changed">What I changed</a></li><li class="l2"><a href="#export-import-and-pictures">Export, import and pictures</a></li><li class="l2"><a href="#save-autosave-and-recovery">Save, autosave and recovery</a></li><li class="l2"><a href="#sharing-your-game">Sharing your game</a></li><li class="l3"><a href="#making-the-file">Making the file</a></li><li class="l3"><a href="#what-a-tfgame-contains">What a .tfgame contains</a></li><li class="l3"><a href="#how-a-player-adds-it">How a player adds it</a></li><li class="l3"><a href="#what-the-player-sees-when-something-is-missing">What the player sees when something is missing</a></li><li class="l2"><a href="#mods-and-the-gd-editor">Mods and the GD Editor</a></li></ul></details><h1>GD Editor: Testing and Sharing</h1>
+<p>Playing what you made in the <a href="../create/index.html">GD Editor</a>, checking it, keeping it safe, and giving it to other players.</p>
+<h2 id="test-play">Test play<a class="anchor" href="#test-play" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><strong>Test play</strong> (F9, the button at the right of the toolbar, or <strong>Game › Test play</strong>) plays the game with your
+changes, saved or not. It is a fresh game, played the normal way: a loading screen, then the map.</p>
+<h3 id="links-start-tile">Link's start tile<a class="anchor" href="#links-start-tile" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Link begins on his <em>start tile</em>, marked by a gold <strong>S</strong> on the map. To set it, choose the event layer (F7), right
+click a tile of one of your own maps and choose <strong>Set Link's start here</strong>.</p>
+<p>A project of the real game with no start tile of its own begins where the game begins: Link wakes up in his bed.
+What Link has at the start is set in the database's <strong>Game start</strong> page: see
+<a href="../create/gd-editor-database.html#game-start">Database</a>.</p>
+<h3 id="when-the-test-refuses-to-start">When the test refuses to start<a class="anchor" href="#when-the-test-refuses-to-start" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>The test checks the start before making anything, and says why it cannot begin:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the editor says</th></tr></thead><tbody><tr><td>An empty project with no start tile</td><td>No map of the project holds Link's start</td></tr><tr><td>The start tile's map was deleted</td><td>Link's start is on a map that is no longer in the project</td></tr><tr><td>The map was made smaller than the start tile's place</td><td>Link's start is off the map, with the map's size</td></tr></tbody></table></div>
+<p>In each case, set the start tile again. Once the game runs, the status bar says when Link is there. If the game
+closes or stalls before that, the editor says so and gives its last step.</p>
+<h3 id="your-saves-are-never-touched">Your saves are never touched<a class="anchor" href="#your-saves-are-never-touched" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>The test plays a copy of the game data, written apart with your unsaved changes, on a profile of its own. That
+profile's saves are made fresh for each test, and it has no mods. Your profiles, your saves and the game data open
+in the editor are not changed by a test. Starting a test closes the test still running; closing the editor closes
+it too.</p>
+<h2 id="what-placed-sprites-and-bosses-do">What placed sprites and bosses do<a class="anchor" href="#what-placed-sprites-and-bosses-do" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A sprite put on a map keeps the game's behaviour. In the Inspector, <strong>Behaviour</strong> sets it:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Choice</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><strong>The game's</strong></td><td>It acts as in the game</td></tr><tr><td><strong>Stays</strong>, <strong>Walks about</strong>, <strong>Comes to Link</strong>, <strong>Follows a route</strong></td><td>It becomes an event with commands, drawn with its own graphics: it moves as chosen and does not fight</td></tr></tbody></table></div>
+<p><strong>A boss put away from its own room</strong> fights as it does there, with its own graphics, and the other sprites around
+it stay. Only the tricks of its room are missing: a floor that moves, water, torches to light. Ganon fights in the
+light, and Kholdstare without its shell. Vitreous's 13 eyes take most of the sprite places: two other sprites at
+most stay near it.</p>
+<p><strong>Outdoors</strong>, a heart, a rupee, bombs, arrows, a magic jar or a fairy put on a map stays hidden in a tree, as the
+game's own do: it falls when Link dashes into the tree with the Pegasus Boots. In a room it shows at once.</p>
+<h3 id="placement-limits">Placement limits<a class="anchor" href="#placement-limits" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Some sprites do not go everywhere. The editor refuses them and says why in the status bar.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Sprite</th><th scope="col">Where it goes</th></tr></thead><tbody><tr><td>The pipes and the Cane of Somaria's platforms</td><td>Only in a room, on their rail or up and to the left of it: they ride a room's rail tiles</td></tr><tr><td>Trinexx</td><td>Only in its own room: its shell and body are drawn in that room's background (Turtle Rock's)</td></tr><tr><td>The storyteller</td><td>Only in its rooms (0E, 12, 14, 1A), where it knows which one it is</td></tr><tr><td>The cannon trooper alone</td><td>Nowhere: the game never uses it. Put a wall cannon, which fires the cannonballs</td></tr><tr><td>The telepathic tile</td><td>Nowhere: the game never uses it. A telepathic tile speaks through its room's tag</td></tr><tr><td>The dialogue tester</td><td>Nowhere: a debug leftover of the game</td></tr></tbody></table></div>
+<p>A room holds 16 sprites at most; the game never brings in the others. <strong>Check my game</strong> reports such rooms.</p>
+<p>A piece of a room that would keep the game from loading the room is refused the same way: see
+<a href="../create/gd-editor-maps.html#pieces">Maps</a>.</p>
+<h2 id="check-my-game">Check my game<a class="anchor" href="#check-my-game" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><strong>Tools › Check my game...</strong> lists what would go wrong when the game is played. Each line is one click from its
+map, and what the original game already has is not listed.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Group</th><th scope="col">What is checked</th></tr></thead><tbody><tr><td>Doors and exits</td><td>A door that leads nowhere; an entrance to a room that is not there; a way out of a room that is not there; a way out to no place; a room you made that no way leads to</td></tr><tr><td>Chests and keys</td><td>A chest with nothing in it; a dungeon with fewer small keys (chests, pots, enemies) than locked doors; a big key door or a big chest with no big key</td></tr><tr><td>Sprites</td><td>More than 16 sprites in one room; sprites whose pictures the room's graphics set lacks, with <strong>Fix</strong> when one set has them all</td></tr><tr><td>Events</td><td>An Autorun page that nothing stops, which would hold Link for ever</td></tr><tr><td>The game's tables</td><td>Few pushable blocks or torches left free</td></tr></tbody></table></div>
+<h2 id="find-on-the-maps">Find on the maps<a class="anchor" href="#find-on-the-maps" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><strong>Edit › Find on the maps...</strong> (Ctrl+F) searches every map. Type a name or some words: a map, an enemy, a person,
+an item in a chest or under a pot, what hides under a bush or a rock, the words of a message (the signs, the
+telepathic tiles, the people and the events that show it), an event, a switch, a variable. Each result opens its
+map.</p>
+<h2 id="what-i-changed">What I changed<a class="anchor" href="#what-i-changed" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><strong>Tools › What I changed...</strong> lists what is no longer as in the game data yours was made from: each area's tiles
+and events, the world's doors, each room, the places and events you made, the common events, the game's tables, each
+message, the database. A click goes there. <strong>Put the game's back</strong> makes that one thing as in the original;
+Ctrl+Z takes it back.</p>
+<h2 id="export-import-and-pictures">Export, import and pictures<a class="anchor" href="#export-import-and-pictures" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">Command (File menu)</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><strong>Export this map...</strong></td><td>The map open with its events, written to a <code>.tfmap</code> file</td></tr><tr><td><strong>Export its events...</strong></td><td>The events with commands chosen, or all of the map's, written to a <code>.tfevents</code> file</td></tr><tr><td><strong>Import a map or events...</strong></td><td>Puts such a file onto the map open: an area of the same size for an area, a room for a room. Its events are added. One step to undo</td></tr><tr><td><strong>Save the map as a picture...</strong></td><td>The map as the editor draws it, as a PNG</td></tr></tbody></table></div>
+<p>These files carry one map or its events between two projects or two people. To give a whole game, see
+<a href="#sharing-your-game">Sharing your game</a>.</p>
+<h2 id="save-autosave-and-recovery">Save, autosave and recovery<a class="anchor" href="#save-autosave-and-recovery" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">What</th><th scope="col">How it works</th></tr></thead><tbody><tr><td><strong>Save</strong> (Ctrl+S)</td><td>Writes your changes into the game data. A save is whole or not at all</td></tr><tr><td>Earlier saves</td><td>Each save keeps the game data as it was before it; the last five are kept. <strong>File › Go back to an earlier save...</strong> restores one, and keeps what the game data is at that moment too</td></tr><tr><td>Autosave</td><td>Every two minutes, and at any error, the editor keeps a copy of the work not saved</td></tr><tr><td>Recovery</td><td>If the editor closed without saving, it asks "Get your work back?" the next time that game data is opened: <strong>Get my changes back</strong> or <strong>Throw them away</strong></td></tr><tr><td><strong>File › Save as a new game data...</strong> (Ctrl+Shift+S)</td><td>Makes another game data from the one open, under the name you type, as the launcher will show it</td></tr><tr><td>Saving into an original game data</td><td>The editor asks "Keep the original game?": <strong>Save as my own...</strong> (the original stays as it is) or <strong>Change the original</strong></td></tr></tbody></table></div>
+<p><strong>Undo</strong> (Ctrl+Z) takes back every action, one at a time; <strong>Redo</strong> is Ctrl+Y. The database's window and an event's
+command list each have an undo of their own while they are open.</p>
+<h2 id="sharing-your-game">Sharing your game<a class="anchor" href="#sharing-your-game" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<h3 id="making-the-file">Making the file<a class="anchor" href="#making-the-file" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p><strong>File › Share my game...</strong> writes your game into one file, with the extension <code>.tfgame</code>, to give to other
+players. The game is shared as it is saved: with unsaved changes, the editor offers <strong>Save and share</strong> first.</p>
+<p>Sharing needs the game data of the ROM your game was made from to still be in the launcher. If it was removed, add
+that ROM again, then share.</p>
+<p>When it is done, the editor gives the file's size, the number of parts of the game changed and the number of files
+of your own.</p>
+<h3 id="what-a-tfgame-contains">What a .tfgame contains<a class="anchor" href="#what-a-tfgame-contains" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>A <code>.tfgame</code> file is a zip archive. It holds only how your game data differs from the data your ROM makes, and the
+project's own files.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Entry</th><th scope="col">Content</th></tr></thead><tbody><tr><td><code>game.json</code></td><td>The game's name; what the project began as; the SHA-1 of the ROM it needs, that ROM's version and language; how the data was made; the date; the number of changed assets and of files</td></tr><tr><td><code>data.patch</code></td><td>The differences of the data file, asset by asset. An <em>asset</em> is one named part of the game data file. An asset that is the same as in the ROM's data is not in the file at all</td></tr><tr><td><code>tables.patch</code></td><td>The same for the version's tables file, only when it differs from the ROM's</td></tr><tr><td><code>files/</code></td><td>The project's own files: its maps, events, rooms, database, kept objects, tilesets, and the pictures, music and sounds you added</td></tr></tbody></table></div>
+<p>For each changed asset, <code>data.patch</code> stores:</p>
+<ul>
+<li>the asset's name;</li>
+<li>two SHA-256 hashes: of the asset as the ROM makes it, and of the asset as you made it;</li>
+<li>the instructions that rebuild your asset from the ROM's one. Each instruction is either <em>copy</em> (a position and a
+length in the ROM's asset: no byte of it is stored) or <em>add</em> (bytes of yours, stored as they are). A run of 8
+bytes or more that the ROM's asset also holds is written as a copy; what is left between two copies is written
+as bytes.</li>
+</ul>
+<p>The game data file itself, the tables file and the ROM are never put in a <code>.tfgame</code>.</p>
+<h3 id="how-a-player-adds-it">How a player adds it<a class="anchor" href="#how-a-player-adds-it" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>A player needs Triforge and their own ROM of A Link to the Past: <strong>the same ROM as the one your game was made
+from</strong>. The file names it by its SHA-1, and shows its version.</p>
+<ol>
+<li>In the launcher, open <strong>Game data</strong>.</li>
+<li>Press <strong>Add a shared game…</strong> and choose the <code>.tfgame</code> file. The same command is in a profile's game data menu.</li>
+<li>The launcher finds the game data of that ROM, rebuilds your game data from it and adds it to the list under
+your game's name.</li>
+<li>The launcher asks "Play it in this profile?": <strong>Play it here</strong> chooses it as that profile's game data. It can be
+chosen in any profile afterwards: see <a href="../play/game-data.html">Game data</a>.</li>
+</ol>
+<p>While rebuilding, each asset is checked by its hash twice: the ROM's asset before the instructions are applied, and
+the result after. The game data the player gets is the same as yours, byte for byte.</p>
+<h3 id="what-the-player-sees-when-something-is-missing">What the player sees when something is missing<a class="anchor" href="#what-the-player-sees-when-something-is-missing" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the launcher says</th></tr></thead><tbody><tr><td>No ROM added yet</td><td>"Add your ROM first": a shared game holds only what its author made, and is played with the player's own ROM</td></tr><tr><td>A ROM added, but not the one the game needs</td><td>"This game is played with A Link to the Past (<em>the version</em>). Add that ROM first (Game data), then this game."</td></tr><tr><td>The data was made another way (another version of Triforge or of the ROM)</td><td>"This game was made from game data made another way [...]: it cannot be rebuilt here." Nothing is added</td></tr><tr><td>The file was shared by a later Triforge</td><td>"This game was shared by a newer Triforge: update Triforge to play it."</td></tr><tr><td>The file is not a shared game</td><td>"This file is not a shared game."</td></tr></tbody></table></div>
+<p>The versions of the game Triforge reads are listed in <a href="../play/supported-game-versions.html">Supported game versions</a>.</p>
+<h2 id="mods-and-the-gd-editor">Mods and the GD Editor<a class="anchor" href="#mods-and-the-gd-editor" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A project is a game data like any other: a profile plays it with that profile's mods. Test play is the exception:
+it runs with no mods. To try a project with mods, save it, choose it as
+the game data of a profile that has them, and press <strong>Play</strong> in the launcher. See <a href="../play/profiles.html">Profiles</a>.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../create/gd-editor-database.html" rel="prev"><span>Previous</span><strong>GD Editor: Database</strong></a><a class="next" href="../create/gd-editor-keys.html" rel="next"><span>Next</span><strong>GD Editor: Keys</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#test-play">Test play</a></li><li class="l3"><a href="#links-start-tile">Link&#x27;s start tile</a></li><li class="l3"><a href="#when-the-test-refuses-to-start">When the test refuses to start</a></li><li class="l3"><a href="#your-saves-are-never-touched">Your saves are never touched</a></li><li class="l2"><a href="#what-placed-sprites-and-bosses-do">What placed sprites and bosses do</a></li><li class="l3"><a href="#placement-limits">Placement limits</a></li><li class="l2"><a href="#check-my-game">Check my game</a></li><li class="l2"><a href="#find-on-the-maps">Find on the maps</a></li><li class="l2"><a href="#what-i-changed">What I changed</a></li><li class="l2"><a href="#export-import-and-pictures">Export, import and pictures</a></li><li class="l2"><a href="#save-autosave-and-recovery">Save, autosave and recovery</a></li><li class="l2"><a href="#sharing-your-game">Sharing your game</a></li><li class="l3"><a href="#making-the-file">Making the file</a></li><li class="l3"><a href="#what-a-tfgame-contains">What a .tfgame contains</a></li><li class="l3"><a href="#how-a-player-adds-it">How a player adds it</a></li><li class="l3"><a href="#what-the-player-sees-when-something-is-missing">What the player sees when something is missing</a></li><li class="l2"><a href="#mods-and-the-gd-editor">Mods and the GD Editor</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

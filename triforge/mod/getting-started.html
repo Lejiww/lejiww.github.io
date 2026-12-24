@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · Triforge</title>
+<meta name="description" content="The mod kit is a project template. It builds your mod, starts the game with it, shows what happens in a dev panel beside the game, and makes the one file you share with players.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/getting-started.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Getting started · Triforge">
+<meta property="og:description" content="The mod kit is a project template. It builds your mod, starts the game with it, shows what happens in a dev panel beside the game, and makes the one file you share with players.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/getting-started.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html" aria-current="page">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Getting started</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#what-you-need">What you need</a></li><li class="l2"><a href="#1-install-the-template">1. Install the template</a></li><li class="l2"><a href="#2-create-a-mod">2. Create a mod</a></li><li class="l2"><a href="#3-build-it">3. Build it</a></li><li class="l2"><a href="#4-play">4. Play</a></li><li class="l2"><a href="#5-share">5. Share</a></li><li class="l2"><a href="#next">Next</a></li></ul></details><h1>Getting started</h1>
+<p>The mod kit is a project template. It builds your mod, starts the game with it, shows what happens in a dev panel
+beside the game, and makes the one file you share with players.</p>
+<h2 id="what-you-need">What you need<a class="anchor" href="#what-you-need" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><strong>Windows.</strong> The template, its setup window and the dev panel are made for it. A finished mod runs wherever the
+game runs.</li>
+<li><strong>The .NET 9 SDK</strong> (<a href="https://dotnet.microsoft.com/download" class="ext" rel="noopener">download</a>).</li>
+<li><strong>Visual Studio 2022</strong>, or any editor and a terminal.</li>
+<li><strong>Triforge, started once with your ROM added.</strong> A mod is tried on your own game: Triforge holds nothing of it.</li>
+</ul>
+<h2 id="1-install-the-template">1. Install the template<a class="anchor" href="#1-install-the-template" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Once, from the <code>ModKit</code> folder of Triforge:</p>
+<div class="code" data-lang="text"><pre tabindex="0"><code>dotnet new install Triforge.Templates.nupkg</code></pre></div>
+<p>From a clone of the repository instead: <code>bash tools/install-template.sh</code>. Restart Visual Studio afterwards.</p>
+<h2 id="2-create-a-mod">2. Create a mod<a class="anchor" href="#2-create-a-mod" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>In Visual Studio: <strong>New project</strong> &gt; <strong>Triforge mod</strong>. Or in a terminal:</p>
+<div class="code" data-lang="text"><pre tabindex="0"><code>dotnet new triforge-mod -n MyMod --modAuthor "Me"</code></pre></div>
+<p>Several mods may live in one solution.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>MyModMod.cs</code></td><td>The mod: its name, version, author, and its <code>Load</code>.</td></tr><tr><td><code>Data/</code></td><td>Content written as JSON (<a href="../mod/data-files.html">Data files</a>).</td></tr><tr><td><code>Content/</code></td><td>Your pictures and sounds (create it when you need it).</td></tr><tr><td><code>Package/</code></td><td>What players see of the mod: icon, banner, screenshots.</td></tr><tr><td><code>Triforge.Mod.targets</code>, <code>Triforge.Setup.ps1</code></td><td>How the mod is built and played. No need to change them.</td></tr><tr><td><code>.triforge/</code></td><td>The mod's own copy of the game, and its builds. <strong>Never share it</strong>: it holds your game. The template's <code>.gitignore</code> already leaves it out.</td></tr></tbody></table></div>
+<h2 id="3-build-it">3. Build it<a class="anchor" href="#3-build-it" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The first build (or opening the project in Visual Studio) asks <strong>where Triforge is</strong> on the computer: the folder
+with <code>Triforge.exe</code>. What the game needs to run is copied into the project's <code>.triforge\Game</code>: no save, no setting,
+no other mod. The game's data comes with it, the one Triforge made from your ROM (the profile chosen in the
+launcher, else the last original game added).</p>
+<div class="code" data-lang="text"><pre tabindex="0"><code>dotnet build</code></pre></div>
+<ul>
+<li><code>dotnet build -p:TriforgeGame=FOLDER</code> gives the folder without the window.</li>
+<li><code>dotnet build -t:TriforgeUpdateGame</code> asks again and makes the copy again. It is also made again by itself when
+the installed game is newer.</li>
+<li>If the build warns that the copy has <strong>no game data</strong>, start Triforge, add your ROM, and build again.</li>
+</ul>
+<h2 id="4-play">4. Play<a class="anchor" href="#4-play" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><strong>F5</strong> in Visual Studio, or <code>dotnet run</code>. The game starts in the debug mode with the mods of the solution only,
+after building them. In Visual Studio it runs under the debugger: a breakpoint in the mod stops the game.</p>
+<p>The <strong>dev panel</strong> opens beside the game:</p>
+<ul>
+<li>while the game starts: its steps (game started, mods built, copied, loaded, running) and the build as it goes. A
+mod that fails to load keeps the game on its loading screen; the panel shows the error and offers <em>Continue
+anyway</em>;</li>
+<li>then the log, live: search, filters by level and by source, an error's stack under its line, <em>Next error</em> (F8);</li>
+<li>the toolbar drives the game: <em>Rebuild</em> (F5), <em>Restart</em> (Ctrl+R), <em>Stop</em>, <em>Pause</em> (F9), <em>Turbo</em> (F10), <em>Reset</em>,
+<em>Inspector</em> (Ctrl+I), <em>Screenshot</em> (F12), <em>Reload data</em>, save and load a state;</li>
+<li>beside the log: the mods and their errors, and the game now (place, Link, health, rupees, frame).</li>
+</ul>
+<p>More in <a href="../mod/debug-tools.html">Debug tools</a>.</p>
+<h2 id="5-share">5. Share<a class="anchor" href="#5-share" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><strong>Publish</strong> (right click on the project &gt; <em>Publish</em>, profile <strong>Triforge</strong>) builds the mod in Release and opens the
+publish panel, where the package is set and the <code>.tfmod</code> file compiled. From a terminal:</p>
+<div class="code" data-lang="text"><pre tabindex="0"><code>dotnet publish -p:PublishProfile=Triforge</code></pre></div>
+<p>The file is in the project's <code>.triforge\Packages</code>. See <a href="../mod/publishing-a-mod.html">Publishing a mod</a>.</p>
+<h2 id="next">Next<a class="anchor" href="#next" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a href="../mod/your-first-mod.html">Your first mod</a> explains the code the template made and takes it further.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/index.html" rel="prev"><span>Previous</span><strong>Modding Triforge</strong></a><a class="next" href="../mod/your-first-mod.html" rel="next"><span>Next</span><strong>Your first mod</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#what-you-need">What you need</a></li><li class="l2"><a href="#1-install-the-template">1. Install the template</a></li><li class="l2"><a href="#2-create-a-mod">2. Create a mod</a></li><li class="l2"><a href="#3-build-it">3. Build it</a></li><li class="l2"><a href="#4-play">4. Play</a></li><li class="l2"><a href="#5-share">5. Share</a></li><li class="l2"><a href="#next">Next</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>
