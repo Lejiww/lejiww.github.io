@@ -29,7 +29,7 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <span class="versions"><span>Triforge 1.0.1</span><span>Modding API 14.3</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
@@ -122,19 +122,27 @@ The catalogue asks for a name, an author, a description and a license.</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>python tools/validate.py path/to/Winter-1.2.0.tfmod</code></pre></div>
 <p>It runs the pull request's checks and says what is wrong in plain words.</p>
 <h3 id="3-upload-it-in-a-pull-request">3. Upload it in a pull request<a class="anchor" href="#3-upload-it-in-a-pull-request" aria-label="Link to this section" title="Link to this section">#</a></h3>
-<p>On GitHub, in <a href="https://github.com/Lejiww/Triforge-mods" class="ext" rel="noopener">Lejiww/Triforge-mods</a>:</p>
+<p>You upload your file to your own copy of the catalogue's repository (a <em>fork</em>), then ask for it to be added. Uploading
+straight to <a href="https://github.com/Lejiww/Triforge-mods" class="ext" rel="noopener">Lejiww/Triforge-mods</a> does not work: GitHub answers <em>"Uploads are
+disabled. File uploads require push access to this repository."</em></p>
 <ol>
-<li>open the <code>incoming</code> folder, then <strong>Add file</strong> &gt; <strong>Upload files</strong>;</li>
-<li>drop your <code>.tfmod</code>;</li>
-<li>choose <strong>Create a new branch for this commit and start a pull request</strong>, then <strong>Propose changes</strong> and
+<li>make your copy: <strong><a href="https://github.com/Lejiww/Triforge-mods/fork" class="ext" rel="noopener">Fork</a></strong>, then <strong>Create fork</strong>; you land on
+<code>github.com/YOUR-NAME/Triforge-mods</code>;</li>
+<li><strong>in your copy</strong>, open the <code>incoming</code> folder, then <strong>Add file</strong> &gt; <strong>Upload files</strong>;</li>
+<li>drop your <code>.tfmod</code>, keep <strong>Commit directly to the <code>main</code> branch</strong>, then <strong>Commit changes</strong>;</li>
+<li>back on the first page of your copy: <strong>Contribute</strong> &gt; <strong>Open pull request</strong>, fill in the few lines asked, then
 <strong>Create pull request</strong>.</li>
 </ol>
+<p>For your next mod or version, press <strong>Sync fork</strong> on your copy's first page (if GitHub offers to discard your old
+commits, accept), then go on from step 2. GitHub's page takes files up to 25 MB: a bigger package goes with git or GitHub
+Desktop, into your copy's <code>incoming</code> folder.</p>
 <p>A pull request may hold several packages, and nothing else.</p>
 <h3 id="4-read-what-the-check-says">4. Read what the check says<a class="anchor" href="#4-read-what-the-check-says" aria-label="Link to this section" title="Link to this section">#</a></h3>
 <p>The check runs by itself on the pull request and says what it refuses:</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">What</th><th scope="col">The rule</th></tr></thead><tbody><tr><td>The pull request</td><td>It only adds <code>.tfmod</code> files to <code>incoming/</code>.</td></tr><tr><td>The package</td><td>A <code>.tfmod</code> made by Publish: every file its <code>mod.json</code> lists is in it with the SHA-256 it gives, and no other; 95 MB at most.</td></tr><tr><td>What it says of itself</td><td>An id, a version, an API, a name, an author, a description and a license; <code>https</code> website.</td></tr><tr><td>Its pictures</td><td>In the package, PNG, JPEG, WebP or GIF, 4 MB each at most.</td></tr><tr><td>The game</td><td>No ROM and no game data in it, whatever their names. The rest is looked at before the merge.</td></tr><tr><td>The id</td><td>Well formed, not reserved, and yours (or new).</td></tr><tr><td>The version</td><td>Not published yet.</td></tr></tbody></table></div>
 <p>The package is opened and read, never run. Correct what the check names, build the package again, and upload it to
-the same pull request (delete the old file from it).</p>
+your copy's <code>incoming</code> folder in place of the old one: the pull request
+follows by itself.</p>
 <h3 id="5-merged-the-mod-is-listed">5. Merged: the mod is listed<a class="anchor" href="#5-merged-the-mod-is-listed" aria-label="Link to this section" title="Link to this section">#</a></h3>
 <p>Once the pull request is merged, the mod appears in every launcher's Browse page within a few minutes.</p>
 <h2 id="publishing-an-update">Publishing an update<a class="anchor" href="#publishing-an-update" aria-label="Link to this section" title="Link to this section">#</a></h2>
@@ -180,7 +188,7 @@ refused as a package: a mod goes through <code>Triforge.Api</code> and <code>Tri
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.0.1, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">

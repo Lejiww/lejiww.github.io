@@ -29,7 +29,7 @@
     <nav class="sections" aria-label="Sections"><a href="play/index.html">Play</a><a href="create/index.html">Create</a><a href="mod/index.html">Mod</a><a href="api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.0.0</span><span>Modding API 14.3</span></span>
+      <span class="versions"><span>Triforge 1.0.1</span><span>Modding API 14.3</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
@@ -40,7 +40,7 @@
   <h1>A Link to the Past, from your own copy of the game, open to mods and to adventures of your own.</h1>
   <p>Triforge is a port of the game's code to the PC, not an emulator. Around the game it adds a launcher with profiles, mods written in C#, a game editor that needs no code, and play over the network. Free, under the MIT License, for Windows, Linux, macOS and Android.</p>
   <div class="btns">
-    <a class="btn btn--main" href="https://github.com/Lejiww/Triforge/releases/latest">Download Triforge 1.0.0</a>
+    <a class="btn btn--main" href="https://github.com/Lejiww/Triforge/releases/latest">Download Triforge 1.0.1</a>
     <a class="btn btn--ghost" href="docs/index.html">Read the documentation</a>
   </div>
   <p class="hero__note">A fan-made project, with no link to Nintendo. You need your own ROM of the game: Triforge holds no file and no asset of it. <a href="#your-rom">How that works</a></p>
@@ -86,12 +86,14 @@
       <thead><tr><th scope="col">System</th><th scope="col">File</th><th scope="col">To install it</th></tr></thead>
       <tbody>
         <tr><td>Windows 10 or 11</td><td><code>Triforge-&lt;version&gt;-win-x64-setup.exe</code></td><td>Start the setup. A <code>.zip</code> needs no installation, and both exist for a 32-bit Windows (<code>win-x86</code>)</td></tr>
-        <tr><td>Linux (x64), SteamOS</td><td><code>Triforge-&lt;version&gt;-linux-x64.flatpak</code></td><td>Open it with your software center. Without Flatpak: the <code>.tar.gz</code></td></tr>
+        <tr><td>Linux (x64), SteamOS</td><td><code>Triforge-&lt;version&gt;-linux-x64.flatpak</code></td><td>Open it with your software center</td></tr>
+        <tr><td>Linux (x64), SteamOS, nothing to install</td><td><code>Triforge-&lt;version&gt;-linux-x64.AppImage</code></td><td>Allow it to run, then open it. Unpacked: the <code>.tar.gz</code></td></tr>
         <tr><td>macOS 14 or later, Apple silicon</td><td><code>Triforge-&lt;version&gt;-osx-arm64.tar.gz</code></td><td>Unpack it, drag Triforge to your Applications</td></tr>
         <tr><td>macOS 14 or later, Intel</td><td><code>Triforge-&lt;version&gt;-osx-x64.tar.gz</code></td><td>The same</td></tr>
         <tr><td>Android 8 or later</td><td><code>Triforge-&lt;version&gt;-android.apk</code></td><td>Open it on the phone or the tablet</td></tr>
       </tbody>
     </table></div>
+    <p>After that, the launcher offers each new version and puts it in place itself (from 1.0.1; a Flatpak is updated by hand for now).</p>
     <p>The programs are not signed: Windows and macOS warn about them the first time. <a href="play/installing.html">What to do</a></p>
     <ol class="steps">
       <li><strong>Install</strong>Download the file for your system and start Triforge. <a href="play/installing.html">Installing</a></li>
@@ -131,7 +133,7 @@
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.0.0, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.0.1, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">
