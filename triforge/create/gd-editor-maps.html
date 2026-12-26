@@ -29,7 +29,7 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html" aria-current="true">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.0.4</span><span>Modding API 14.4</span></span>
+      <span class="versions"><span>Triforge 1.0.5</span><span>Modding API 14.4</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
@@ -81,7 +81,8 @@ undo.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">View</th><th scope="col">Key</th><th scope="col">What it shows</th></tr></thead><tbody><tr><td><strong>Grid</strong></td><td>Ctrl+G</td><td>The tiles' grid</td></tr><tr><td><strong>Tile types (what Link meets)</strong></td><td>C</td><td>Each square's type in colour: wall, water, grass, ledge...</td></tr><tr><td><strong>Areas beside</strong></td><td>N</td><td>The areas around this one, faded along its edges; a click goes there</td></tr><tr><td><strong>The maps beside, named on the edges</strong></td><td></td><td>A label on each edge names the map there; a click opens it</td></tr><tr><td><strong>After its event</strong></td><td></td><td>An area as it is once its event has happened (a hole opened, water drained, a grave pushed), its changed tiles marked; the brushes paint those tiles</td></tr><tr><td><strong>The mirror's places</strong></td><td></td><td>Where the mirror puts Link in the Light World; a click marks or unmarks a place</td></tr></tbody></table></div>
 <h2 id="new-maps-and-the-map-tree">New maps and the map tree<a class="anchor" href="#new-maps-and-the-map-tree" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <p>The map tree lists your project's maps in its own folder (named after the project), then the game's maps in their
-folders. In an empty project, only your maps and the places you made are listed.</p>
+folders. The dungeons, houses and caves you make are in your project's folder too, beside your maps. In an empty
+project, only these are listed.</p>
 <h3 id="making-a-map">Making a map<a class="anchor" href="#making-a-map" aria-label="Link to this section" title="Link to this section">#</a></h3>
 <ol>
 <li>Press <strong>+ New map</strong> under the tree, or <strong>Map › New map...</strong>, or right click a folder and choose <strong>New map…</strong>.</li>
@@ -101,7 +102,7 @@ as cards; <strong>or any area</strong> lists them all.</li>
 <li>Press <strong>Create</strong>.</li>
 </ol>
 <h3 id="the-trees-right-click">The tree's right click<a class="anchor" href="#the-trees-right-click" aria-label="Link to this section" title="Link to this section">#</a></h3>
-<div class="tablewrap"><table><thead><tr><th scope="col">On</th><th scope="col">Commands</th></tr></thead><tbody><tr><td>A map of your own</td><td>Open, Map properties…, Shift map…, New map…, New folder, Rename…, Copy, Delete</td></tr><tr><td>A folder of your own</td><td>New map…, New folder, Rename… (the top folder: Rename the project…), Delete</td></tr><tr><td>A map of the game</td><td>Open, Map properties…, Map details…, Shift map… (an area), <strong>Copy into my maps</strong> (an area of the Light or Dark World), New map…</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">On</th><th scope="col">Commands</th></tr></thead><tbody><tr><td>A map of your own</td><td>Open, Map properties…, Shift map…, New map…, New folder, Rename…, Copy, Delete</td></tr><tr><td>A dungeon, house or cave of your own</td><td>New map…, Rename…, Delete; dragged into another folder as a map is</td></tr><tr><td>A folder of your own</td><td>New map…, New folder, Rename… (the top folder: Rename the project…), Delete</td></tr><tr><td>A map of the game</td><td>Open, Map properties…, Map details…, Shift map… (an area), <strong>Copy into my maps</strong> (an area of the Light or Dark World), New map…</td></tr></tbody></table></div>
 <p>A map or a folder of your own is dragged into another folder. Deleting a map deletes its events with it; Ctrl+Z
 brings both back. <strong>Copy into my maps</strong> makes a map of your own from a game area: the game's area stays as it is.</p>
 <h2 id="map-properties">Map properties<a class="anchor" href="#map-properties" aria-label="Link to this section" title="Link to this section">#</a></h2>
@@ -173,7 +174,8 @@ dungeon has its own small keys, big key, map and compass, and its floors show on
 a cave has no keys and no map.</p>
 <ol>
 <li>Open <strong>Map › Go to a map...</strong> (Ctrl+O), tab <strong>Dungeons</strong>, and press <strong>+ New dungeon</strong> (tab <strong>Houses &amp; Caves</strong>:
-<strong>+ New house or cave</strong>). <strong>New map…</strong> with the kind <strong>Dungeon</strong> or <strong>House</strong> opens the same window.</li>
+<strong>+ New house or cave</strong>). <strong>New map…</strong> with the kind <strong>Dungeon</strong> or <strong>House</strong> opens the same window, and puts the
+place in the folder you chose.</li>
 <li>Give its name, its kind and its look (the walls, floors and colours of one of the game's dungeons), and choose
 what its first room starts as.</li>
 <li>The first room opens. Press <strong>Tab</strong> for the floor plan.</li>
@@ -220,7 +222,7 @@ Left comes back.</p></article><nav class="pager" aria-label="Previous and next p
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.0.4, modding API 14.4. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.0.5, modding API 14.4. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">

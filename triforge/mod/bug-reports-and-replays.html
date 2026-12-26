@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug reports and replays · Triforge</title>
+<meta name="description" content="A player&#x27;s bug report lets you stand where they stood: the same place, the same items, the same seed, and every button they pressed. This page is for whoever fixes the bug, in the engine or in a mod: reading a report, watching it, finding the cause, then playing the same report again to see that the">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/bug-reports-and-replays.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Bug reports and replays · Triforge">
+<meta property="og:description" content="A player&#x27;s bug report lets you stand where they stood: the same place, the same items, the same seed, and every button they pressed. This page is for whoever fixes the bug, in the engine or in a mod: reading a report, watching it, finding the cause, then playing the same report again to see that the">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/bug-reports-and-replays.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.5</span><span>Modding API 14.4</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html" aria-current="page">Bug reports and replays</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Bug reports and replays</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#in-short">In short</a></li><li class="l2"><a href="#the-two-files">The two files</a></li><li class="l3"><a href="#reading-the-txt">Reading the .txt</a></li><li class="l2"><a href="#loading-a-report">Loading a report</a></li><li class="l3"><a href="#in-the-game">In the game</a></li><li class="l3"><a href="#from-a-command-line">From a command line</a></li><li class="l2"><a href="#finding-the-bug">Finding the bug</a></li><li class="l2"><a href="#checking-that-it-is-fixed">Checking that it is fixed</a></li><li class="l3"><a href="#1-see-the-bug-first">1. See the bug first</a></li><li class="l3"><a href="#2-open-the-same-report-with-the-fix">2. Open the same report with the fix</a></li><li class="l3"><a href="#3-go-to-before-the-cause-and-let-it-play">3. Go to before the cause, and let it play</a></li><li class="l3"><a href="#4-read-the-result">4. Read the result</a></li><li class="l3"><a href="#5-play-it-yourself">5. Play it yourself</a></li><li class="l2"><a href="#comparing-two-builds-without-watching">Comparing two builds without watching</a></li><li class="l2"><a href="#for-a-mod">For a mod</a></li><li class="l2"><a href="#what-a-replay-cannot-show">What a replay cannot show</a></li><li class="l2"><a href="#before-you-share-one">Before you share one</a></li></ul></details><h1>Bug reports and replays</h1>
+<p>A player's bug report lets you stand where they stood: the same place, the same items, the same seed, and every button they
+pressed. This page is for whoever fixes the bug, in the engine or in a mod: reading a report, watching it, finding the
+cause, then <strong>playing the same report again to see that the bug is gone</strong>.</p>
+<p>How a player makes one is in <a href="../play/troubleshooting.html#the-bug-log">Troubleshooting</a>.</p>
+<h2 id="in-short">In short<a class="anchor" href="#in-short" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ol>
+<li>Read the <code>.txt</code>: what the player says, the mods, the errors.</li>
+<li>Start the game with the same mods, open the <code>.tfreplay</code>, and watch the bug happen.</li>
+<li>Fix it.</li>
+<li>Open <strong>the same <code>.tfreplay</code></strong> in the fixed build. Go back to <strong>before the cause</strong> of the bug and let it play. The bug must not
+happen.</li>
+<li>Choose <strong>Play from here</strong> just before it, and try it with your own hands too.</li>
+</ol>
+<h2 id="the-two-files">The two files<a class="anchor" href="#the-two-files" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>bug-report-&lt;name&gt;-&lt;date&gt;.txt</code></td><td>To read: what the player wrote, their setup, and what the game did around the moment.</td></tr><tr><td><code>bug-report-&lt;name&gt;-&lt;date&gt;.tfreplay</code></td><td>To play: the game from 2 minutes before the moment to 30 seconds after it.</td></tr></tbody></table></div>
+<p>You need both, and your own copy of the game: a report holds no ROM and nothing drawn from one. The states inside the
+<code>.tfreplay</code> are encrypted with a key made from the game's own data, so they open only for someone who has the game.</p>
+<p>The player's whole session can be asked for too: <code>bug-log.jsonl</code> and <code>bug-log.tfreplay</code> in the profile's folder. It opens the same
+way. The next session is written over it, so ask soon.</p>
+<h3 id="reading-the-txt">Reading the .txt<a class="anchor" href="#reading-the-txt" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th scope="col">Section</th><th scope="col">What it says</th></tr></thead><tbody><tr><td><code>Name</code>, <code>Said</code></td><td>The report's name, if any, and what the player says happened.</td></tr><tr><td><code>Triforge</code>, <code>System</code>, <code>Graphics</code>, <a class="codelink" href="../api/Game.html"><code>Game</code></a></td><td>The version of Triforge and of its API, the system, the graphics card, the version of the game (USA, Europe...).</td></tr><tr><td><code>Input</code></td><td>Keyboard, controller or touch, when the moment was marked.</td></tr><tr><td><code>Seed</code></td><td>The Randomizer's seed. Left out without one.</td></tr><tr><td><code>Replay</code></td><td>The <code>.tfreplay</code> that goes with it.</td></tr><tr><td><code>Session</code></td><td>When the game was started, and the moment reported, in time played and in frames.</td></tr><tr><td><strong>Mods</strong></td><td>Each mod, its version and its <code>[id]</code>.</td></tr><tr><td><strong>Options</strong></td><td>The options that are not on their default.</td></tr><tr><td><strong>Where</strong></td><td>The place, Link, his items and the story at that moment, then the sprites around him.</td></tr><tr><td><strong>State</strong></td><td>The game's own values that are not 0, by the names they have in the code.</td></tr><tr><td><strong>Errors</strong></td><td>Every error of the session, with where in the code it was thrown.</td></tr><tr><td><strong>The logs' last lines</strong></td><td>The end of the game's log and of the mods'.</td></tr><tr><td><strong>The minute before it, and what followed</strong></td><td>A line a second: the place, Link, the buttons.</td></tr><tr><td><strong>What the code did, frame by frame</strong></td><td>Every value the code changed, on the frame it did.</td></tr></tbody></table></div>
+<p>There are 60 frames in a second. The last section reads like this:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>777 link_rupees_goal 1F4&gt;1FE</code></pre></div>
+<p>On frame 777, <code>link_rupees_goal</code> went from <code>1F4</code> to <code>1FE</code>. Numbers there are hexadecimal: 500 to 510, so ten rupees were
+given. The names are those of <code>src/Triforge.Game/ZeldaGame/Variables.cs</code>: search the code for one to find what
+writes it. A value that changes all the time is left out until it rests, then shown as <code>=1F4</code>.</p>
+<h2 id="loading-a-report">Loading a report<a class="anchor" href="#loading-a-report" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<h3 id="in-the-game">In the game<a class="anchor" href="#in-the-game" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<ol>
+<li>Take the profile the bug belongs to, or make one with the mods the <code>.txt</code> lists, in the same versions.</li>
+<li>In the game, open the options, <strong>SYSTEM</strong>, and turn <strong>Debug menu</strong> on.</li>
+<li>Choose <strong>Replay</strong> and pick the <code>.tfreplay</code>.</li>
+<li>Read the question before you choose <strong>Open</strong>. It says what is not the same as on the player's side: another version of Triforge, a mod
+that is missing or in another version, other options. It opens all the same.</li>
+</ol>
+<p>Your own game ends there, so save it first. Your saves and achievements are not touched, and your own game is back from the title
+screen. The player's seed, game file, and the options that change how the game plays come with the replay: there is nothing to set.</p>
+<h3 id="from-a-command-line">From a command line<a class="anchor" href="#from-a-command-line" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<div class="code" data-lang=""><pre tabindex="0"><code>Triforge.exe --profile C:\Test\Profile --mods C:\Test\Mods --assets &lt;the launcher's folder&gt;\LauncherData\roms\zelda3_assets.dat --bug-log C:\Test\bug-report.tfreplay</code></pre></div>
+<ul>
+<li><code>--profile</code> is a folder for that run's saves and logs. Take an empty one, not a profile you play with.</li>
+<li><code>--mods</code> is the folder of the mods to load. An empty folder is the game without any mod.</li>
+<li><code>--bug-log</code> is the report to open.</li>
+</ul>
+<p>On Linux and macOS the program is <code>Triforge</code>.</p>
+<h2 id="finding-the-bug">Finding the bug<a class="anchor" href="#finding-the-bug" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A report opens 10 seconds before the moment the player marked, paused. The white line on the bar is that moment; red lines are
+errors. <code>Tab</code>, or a click of the left stick (L3), shows or hides the controls. They are all listed in
+<a href="../play/troubleshooting.html#watching-a-replay">Troubleshooting</a>.</p>
+<ul>
+<li>Play it slowly (<code>Page Down</code>), or a frame at a time (<code>,</code> and <code>.</code>), until you have the <strong>first frame that is wrong</strong>. Players mark a
+bug after they see it, so the cause is before the mark, sometimes long before it.</li>
+<li>The controls show the frame's number, counted from the start of the file. The time beside it is the clock's, the same as in the
+<code>.txt</code>: use it to go from one to the other.</li>
+<li>Look at that frame in the <code>.txt</code>: which value changed, and what writes it.</li>
+<li><strong>Play from here</strong> gives you the game at that point, to try other things. <strong>Undo</strong> puts the replay back.</li>
+<li>Start the game under the debugger (see <a href="../mod/debug-tools.html">Debug tools</a>), put a breakpoint in the code you suspect, and play the replay
+up to it.</li>
+</ul>
+<p><strong>Is it a mod or the engine?</strong> Play the report again without the mod you suspect. If the bug still happens at the same
+frame, that mod is not the cause. If it does not, that is a good clue, not a proof: without the mod the game may have gone
+another way before it got there.</p>
+<h2 id="checking-that-it-is-fixed">Checking that it is fixed<a class="anchor" href="#checking-that-it-is-fixed" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The replay holds the player's buttons, not a film: the game is really played again, by the code you have now. So the report that
+showed you the bug is also the test of your fix.</p>
+<h3 id="1-see-the-bug-first">1. See the bug first<a class="anchor" href="#1-see-the-bug-first" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Open the report in the build <strong>without</strong> the fix, and see the bug happen. If you do not see it there, seeing
+nothing after the fix proves nothing.</p>
+<p>Note the time or the frame where it goes wrong, and one moment before its cause.</p>
+<h3 id="2-open-the-same-report-with-the-fix">2. Open the same report with the fix<a class="anchor" href="#2-open-the-same-report-with-the-fix" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Build, start the game again, and open the same <code>.tfreplay</code>. The question now says that the game, or your mod, is not the same version. That is
+expected.</p>
+<h3 id="3-go-to-before-the-cause-and-let-it-play">3. Go to before the cause, and let it play<a class="anchor" href="#3-go-to-before-the-cause-and-let-it-play" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Drag the bar to <strong>before the cause</strong>, not only before the moment you see the bug, then press Play. If you do not know where the
+cause is, start from the beginning of the file.</p>
+<blockquote class="callout callout--warning"><p><strong>Warning:</strong> Do not jump past the cause. The file holds the whole state of the game every 30 seconds, as it was on the player's
+side. A jump may land on one of these, with the damage of the bug already in it, and your fix would seem not to work.</p></blockquote>
+<h3 id="4-read-the-result">4. Read the result<a class="anchor" href="#4-read-the-result" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th scope="col">What you see</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>The bug does not happen, and the controls say <strong>Differs from the recording</strong></td><td>The fix changed the game at that point. This is what a working fix looks like.</td></tr><tr><td>The bug does not happen, and nothing differs</td><td>The bug does not come from the game's own values (a picture, a sound), or the replay did not go through it. Look at step 1 again.</td></tr><tr><td>The bug still happens</td><td>It is not fixed, or you jumped past the cause. Play from the beginning of the file once.</td></tr><tr><td>It differs well <strong>before</strong> the cause</td><td>Something else changed too: another version, a mod, an option. Make the setup nearer to the player's.</td></tr></tbody></table></div>
+<p>Once it differs, the player's buttons may no longer fit: they walked around a chest that is now open, and walk into a wall. What
+comes long after your fix proves nothing, good or bad.</p>
+<h3 id="5-play-it-yourself">5. Play it yourself<a class="anchor" href="#5-play-it-yourself" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Go back to just before the bug and choose <strong>Play from here</strong>. Do what the player did, then try to break it another way: from the
+other side, with another item, by leaving the room and coming back.</p>
+<p>Then play a little further on. A fix that breaks the next room is not a fix.</p>
+<h2 id="comparing-two-builds-without-watching">Comparing two builds without watching<a class="anchor" href="#comparing-two-builds-without-watching" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><code>--TF_REPLAYLOG=&lt;folder&gt;</code> plays a whole report at full speed, writes down what the code did, and closes the game. Run it once with
+the bug and once with the fix:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Triforge.exe --profile C:\Test\Profile --mods C:\Test\Mods --assets &lt;...&gt;\zelda3_assets.dat --bug-log report.tfreplay --TF_BUGLOG=9999,fast --TF_REPLAYLOG=C:\Test\before</code></pre></div>
+<p>The folder then holds:</p>
+<ul>
+<li><code>recorded.jsonl</code>: what happened on the player's side;</li>
+<li><code>replayed.jsonl</code>: what this build did with the same buttons. Its last line says how it ended.</li>
+</ul>
+<div class="code" data-lang=""><pre tabindex="0"><code>python tools/scripts/compare_replays.py C:\Test\before\replayed.jsonl C:\Test\after\replayed.jsonl</code></pre></div>
+<p>It gives the first frame where the two builds part, and what each did from there. This is a mod that gave ten rupees a second in
+place of one, before and after:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>The same until frame 297.
+
+before:
+     297 code animated_tile_data_src AA80&gt;AE80, link_rupees_goal 1A4&gt;1AE
+after:
+     297 code animated_tile_data_src AA80&gt;AE80, link_rupees_goal 1A4&gt;1A5</code></pre></div>
+<p>They part where the fix is, and nowhere before it: the fix does what it should, and nothing else changed on the way. Two runs of the same build
+are the same to the last frame, so any difference is yours.</p>
+<p>It needs a window, which it opens. <code>tools/run-hidden.ps1</code> hides it on Windows; on Linux, use a virtual screen (<code>xvfb-run</code>).</p>
+<h2 id="for-a-mod">For a mod<a class="anchor" href="#for-a-mod" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Everything above goes for a mod, with a few things of its own:</p>
+<ul>
+<li><strong>Change your mod's version</strong> with the fix. The question then says so, and you can be sure of which one is loaded.</li>
+<li>A replay carries what your mod keeps with the game: <a class="codelink" href="../api/ModContext.html#FileData"><code>context.FileData</code></a>, and <code>sprite.Data&lt;T&gt;()</code>. It does <strong>not</strong> carry
+your mod's own fields. After a jump they are what they were before it. If your bug depends on one, play
+from the beginning of the file, and think of moving that value to <a class="codelink" href="../api/ModContext.html#FileData"><code>context.FileData</code></a>: it would be wrong after loading a save too.</li>
+<li>A mod that uses the clock, <code>System.Random</code> or a file of the player will not do the same twice. Take the game's own random numbers and
+frames: see <a href="../mod/multiplayer.html">Multiplayer</a>, which needs the same.</li>
+<li>Your mod's <a class="codelink" href="../api/ModContext.html#Log"><code>context.Log</code></a> lines are in the report. A line where something is decided is worth a lot there.</li>
+</ul>
+<h2 id="what-a-replay-cannot-show">What a replay cannot show<a class="anchor" href="#what-a-replay-cannot-show" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><strong>What other players did.</strong> Online, only this player's side is recorded: items that came from others do not arrive.</li>
+<li><strong>What is only seen or heard.</strong> Graphics cards, screens and sound are not recorded. <code>System</code>, <code>Graphics</code> and <code>Options</code> in the
+<code>.txt</code> are what you have for these.</li>
+<li><strong>What came earlier than the file.</strong> Ask for the whole session if the cause is more than 2 minutes before the mark.</li>
+<li><strong>A crash's last frames</strong>, at times: the log is written every few seconds.</li>
+</ul>
+<h2 id="before-you-share-one">Before you share one<a class="anchor" href="#before-you-share-one" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A report holds the player's game file, their mods and their settings. Passwords, keys and the player's name on the computer
+are left out, but the name given to Link is in it. Share it where the player did, not elsewhere. Never attach a ROM or
+<code>zelda3_assets.dat</code> with it.</p>
+<p>The code is described in <a href="https://github.com/Lejiww/Triforge/blob/main/docs/dev/launcher.md" class="ext" rel="noopener">docs/dev/launcher.md</a>.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/debug-tools.html" rel="prev"><span>Previous</span><strong>Debug tools</strong></a><a class="next" href="../mod/publishing-a-mod.html" rel="next"><span>Next</span><strong>Publishing a mod</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#in-short">In short</a></li><li class="l2"><a href="#the-two-files">The two files</a></li><li class="l3"><a href="#reading-the-txt">Reading the .txt</a></li><li class="l2"><a href="#loading-a-report">Loading a report</a></li><li class="l3"><a href="#in-the-game">In the game</a></li><li class="l3"><a href="#from-a-command-line">From a command line</a></li><li class="l2"><a href="#finding-the-bug">Finding the bug</a></li><li class="l2"><a href="#checking-that-it-is-fixed">Checking that it is fixed</a></li><li class="l3"><a href="#1-see-the-bug-first">1. See the bug first</a></li><li class="l3"><a href="#2-open-the-same-report-with-the-fix">2. Open the same report with the fix</a></li><li class="l3"><a href="#3-go-to-before-the-cause-and-let-it-play">3. Go to before the cause, and let it play</a></li><li class="l3"><a href="#4-read-the-result">4. Read the result</a></li><li class="l3"><a href="#5-play-it-yourself">5. Play it yourself</a></li><li class="l2"><a href="#comparing-two-builds-without-watching">Comparing two builds without watching</a></li><li class="l2"><a href="#for-a-mod">For a mod</a></li><li class="l2"><a href="#what-a-replay-cannot-show">What a replay cannot show</a></li><li class="l2"><a href="#before-you-share-one">Before you share one</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.5, modding API 14.4. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>
