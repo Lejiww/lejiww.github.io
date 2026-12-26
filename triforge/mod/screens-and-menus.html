@@ -29,7 +29,7 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.0.3</span><span>Modding API 14.3</span></span>
+      <span class="versions"><span>Triforge 1.0.4</span><span>Modding API 14.4</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
@@ -152,6 +152,40 @@ fingers and it has the whole phone, everything bigger, with a Back button at the
 });
 <a class="t" href="../api/Game.html">Game</a>.Ui.Hud.<span class="f">SetPart</span>(<a class="t" href="../api/HudPart.html">HudPart</a>.Rupees, dx: <span class="n">0</span>, dy: <span class="n">0</span>, hidden: <span class="k">true</span>);     <span class="c">// the game's rupee counter hidden</span></code></pre></div>
 <p>Pictures in the game's pixels are drawn with <a class="codelink" href="../api/GraphicsRegistry.html#DrawHud"><code>Game.Graphics.DrawHud</code></a> (<a href="../mod/graphics.html">Graphics</a>).</p>
+<p>The player can move all of it (the options' Video tab: Spread the HUD, Move the HUD), a mod's drawings like the game's own, and
+the mod has nothing to do: it draws at the same place as ever. A picture drawn with <code>DrawHud</code> on a part of the game's HUD goes
+with that part; the others, those that touch taken together, and each drawing given to <a class="codelink" href="../api/HudDrawings.html#Add"><code>Game.Ui.Hud.Add</code></a> are parts of their own
+under the mod's name. A drawing that covers the picture, or that follows something in the world, is not one.</p>
+<p>What a mod may add: a name for each of its parts, one drawing for each thing to be moved apart, and <code>AddFixed</code> for what is no
+part of the HUD.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">using</span> Triforge.Presentation.Ui;
+
+<span class="c">// pictures in the game's pixels: the box they are drawn in</span>
+<span class="k">var</span> clock = <a class="t" href="../api/Game.html">Game</a>.Ui.Hud.<span class="f">AddPart</span>(<span class="s">"MyMod.Clock"</span>, <span class="s">"Clock"</span>, x: <span class="n">72</span>, y: <span class="n">34</span>, width: <span class="n">48</span>, height: <span class="n">12</span>);
+<span class="k">var</span> time = <a class="t" href="../api/ModImage.html">ModImage</a>.<span class="f">Text</span>(<span class="s">"12:40"</span>, <span class="n">0xfff8f8f8</span>, <span class="k">false</span>);
+<a class="t" href="../api/Game.html">Game</a>.Events.Frame.Ended.<span class="f">Subscribe</span>(_ =&gt;
+{
+    clock.Shown = <a class="t" href="../api/Game.html">Game</a>.Graphics.IsHudShown;
+    <span class="k">if</span> (clock.Shown)
+        <a class="t" href="../api/Game.html">Game</a>.Graphics.<span class="f">DrawHud</span>(time, <span class="n">0</span>, <span class="n">72</span>, <span class="n">34</span>);      <span class="c">// shown where the player put the clock</span>
+});
+
+<span class="c">// a drawing in HD: its box is known by itself</span>
+<a class="t" href="../api/Game.html">Game</a>.Ui.Hud.<span class="f">Add</span>(<span class="s">"MyMod.Shield"</span>, <span class="s">"Shield"</span>, p =&gt;
+{
+    <span class="k">var</span> life = <a class="t" href="../api/Game.html">Game</a>.Ui.Hud.<span class="f">PlaceOf</span>(<a class="t" href="../api/HudPart.html">HudPart</a>.Life);    <span class="c">// where the hearts show now, the game's pixels</span>
+    <span class="k">var</span> under = p.<span class="f">GamePoint</span>(life.X, life.Bottom);    <span class="c">// the window's</span>
+    p.<span class="f">Text</span>(<span class="s">"Shielded"</span>, under.X, under.Y, <a class="t" href="../api/UiTheme.html">UiTheme</a>.Gold, <a class="t" href="../api/UiTextSize.html">UiTextSize</a>.Small);
+});
+
+<span class="c">// a mark over Link: it stays on him</span>
+<a class="t" href="../api/Game.html">Game</a>.Ui.Hud.<span class="f">AddFixed</span>(p =&gt;
+{
+    <span class="k">var</span> over = p.<span class="f">GamePoint</span>(<a class="t" href="../api/Game.html">Game</a>.Link.ScreenX + <span class="n">8</span>, <a class="t" href="../api/Game.html">Game</a>.Link.ScreenY - <span class="n">12</span>);
+    p.<span class="f">TextCentered</span>(<span class="s">"!"</span>, over.X, over.Y, <a class="t" href="../api/UiTheme.html">UiTheme</a>.Gold);
+});</code></pre></div>
+<p>In a drawing, <code>p.Moved</code> tells that the player put it elsewhere (nothing to make way for any more), and <code>p.WhereShown(box)</code> where
+one of its boxes is in the window, for what is tapped or clicked.</p>
 <h2 id="notices">Notices<a class="anchor" href="#notices" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <p>A notice slides in at the right edge of the game's picture, stays three seconds and fades.</p>
 <div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> star = context.<span class="f">LoadImage</span>(<span class="s">"Content/star.png"</span>);
@@ -207,7 +241,7 @@ high or more.</li>
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.0.3, modding API 14.3. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.0.4, modding API 14.4. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">
