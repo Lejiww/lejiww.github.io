@@ -29,7 +29,7 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html" aria-current="true">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.0.5</span><span>Modding API 14.4</span></span>
+      <span class="versions"><span>Triforge 1.0.6</span><span>Modding API 14.5</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
@@ -69,7 +69,12 @@
 <div class="code" data-lang="text"><pre tabindex="0"><code>[HH:mm:ss] Triforge &lt;version&gt; dedicated server, in &lt;the server's folder&gt;
 [HH:mm:ss] mod &lt;name&gt; &lt;version&gt;
 [HH:mm:ss] Listening on port 47631 (the router must let it in from the Internet). Type help for the commands.</code></pre></div>
-<p><code>stop</code>, or closing the console, stops the server.</p>
+<p><code>stop</code>, Ctrl+C, or closing the console, stops the server. Started without a console, as a service of the system, it runs until
+the system ends it, then leaves its players and writes its rules as <code>stop</code> does. On Linux, a service of systemd:</p>
+<div class="code" data-lang="ini"><span class="code__lang">ini</span><pre tabindex="0"><code>[Service]
+WorkingDirectory=/opt/triforge
+ExecStart=/opt/triforge/Triforge.Server
+Restart=on-failure</code></pre></div>
 <h2 id="the-servers-folder">The server's folder<a class="anchor" href="#the-servers-folder" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <p>The server's folder, <code>server</code> in the Triforge folder unless another is given, is the profile the server plays.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">In it</th><th scope="col">Content</th></tr></thead><tbody><tr><td><code>server.json</code></td><td>The server's rules (below), written with the defaults at the first start</td></tr><tr><td><code>Mods\</code></td><td>The server's mods. Put each mod's <code>.tfmod</code> file there: it is installed at the next start. Each mod's server part runs here and decides for every player connected</td></tr><tr><td><code>saves\</code></td><td>What the server's mods keep</td></tr></tbody></table></div>
@@ -134,7 +139,7 @@
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.0.5, modding API 14.4. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.0.6, modding API 14.5. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">

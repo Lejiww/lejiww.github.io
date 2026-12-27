@@ -29,14 +29,14 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.0.5</span><span>Modding API 14.4</span></span>
+      <span class="versions"><span>Triforge 1.0.6</span><span>Modding API 14.5</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
 </header>
 <div class="layout">
 <nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html" aria-current="page">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
-<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Events</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#where-they-are">Where they are</a></li><li class="l2"><a href="#stopping-what-is-about-to-happen">Stopping what is about to happen</a></li><li class="l2"><a href="#the-buttons">The buttons</a></li><li class="l2"><a href="#every-frame">Every frame</a></li><li class="l2"><a href="#stop-listening">Stop listening</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Events</h1>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Events</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#where-they-are">Where they are</a></li><li class="l2"><a href="#stopping-what-is-about-to-happen">Stopping what is about to happen</a></li><li class="l2"><a href="#the-buttons">The buttons</a></li><li class="l2"><a href="#every-frame">Every frame</a></li><li class="l2"><a href="#before-or-after-the-other-mods">Before or after the other mods</a></li><li class="l2"><a href="#stop-listening">Stop listening</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Events</h1>
 <p>An event is a <a href="../api/GameEvent-T.html">GameEvent</a>: <code>Subscribe</code> a handler and the game calls it each time the thing happens.
 The whole list, with what each one gives: <a href="../api/all-events.html">Every event</a>.</p>
 <h2 id="where-they-are">Where they are<a class="anchor" href="#where-they-are" aria-label="Link to this section" title="Link to this section">#</a></h2>
@@ -70,6 +70,12 @@ place to read them: it gives the buttons the game plays with, those of a replay 
     <span class="k">if</span> (e.Frame % <span class="n">60</span> == <span class="n">0</span> &amp;&amp; <a class="t" href="../api/Game.html">Game</a>.World.IsPlaying)
         <a class="t" href="../api/Game.html">Game</a>.Link.Magic = Math.<span class="f">Min</span>(<span class="n">128</span>, <a class="t" href="../api/Game.html">Game</a>.Link.Magic + <span class="n">1</span>);   <span class="c">// a little magic back every second</span>
 });</code></pre></div>
+<h2 id="before-or-after-the-other-mods">Before or after the other mods<a class="anchor" href="#before-or-after-the-other-mods" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The handlers of an event are called in the order they came. A mod that must have the first word, or the last one, says it: a
+<a href="../api/HandlerOrder.html">HandlerOrder</a>.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="c">// what the other mods made of the damage, seen after them</span>
+<a class="t" href="../api/Game.html">Game</a>.Events.Player.Damaging.<span class="f">Subscribe</span>(e =&gt; context.<span class="f">Log</span>(<span class="s">$"Link loses {e.Amount}"</span>), <a class="t" href="../api/HandlerOrder.html">HandlerOrder</a>.Last);</code></pre></div>
+<p><code>Early</code> and <code>Late</code> are for most cases; <code>First</code> and <code>Last</code> for what has to stand before or after everything.</p>
 <h2 id="stop-listening">Stop listening<a class="anchor" href="#stop-listening" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <p><code>Subscribe</code> gives back what ends the subscription.</p>
 <div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code>IDisposable listening = <span class="k">null</span>;
@@ -85,7 +91,7 @@ listening = <a class="t" href="../api/Game.html">Game</a>.Events.World.AreaEnter
 <li>An event raised by a save state loaded (<a class="codelink" href="../api/EventHub.GameEvents.html#StateLoaded"><code>Game.Events.Game.StateLoaded</code></a>) tells a mod its own fields may be stale:
 read them again from its <code>FileData</code>.</li>
 </ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/how-a-mod-works.html" rel="prev"><span>Previous</span><strong>How a mod works</strong></a><a class="next" href="../mod/actors.html" rel="next"><span>Next</span><strong>Actors</strong></a></nav></main>
-<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#where-they-are">Where they are</a></li><li class="l2"><a href="#stopping-what-is-about-to-happen">Stopping what is about to happen</a></li><li class="l2"><a href="#the-buttons">The buttons</a></li><li class="l2"><a href="#every-frame">Every frame</a></li><li class="l2"><a href="#stop-listening">Stop listening</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#where-they-are">Where they are</a></li><li class="l2"><a href="#stopping-what-is-about-to-happen">Stopping what is about to happen</a></li><li class="l2"><a href="#the-buttons">The buttons</a></li><li class="l2"><a href="#every-frame">Every frame</a></li><li class="l2"><a href="#before-or-after-the-other-mods">Before or after the other mods</a></li><li class="l2"><a href="#stop-listening">Stop listening</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
 </div>
 <footer class="foot">
   <nav aria-label="Site">
@@ -96,7 +102,7 @@ read them again from its <code>FileData</code>.</li>
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.0.5, modding API 14.4. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.0.6, modding API 14.5. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">

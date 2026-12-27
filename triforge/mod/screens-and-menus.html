@@ -29,14 +29,14 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.0.5</span><span>Modding API 14.4</span></span>
+      <span class="versions"><span>Triforge 1.0.6</span><span>Modding API 14.5</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
 </header>
 <div class="layout">
 <nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html" aria-current="page">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
-<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Screens and menus</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#a-menu">A menu</a></li><li class="l2"><a href="#a-screen-in-the-engines-look">A screen in the engine&#x27;s look</a></li><li class="l3"><a href="#on-a-phone">On a phone</a></li><li class="l2"><a href="#a-screen-in-the-games-look">A screen in the game&#x27;s look</a></li><li class="l2"><a href="#on-the-hud">On the HUD</a></li><li class="l2"><a href="#notices">Notices</a></li><li class="l2"><a href="#the-title-screen">The title screen</a></li><li class="l2"><a href="#a-page-of-the-item-menu">A page of the item menu</a></li><li class="l2"><a href="#the-buttons">The buttons</a></li><li class="l2"><a href="#the-mouse-and-the-fingers">The mouse and the fingers</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Screens and menus</h1>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Screens and menus</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#a-menu">A menu</a></li><li class="l2"><a href="#a-screen-in-the-engines-look">A screen in the engine&#x27;s look</a></li><li class="l3"><a href="#on-a-phone">On a phone</a></li><li class="l2"><a href="#a-screen-in-the-games-look">A screen in the game&#x27;s look</a></li><li class="l2"><a href="#on-the-hud">On the HUD</a></li><li class="l2"><a href="#in-the-place-under-the-hud">In the place, under the HUD</a></li><li class="l2"><a href="#notices">Notices</a></li><li class="l2"><a href="#the-title-screen">The title screen</a></li><li class="l2"><a href="#a-page-of-the-item-menu">A page of the item menu</a></li><li class="l2"><a href="#the-buttons">The buttons</a></li><li class="l3"><a href="#a-key-and-a-button-of-the-mods-own">A key and a button of the mod&#x27;s own</a></li><li class="l3"><a href="#what-a-would-do">What A would do</a></li><li class="l3"><a href="#the-shortcuts">The shortcuts</a></li><li class="l2"><a href="#a-line-in-the-options">A line in the options</a></li><li class="l2"><a href="#a-screen-and-a-recording">A screen and a recording</a></li><li class="l2"><a href="#the-mouse-and-the-fingers">The mouse and the fingers</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Screens and menus</h1>
 <p>A mod has its own menus and screens, its drawings on the HUD, its notices, its page in Link's item menu, and can
 replace the title screen. Everything works with the keyboard, a controller and the mouse.</p>
 <h2 id="a-menu">A menu<a class="anchor" href="#a-menu" aria-label="Link to this section" title="Link to this section">#</a></h2>
@@ -181,11 +181,43 @@ part of the HUD.</p>
 <span class="c">// a mark over Link: it stays on him</span>
 <a class="t" href="../api/Game.html">Game</a>.Ui.Hud.<span class="f">AddFixed</span>(p =&gt;
 {
-    <span class="k">var</span> over = p.<span class="f">GamePoint</span>(<a class="t" href="../api/Game.html">Game</a>.Link.ScreenX + <span class="n">8</span>, <a class="t" href="../api/Game.html">Game</a>.Link.ScreenY - <span class="n">12</span>);
+    <span class="k">var</span> (x, y) = <a class="t" href="../api/Game.html">Game</a>.Link.ShownAt;
+    <span class="k">var</span> over = <a class="t" href="../api/Game.html">Game</a>.World.<span class="f">PointOn</span>(p, x + <span class="n">8</span>, y - <span class="n">12</span>);
     p.<span class="f">TextCentered</span>(<span class="s">"!"</span>, over.X, over.Y, <a class="t" href="../api/UiTheme.html">UiTheme</a>.Gold);
 });</code></pre></div>
+<p><code>ShownAt</code> is where the picture being drawn has an actor, and <a class="codelink" href="../api/WorldRegistry.html#PointOn"><code>Game.World.PointOn</code></a> where a point of the world is in the window. On a
+screen faster than the game (motion smoothing), pictures are drawn between two of its frames, everything part of the way: a mark placed
+by <code>X</code> and <code>Y</code> would tremble around what it marks.</p>
+<p>The player also chooses the HUD's size, and all this follows it: the clock and the drawing are bigger or smaller with the game's
+own hearts, <code>PlaceOf</code> is where they are at that size. <a class="codelink" href="../api/HudDrawings.html#Under"><code>Game.Ui.Hud.Under(62)</code></a> is how low the foot of the magic's bar is now, for what
+starts just under it; <a class="codelink" href="../api/HudDrawings.html#Size"><code>Game.Ui.Hud.Size</code></a> is the size itself, 1 as the game has it.</p>
 <p>In a drawing, <code>p.Moved</code> tells that the player put it elsewhere (nothing to make way for any more), and <code>p.WhereShown(box)</code> where
 one of its boxes is in the window, for what is tapped or clicked.</p>
+<h2 id="in-the-place-under-the-hud">In the place, under the HUD<a class="anchor" href="#in-the-place-under-the-hud" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><code>AddFixed</code> draws over everything, the hearts and the texts too. What belongs to the place Link is in goes under them, with <code>AddUnder</code>: a
+darkness, a fog, a light, a mark on the ground. It is over the world and all its HD effects, and it fades with the game's picture at the
+doors. Nothing is drawn over a map: a dungeon's, or the world's, which it leaves softly as the map opens.</p>
+<p><code>p.Veil</code> lays many colors at once, smooth from one to the next: a small field of them (one for 8 to 16 pixels of the window is plenty),
+spread over the picture. <code>Color.Black * 0.6f</code> darkens; a color with no alpha adds light.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">using</span> Microsoft.Xna.Framework;
+
+Color[] field = [];
+
+<a class="t" href="../api/Game.html">Game</a>.Ui.Hud.<span class="f">AddUnder</span>(p =&gt;
+{
+    <span class="k">if</span> (!<a class="t" href="../api/Game.html">Game</a>.World.IsIndoors) <span class="k">return</span>;
+    <span class="k">int</span> w = p.GameView.Width / <span class="n">16</span>, h = p.GameView.Height / <span class="n">16</span>;
+    <span class="k">if</span> (field.Length != w * h) field = <span class="k">new</span> <span class="t">Color</span>[w * h];
+    <span class="k">var</span> (x, y) = <a class="t" href="../api/Game.html">Game</a>.Link.ShownAt;
+    <span class="k">var</span> light = <a class="t" href="../api/Game.html">Game</a>.World.<span class="f">PointOn</span>(p, x + <span class="n">8</span>, y + <span class="n">12</span>);
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; field.Length; i++)
+    {
+        <span class="k">var</span> at = <span class="k">new</span> <span class="f">Vector2</span>(i % w + <span class="n">0.5f</span>, i / w + <span class="n">0.5f</span>) * <span class="n">16</span>;                       <span class="c">// this color's place in the picture</span>
+        <span class="k">float</span> far = Vector2.<span class="f">Distance</span>(at, light) / (<span class="n">60</span> * p.GameScale);                <span class="c">// 1: 60 of the game's pixels from Link</span>
+        field[i] = Color.Black * Math.<span class="f">Clamp</span>(far - <span class="n">0.3f</span>, <span class="n">0</span>, <span class="n">0.8f</span>);
+    }
+    p.<span class="f">Veil</span>(w, h, field, p.GameView);
+});</code></pre></div>
 <h2 id="notices">Notices<a class="anchor" href="#notices" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <p>A notice slides in at the right edge of the game's picture, stays three seconds and fades.</p>
 <div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> star = context.<span class="f">LoadImage</span>(<span class="s">"Content/star.png"</span>);
@@ -214,6 +246,55 @@ one of its boxes is in the window, for what is tapped or clicked.</p>
     <span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.World.IsPlaying &amp;&amp; <a class="t" href="../api/Game.html">Game</a>.Controls.<span class="f">IsHeld</span>(<a class="t" href="../api/Buttons.html">Buttons</a>.L) &amp;&amp; <a class="t" href="../api/Game.html">Game</a>.Controls.<span class="f">IsHeld</span>(<a class="t" href="../api/Buttons.html">Buttons</a>.R))
         <a class="t" href="../api/Game.html">Game</a>.Ui.<span class="f">ShowSelectMenu</span>();
 });</code></pre></div>
+<h3 id="a-key-and-a-button-of-the-mods-own">A key and a button of the mod's own<a class="anchor" href="#a-key-and-a-button-of-the-mods-own" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>A <a href="../api/ModControl.html">control</a> is a key, and an input of the controller, that the game does not use. <code>AddControl</code> gives it a name, a line
+of help and what it is on until the player says otherwise.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">using</span> Microsoft.Xna.Framework.Input;
+
+<span class="k">var</span> journal = context.<span class="f">AddControl</span>(<span class="s">"journal"</span>, <span class="s">"Open the journal"</span>, <span class="s">"What happened in Hyrule today."</span>,
+    <a class="t" href="../api/ControlInput.html">ControlInput</a>.<span class="f">OfKey</span>(Keys.J), <a class="t" href="../api/ControlInput.html">ControlInput</a>.<span class="f">OfController</span>(<span class="s">"L2"</span>));
+journal.Pressed.<span class="f">Subscribe</span>(() =&gt; <a class="t" href="../api/Game.html">Game</a>.Ui.Notifications.<span class="f">Show</span>(<span class="k">null</span>, <span class="n">0</span>, <span class="s">"Journal"</span>, <span class="s">"Nothing new today"</span>));</code></pre></div>
+<ul>
+<li>The player finds it in the options, Controls, « Change buttons », under the mod's name, with the game's own: they change it, or
+leave it on nothing. The game keeps their choice.</li>
+<li>An input that already does something is never taken: the control starts without it, and the player gives it one. Free on a
+controller as the game comes: <code>L2</code>, <code>R2</code> (the triggers) and the right stick's ways (<code>RsUp</code>...).</li>
+<li><code>IsHeld</code>, <code>IsPressed</code> and <code>IsReleased</code> are for the frame of the game: a replay gives back what was held when it was recorded.
+<code>IsHeldNow</code> reads the devices themselves, for a screen of the mod's while the game stands still.</li>
+<li><code>KeyboardText</code> and <code>ControllerText</code> say what it is on now, to write on the screen: <code>$"Press {journal.KeyboardText}"</code>.</li>
+<li>Two or three inputs held together: the same function with a list for each, <code>new[] { ControlInput.OfKey(Keys.LeftShift), ... }</code>.</li>
+</ul>
+<h3 id="what-a-would-do">What A would do<a class="anchor" href="#what-a-would-do" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p><a class="codelink" href="../api/PlayerCharacter.html#ActionOfA"><code>Game.Link.ActionOfA</code></a> is what the A button would do where Link stands, as the game itself chooses: lift, read, open, talk, buy, dash.
+<code>ActionTarget</code> is the one it is about.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">using</span> Triforge.Presentation.Ui;
+
+<a class="t" href="../api/Game.html">Game</a>.Ui.Hud.<span class="f">Add</span>(<span class="s">"MyMod.Action"</span>, <span class="s">"What A does"</span>, p =&gt;
+{
+    <span class="k">string</span> says = <a class="t" href="../api/Game.html">Game</a>.Link.ActionOfA <span class="k">switch</span>
+    {
+        <a class="t" href="../api/LinkAction.html">LinkAction</a>.Talk =&gt; <span class="s">"Talk"</span>, <a class="t" href="../api/LinkAction.html">LinkAction</a>.Read =&gt; <span class="s">"Read"</span>, <a class="t" href="../api/LinkAction.html">LinkAction</a>.Open =&gt; <span class="s">"Open"</span>, <a class="t" href="../api/LinkAction.html">LinkAction</a>.Lift =&gt; <span class="s">"Lift"</span>, _ =&gt; <span class="k">null</span>,
+    };
+    <span class="k">if</span> (says == <span class="k">null</span>) <span class="k">return</span>;
+    <span class="k">var</span> over = p.<span class="f">GamePoint</span>(<a class="t" href="../api/Game.html">Game</a>.Link.ScreenX + <span class="n">8</span>, <a class="t" href="../api/Game.html">Game</a>.Link.ScreenY - <span class="n">12</span>);
+    p.<span class="f">TextCentered</span>(says, over.X, over.Y, <a class="t" href="../api/UiTheme.html">UiTheme</a>.Gold, <a class="t" href="../api/UiTextSize.html">UiTextSize</a>.Small);
+});</code></pre></div>
+<p>A mod that waits for A itself (a board of its own to read) says so with <a class="codelink" href="../api/PlayerCharacter.html#TellAction"><code>Game.Link.TellAction(LinkAction.Read)</code></a> at each frame it does.</p>
+<h3 id="the-shortcuts">The shortcuts<a class="anchor" href="#the-shortcuts" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>The pause menu, the turbo, the save states and the others are <a href="../api/GameShortcut.html">GameShortcut</a>s: <a class="codelink" href="../api/GameControls.html#Shortcut"><code>Game.Controls.Shortcut(what, keyboard)</code></a> is
+what one is on, <code>SetShortcut</code> changes it, <code>KeptFor(input)</code> tells what an input already does. <a class="codelink" href="../api/GameControls.html#Turbo"><code>Game.Controls.Turbo</code></a> runs the game
+faster until it is set to false. <a class="codelink" href="../api/GameControls.html#ChangeScreen"><code>Game.Controls.ChangeScreen</code></a> puts a screen of the mod's in place of « Change buttons »;
+<code>OfMods</code> gives it every control the mods added.</p>
+<h2 id="a-line-in-the-options">A line in the options<a class="anchor" href="#a-line-in-the-options" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><code>AddOption</code> puts a line of the mod's at the end of one of the options' tabs, under the mod's name: a choice, on and off, a menu or a
+screen. The options of a mod that has several stay on its own page (<code>AddMenu</code>).</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">bool</span> shown = context.Settings.<span class="f">Get</span>(<span class="s">"clock"</span>, <span class="k">true</span>);
+context.<span class="f">AddOption</span>(<a class="t" href="../api/OptionsPage.html">OptionsPage</a>.Video, <span class="s">"Show the clock"</span>, <span class="s">"The hour of Hyrule beside the hearts."</span>,
+    () =&gt; shown, on =&gt; { shown = on; context.Settings.<span class="f">Set</span>(<span class="s">"clock"</span>, on); });</code></pre></div>
+<h2 id="a-screen-and-a-recording">A screen and a recording<a class="anchor" href="#a-screen-and-a-recording" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A replay, a bug report's for one, plays the buttons again, and there is nobody to answer a screen. A screen a mod opens during the
+game is not shown then: it opens and closes at once, and what was chosen on it is put back from the recording. A mod's screen that must
+be seen in a replay says <code>OpensInReplays</code>.</p>
 <h2 id="the-mouse-and-the-fingers">The mouse and the fingers<a class="anchor" href="#the-mouse-and-the-fingers" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <ul>
 <li>A right click goes back, as B and Escape do: <code>input.Back</code> says it.</li>
@@ -230,7 +311,7 @@ high or more.</li>
 <li>A function of a menu or a screen that throws is written to <code>Mods/mods.log</code>; the screen closes, the game goes on.</li>
 <li>The texts of the engine's own screens can be changed: <a href="../mod/texts.html">Texts</a>.</li>
 </ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/events-with-commands.html" rel="prev"><span>Previous</span><strong>Events with commands</strong></a><a class="next" href="../mod/data-files.html" rel="next"><span>Next</span><strong>Data files</strong></a></nav></main>
-<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#a-menu">A menu</a></li><li class="l2"><a href="#a-screen-in-the-engines-look">A screen in the engine&#x27;s look</a></li><li class="l3"><a href="#on-a-phone">On a phone</a></li><li class="l2"><a href="#a-screen-in-the-games-look">A screen in the game&#x27;s look</a></li><li class="l2"><a href="#on-the-hud">On the HUD</a></li><li class="l2"><a href="#notices">Notices</a></li><li class="l2"><a href="#the-title-screen">The title screen</a></li><li class="l2"><a href="#a-page-of-the-item-menu">A page of the item menu</a></li><li class="l2"><a href="#the-buttons">The buttons</a></li><li class="l2"><a href="#the-mouse-and-the-fingers">The mouse and the fingers</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#a-menu">A menu</a></li><li class="l2"><a href="#a-screen-in-the-engines-look">A screen in the engine&#x27;s look</a></li><li class="l3"><a href="#on-a-phone">On a phone</a></li><li class="l2"><a href="#a-screen-in-the-games-look">A screen in the game&#x27;s look</a></li><li class="l2"><a href="#on-the-hud">On the HUD</a></li><li class="l2"><a href="#in-the-place-under-the-hud">In the place, under the HUD</a></li><li class="l2"><a href="#notices">Notices</a></li><li class="l2"><a href="#the-title-screen">The title screen</a></li><li class="l2"><a href="#a-page-of-the-item-menu">A page of the item menu</a></li><li class="l2"><a href="#the-buttons">The buttons</a></li><li class="l3"><a href="#a-key-and-a-button-of-the-mods-own">A key and a button of the mod&#x27;s own</a></li><li class="l3"><a href="#what-a-would-do">What A would do</a></li><li class="l3"><a href="#the-shortcuts">The shortcuts</a></li><li class="l2"><a href="#a-line-in-the-options">A line in the options</a></li><li class="l2"><a href="#a-screen-and-a-recording">A screen and a recording</a></li><li class="l2"><a href="#the-mouse-and-the-fingers">The mouse and the fingers</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
 </div>
 <footer class="foot">
   <nav aria-label="Site">
@@ -241,7 +322,7 @@ high or more.</li>
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.0.5, modding API 14.4. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.0.6, modding API 14.5. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">

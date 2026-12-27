@@ -29,14 +29,14 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.0.5</span><span>Modding API 14.4</span></span>
+      <span class="versions"><span>Triforge 1.0.6</span><span>Modding API 14.5</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
 </header>
 <div class="layout">
 <nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html" aria-current="page">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
-<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">The world</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#where-link-is">Where Link is</a></li><li class="l2"><a href="#rooms">Rooms</a></li><li class="l3"><a href="#new-rooms">New rooms</a></li><li class="l2"><a href="#entrances-and-exits">Entrances and exits</a></li><li class="l2"><a href="#the-overworld">The overworld</a></li><li class="l2"><a href="#dungeons">Dungeons</a></li><li class="l2"><a href="#worlds-of-your-own">Worlds of your own</a></li><li class="l2"><a href="#time-weather-biomes">Time, weather, biomes</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>The world</h1>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">The world</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#where-link-is">Where Link is</a></li><li class="l2"><a href="#rooms">Rooms</a></li><li class="l3"><a href="#new-rooms">New rooms</a></li><li class="l2"><a href="#entrances-and-exits">Entrances and exits</a></li><li class="l2"><a href="#the-overworld">The overworld</a></li><li class="l2"><a href="#breaking-grass-bushes-and-pots">Breaking grass, bushes and pots</a></li><li class="l2"><a href="#dungeons">Dungeons</a></li><li class="l2"><a href="#worlds-of-your-own">Worlds of your own</a></li><li class="l2"><a href="#time-weather-biomes">Time, weather, biomes</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>The world</h1>
 <p><a class="codelink" href="../api/Game.html#World"><code>Game.World</code></a> (<a href="../api/WorldRegistry.html">WorldRegistry</a>) is the place Link is in, and every place there is: the dungeon rooms,
 the overworld's areas, the entrances, the dungeons, and the worlds mods add.</p>
 <h2 id="where-link-is">Where Link is<a class="anchor" href="#where-link-is" aria-label="Link to this section" title="Link to this section">#</a></h2>
@@ -86,7 +86,12 @@ room.Objects[<span class="n">2</span>].<span class="f">Add</span>(<a class="t" h
 room.Chests.<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/RoomChest.html">RoomChest</a>(<a class="t" href="../api/ReceiptId.html">ReceiptId</a>.OneHundredRupees));
 room.Sprites.<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/RoomSprite.html">RoomSprite</a>(<a class="t" href="../api/SpriteId.html">SpriteId</a>.Stalfos, <span class="n">12</span>, <span class="n">10</span>));
 <a class="t" href="../api/Game.html">Game</a>.World.Rooms[cave].<span class="f">Set</span>(room);</code></pre></div>
-<p>A room is 512 x 512 pixels. A bigger one joins several, played as one: <a class="codelink" href="../api/RoomRegistry.html#SetBigRoom"><code>Game.World.Rooms.SetBigRoom</code></a>.</p>
+<p>A room is 512 x 512 pixels. A bigger one joins several, played as one: <a class="codelink" href="../api/RoomRegistry.html#SetBigRoom"><code>Game.World.Rooms.SetBigRoom</code></a>. Link walks from one to the next
+with no transition, and each keeps what is its own: its keys, its doors, its switches, the enemies beaten there. <a class="codelink" href="../api/WorldRegistry.html#Room"><code>Game.World.Room</code></a> is the
+one he is in.</p>
+<p>A room may be defined, or changed, at any time: the next time Link enters it, he finds it as it was last given. Its blocks and its lamps are
+followed even while he is in the dungeon. For a room made again at each visit, <code>ForgetState</code> first: its chests are shut again, its
+enemies back.</p>
 <h2 id="entrances-and-exits">Entrances and exits<a class="anchor" href="#entrances-and-exits" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <p>An entrance is a way into a room; an overworld door is a tile that takes it. An exit is where Link comes out.</p>
 <div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="c">// into the new room by a door on Link's house area, and out again in front of it</span>
@@ -110,6 +115,22 @@ area.<span class="f">ResetTile</span>(<span class="n">20</span>, <span class="n"
 <div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> plank = context.<span class="f">LoadImage</span>(<span class="s">"Content/plank.png"</span>, <span class="n">16</span>, <span class="n">16</span>);
 <a class="t" href="../api/Game.html">Game</a>.World.Areas[<a class="t" href="../api/AreaId.html">AreaId</a>.LinksHouse].<span class="f">SetPicture</span>(<span class="n">22</span>, <span class="n">30</span>, plank, behavior: <a class="t" href="../api/TileBehavior.html">TileBehavior</a>.Floor);</code></pre></div>
 <p><a class="codelink" href="../api/TileRegistry.html#BehaviorAt"><code>Game.World.Tiles.BehaviorAt(x, y)</code></a> says what the tile at a world pixel does, the game's or a mod's.</p>
+<h2 id="breaking-grass-bushes-and-pots">Breaking grass, bushes and pots<a class="anchor" href="#breaking-grass-bushes-and-pots" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A mod's attack breaks them as Link's sword does, at a place or everywhere a box touches (world pixels):</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.World.<span class="f">Break</span>(<a class="t" href="../api/Game.html">Game</a>.Link.X + <span class="n">8</span>, <a class="t" href="../api/Game.html">Game</a>.Link.Y - <span class="n">8</span>) == <a class="t" href="../api/Terrain.html">Terrain</a>.Bush)      <span class="c">// null: nothing to break there</span>
+    context.<span class="f">Log</span>(<span class="s">"one bush less"</span>);
+
+<span class="k">int</span> broken = <a class="t" href="../api/Game.html">Game</a>.World.<span class="f">Break</span>(<span class="k">new</span> <a class="t" href="../api/Box.html">Box</a>(<a class="t" href="../api/Game.html">Game</a>.Link.X - <span class="n">24</span>, <a class="t" href="../api/Game.html">Game</a>.Link.Y - <span class="n">16</span>, <span class="n">64</span>, <span class="n">64</span>));    <span class="c">// a blast around Link</span></code></pre></div>
+<p>The pieces fly, the sound plays and what was hidden there comes out: rupees, hearts, a hole, a switch.</p>
+<ul>
+<li>An actor breaks what its own body touches with <code>actor.BreakTerrain()</code>, called each frame: see
+<a href="../mod/new-enemies-and-bosses.html">a shot of your own</a>.</li>
+<li><a class="codelink" href="../api/WorldRegistry.html#BreakableAt"><code>Game.World.BreakableAt(x, y)</code></a> only looks.</li>
+<li><code>rocks: true</code> breaks the small rocks too, which the game leaves to the gloves.</li>
+<li>In a room with two floors, <code>floor</code> is the attack's: 0 the upper one, 1 the lower. Left out, it is Link's.</li>
+<li>A frame breaks ten bushes or seven pots at most, so a wide blast is called for a few frames in a row.</li>
+<li><a class="codelink" href="../api/EventHub.WorldEvents.html#TerrainBroken"><code>Game.Events.World.TerrainBroken</code></a> tells what breaks and where, whoever breaks it.</li>
+</ul>
 <h2 id="dungeons">Dungeons<a class="anchor" href="#dungeons" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> palace = <a class="t" href="../api/Game.html">Game</a>.World.Dungeons[<a class="t" href="../api/DungeonId.html">DungeonId</a>.EasternPalace];
 palace.HasBigKey = <span class="k">true</span>;
@@ -122,6 +143,19 @@ hollow.Name = <span class="s">"The Hollow"</span>;
 hollow.<span class="f">AddRoom</span>(bossRoom + <span class="n">16</span>, floor: -<span class="n">1</span>);
 hollow.<span class="f">AddRoom</span>(bossRoom, floor: -<span class="n">1</span>);
 hollow.BossRoom = bossRoom;</code></pre></div>
+<p><code>Map</code> (<a href="../api/DungeonMap.html">DungeonMap</a>) is a dungeon's map as objects, the game's and a mod's alike: its floors from the highest, the
+rooms on each with their column, their row and the quarters of a room they have, what Link has seen of them, and the boss's room.
+A map of a mod's own is drawn from it, and nothing has to be read in the game's tables.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> map = <a class="t" href="../api/Game.html">Game</a>.World.Dungeons[<a class="t" href="../api/DungeonId.html">DungeonId</a>.EasternPalace].Map;
+<span class="k">foreach</span> (<span class="k">var</span> floor <span class="k">in</span> map.Floors)
+    <span class="k">foreach</span> (<span class="k">var</span> room <span class="k">in</span> floor.Rooms)
+        context.<span class="f">Log</span>(<span class="s">$"{floor.Name}, column {room.Column}, row {room.Row}: {room.Id}, seen {room.Seen}, has {room.Quarters}"</span>);
+context.<span class="f">Log</span>(<span class="s">$"the boss is in {map.BossRoom}, beaten: {map.IsBossBeaten}"</span>);</code></pre></div>
+<ul>
+<li><code>Map.Find(roomId)</code> is the place that shows a room: three small rooms of the game are shown by the room next to them.</li>
+<li><code>Shown</code> is what the game's own map would show now: what was seen, and all of it once the dungeon's map is found.</li>
+<li><code>floor.Picture()</code> is the floor as the game draws it, 80 x 80 pixels. The game has none for a mod's dungeon.</li>
+</ul>
 <h2 id="worlds-of-your-own">Worlds of your own<a class="anchor" href="#worlds-of-your-own" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <p>A <a href="../api/ModWorld.html">ModWorld</a> is a whole overworld of the mod's: a grid of 8 x 8 cells of 512 pixels, laid out as the
 Light World. Each area starts as a copy of an area of the game, then is changed.</p>
@@ -152,7 +186,7 @@ mod drives them, the others read them; with no such mod it is 8:00 on the first 
 <li>Lights of the world are in <a href="../mod/graphics.html">Graphics</a>; the story's starting points in
 <a href="../mod/story-and-cutscenes.html">Story and cutscenes</a>.</li>
 </ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/sound.html" rel="prev"><span>Previous</span><strong>Sound</strong></a><a class="next" href="../mod/items-and-the-game-file.html" rel="next"><span>Next</span><strong>Items and the game file</strong></a></nav></main>
-<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#where-link-is">Where Link is</a></li><li class="l2"><a href="#rooms">Rooms</a></li><li class="l3"><a href="#new-rooms">New rooms</a></li><li class="l2"><a href="#entrances-and-exits">Entrances and exits</a></li><li class="l2"><a href="#the-overworld">The overworld</a></li><li class="l2"><a href="#dungeons">Dungeons</a></li><li class="l2"><a href="#worlds-of-your-own">Worlds of your own</a></li><li class="l2"><a href="#time-weather-biomes">Time, weather, biomes</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#where-link-is">Where Link is</a></li><li class="l2"><a href="#rooms">Rooms</a></li><li class="l3"><a href="#new-rooms">New rooms</a></li><li class="l2"><a href="#entrances-and-exits">Entrances and exits</a></li><li class="l2"><a href="#the-overworld">The overworld</a></li><li class="l2"><a href="#breaking-grass-bushes-and-pots">Breaking grass, bushes and pots</a></li><li class="l2"><a href="#dungeons">Dungeons</a></li><li class="l2"><a href="#worlds-of-your-own">Worlds of your own</a></li><li class="l2"><a href="#time-weather-biomes">Time, weather, biomes</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
 </div>
 <footer class="foot">
   <nav aria-label="Site">
@@ -163,7 +197,7 @@ mod drives them, the others read them; with no such mod it is 8:00 on the first 
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.0.5, modding API 14.4. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.0.6, modding API 14.5. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">

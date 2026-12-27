@@ -29,7 +29,7 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.0.5</span><span>Modding API 14.4</span></span>
+      <span class="versions"><span>Triforge 1.0.6</span><span>Modding API 14.5</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
@@ -118,8 +118,8 @@ between two frames of the game, and what it draws lasts one frame: draw again ea
 });</code></pre></div>
 <p><code>DrawWorld</code> takes world pixels, <code>DrawScreen</code> the screen's. More in <a href="../mod/graphics.html">Graphics</a>.</p>
 <h2 id="content-with-no-code">Content with no code<a class="anchor" href="#content-with-no-code" aria-label="Link to this section" title="Link to this section">#</a></h2>
-<p><code>Data/example.json</code> in the template changes the game with no C# at all, and is read again while the game runs
-each time the file is saved:</p>
+<p>A <code>.json</code> file in <code>Data</code> changes the game with no C# at all, and is read again while the game runs each time it is
+saved. The template has one, <code>Data/example.json.off</code>, that does nothing until you take <code>.off</code> off its name:</p>
 <div class="code" data-lang="json"><span class="code__lang">JSON</span><pre tabindex="0"><code>{
   <span class="p">"types"</span>: {
     <span class="p">"Octorok"</span>: { <span class="p">"health"</span>: <span class="n">6</span> }
@@ -147,7 +147,7 @@ inspector (actors, Link, the place, the texts) and <strong>F3</strong> the debug
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.0.5, modding API 14.4. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.0.6, modding API 14.5. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">
