@@ -29,7 +29,7 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html" aria-current="true">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.0.7</span><span>Modding API 14.19</span></span>
+      <span class="versions"><span>Triforge 1.0.8</span><span>Modding API 14.19</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
@@ -42,7 +42,7 @@ shops, dungeons, music, sounds, screens, texts, pictures and colours. It also ho
 people, items, tilesets, common events and files.</p>
 <h2 id="opening-it">Opening it<a class="anchor" href="#opening-it" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <p>Press <strong>F8</strong>, or <strong>Database</strong> in the toolbar, or <strong>Tools › Database...</strong>.</p>
-<div class="tablewrap"><table><thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>The list at the left</td><td>The pages, by section</td></tr><tr><td><strong>Simple</strong> / <strong>Advanced</strong></td><td>Simple shows the game in plain words. Advanced also shows the game's numbers (in hexadecimal) and the section <strong>Advanced</strong></td></tr><tr><td>The search field</td><td>Searches the whole database by name</td></tr><tr><td><strong>OK</strong> / <strong>Cancel</strong></td><td>OK keeps the changes; they are written to the game data when you save in the editor</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>The list at the left</td><td>The pages, by section</td></tr><tr><td><strong>Simple</strong> / <strong>Advanced</strong></td><td>Simple shows the game in plain words. Advanced also shows the game's numbers (in hexadecimal) and the section <strong>Advanced</strong></td></tr><tr><td>The search field</td><td>Searches the whole database by name: the characters, the items, the places, the texts, and also the sheets and the palettes of <strong>Advanced</strong> ("shield" finds Link's shields)</td></tr><tr><td><strong>OK</strong> / <strong>Cancel</strong></td><td>OK keeps the changes; they are written to the game data when you save in the editor</td></tr></tbody></table></div>
 <h2 id="the--mark-and-putting-the-games-back">The ● mark and putting the game's back<a class="anchor" href="#the--mark-and-putting-the-games-back" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <p>A thing that is no longer as in the original game carries a mark: a ● after its name in a list, a gold dot on a
 character's card ("Changed in this game data").</p>
@@ -68,7 +68,7 @@ of its own does not have that limit.</p>
 plays the one its player chose.</p>
 <h3 id="advanced">Advanced<a class="anchor" href="#advanced" aria-label="Link to this section" title="Link to this section">#</a></h3>
 <p>Shown with <strong>Advanced</strong> only.</p>
-<div class="tablewrap"><table><thead><tr><th scope="col">Page</th><th scope="col">What it edits</th></tr></thead><tbody><tr><td><strong>Link's sheet</strong></td><td>Link's whole sheet, his poses, his gloves' colours; <strong>Import .zspr...</strong> and <strong>Save as .zspr...</strong></td></tr><tr><td><strong>Sheets</strong></td><td>The game's sheets of pictures, made of tiles of 8 × 8 pixels</td></tr><tr><td><strong>Colours</strong></td><td>The game's palettes</td></tr><tr><td><strong>Graphics sets</strong></td><td>Which sheets a map loads for its sprites</td></tr><tr><td><strong>Own looks</strong></td><td>The sprites and effects given pictures and animations of their own</td></tr><tr><td><strong>Other sprites</strong></td><td>Things to pick up, things of the world, shots, effects</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Page</th><th scope="col">What it edits</th></tr></thead><tbody><tr><td><strong>Link's sheet</strong></td><td>Link's whole sheet, his poses, his gloves' colours; <strong>Import .zspr...</strong> and <strong>Save as .zspr...</strong></td></tr><tr><td><strong>Sheets</strong></td><td>The game's sheets of pictures, made of tiles of 8 × 8 pixels: each with its number, its name and what it holds. Link's swords and shields show in the game's colours: choose which ones under <strong>Colours</strong></td></tr><tr><td><strong>Colours</strong></td><td>The game's palettes. A shield has a row of 4 colours, a sword a row of 3</td></tr><tr><td><strong>Graphics sets</strong></td><td>Which sheets a map loads for its sprites</td></tr><tr><td><strong>Own looks</strong></td><td>The sprites and effects given pictures and animations of their own</td></tr><tr><td><strong>Other sprites</strong></td><td>Things to pick up, things of the world, shots, effects</td></tr></tbody></table></div>
 <h2 id="bringing-in-your-own-pictures">Bringing in your own pictures<a class="anchor" href="#bringing-in-your-own-pictures" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <p>A picture drawn in another program comes in as a PNG. First save the game's own with <strong>Save as picture...</strong> beside the import button: it has the right size and
 the right colours. Change it, then bring it back.</p>
@@ -157,7 +157,7 @@ Enemies. <strong>Export all...</strong> copies every file of yours into a folder
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.0.7, modding API 14.19. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.0.8, modding API 14.19. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">
