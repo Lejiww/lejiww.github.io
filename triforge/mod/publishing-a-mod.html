@@ -105,15 +105,18 @@ because players who play together need exactly the same versions of the same mod
 </ul>
 <p>What the launcher does for a player: it reads the catalogue, downloads the <code>.tfmod</code>, computes its SHA-256, refuses
 the file if it is not the one the catalogue names, then installs it.</p>
-<blockquote class="callout callout--note"><p><strong>Note:</strong> Being listed says where a file comes from and that it is the file its author published. It does not mean
-the mod's code was reviewed. A mod is a program that runs on the player's computer.</p></blockquote>
+<blockquote class="callout callout--note"><p><strong>Note:</strong> Each mod proposed is read before it is listed, with its source code, which must be open on GitHub. No reading sees
+everything: a mod stays a program that runs on the player's computer, and its source is there for everyone to look at.</p></blockquote>
 <h2 id="publishing-to-the-catalogue">Publishing to the catalogue<a class="anchor" href="#publishing-to-the-catalogue" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <blockquote class="callout callout--warning"><p><strong>Warning:</strong> <strong>No copyrighted content is accepted.</strong> No ROM, nothing taken out of the game or of another game, no commercial
 music, no file you have no right to share, even changed. A package that holds any is refused, and a mod found to hold any is
 taken out of the catalogue. Work by others is accepted only under a license that allows it, with its author, source and license in a
 <code>CREDITS.txt</code> of the package. The full list is in the catalogue's
-<a href="https://github.com/Lejiww/Triforge-mods/blob/main/CONTRIBUTING.md" class="ext" rel="noopener">CONTRIBUTING.md</a>.</p></blockquote>
-<p>You need a GitHub account, nothing else.</p>
+<a href="https://github.com/Lejiww/Triforge-mods/blob/main/CONTRIBUTING.md" class="ext" rel="noopener">CONTRIBUTING.md</a>.</p>
+<p><strong>Warning:</strong> <strong>Your source code must be open, on GitHub.</strong> Each mod and each new version is accepted only with the link of its public
+repository (in its <code>Website</code>, or in the pull request), an open license, and a tag or a commit for the very version proposed. It is
+compiled again and compared with your package. No telemetry, nothing hidden, nothing harmful.</p></blockquote>
+<p>You need a GitHub account.</p>
 <h3 id="1-make-the-tfmod">1. Make the <code>.tfmod</code><a class="anchor" href="#1-make-the-tfmod" aria-label="Link to this section" title="Link to this section">#</a></h3>
 <p>Fill in what players read: <code>Name</code>, <code>Version</code>, <code>Author</code>, <code>Description</code>, <code>Website</code> in the mod's code; the icon, the
 banner, the screenshots, the license, the tags and what changed in its <code>Package</code> folder (see
