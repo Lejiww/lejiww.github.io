@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaders · Triforge</title>
+<meta name="description" content="A mod can add its own shaders to the game&#x27;s picture: before one of the engine&#x27;s steps, after it, or in its place. A water, a light, a fog, a filter, a screen effect. A shader changes the picture only, never the game.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/shaders.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Shaders · Triforge">
+<meta property="og:description" content="A mod can add its own shaders to the game&#x27;s picture: before one of the engine&#x27;s steps, after it, or in its place. A water, a light, a fog, a filter, a screen effect. A shader changes the picture only, never the game.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/shaders.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.7</span><span>Modding API 14.19</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html" aria-current="page">Shaders</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Shaders</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#a-first-shader">A first shader</a></li><li class="l2"><a href="#the-steps">The steps</a></li><li class="l2"><a href="#what-a-shader-can-read">What a shader can read</a></li><li class="l2"><a href="#over-the-world-map">Over the world map</a></li><li class="l2"><a href="#the-mods-own-values-and-pictures">The mod&#x27;s own values and pictures</a></li><li class="l2"><a href="#a-picture-drawn-by-a-shader">A picture drawn by a shader</a></li><li class="l2"><a href="#when-a-shader-fails">When a shader fails</a></li><li class="l2"><a href="#the-compiler">The compiler</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Shaders</h1>
+<p>A mod can add its own shaders to the game's picture: before one of the engine's steps, after it, or in its place. A water,
+a light, a fog, a filter, a screen effect. A shader changes the picture only, never the game.</p>
+<h2 id="a-first-shader">A first shader<a class="anchor" href="#a-first-shader" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><code>Shaders/Warm.fx</code>, in the mod's project:</p>
+<div class="code" data-lang="hlsl"><span class="code__lang">hlsl</span><pre tabindex="0"><code>#include "Triforge.fxh"
+
+float Strength;   // the mod's own value
+
+float4 WarmPS(PixelInput input) : COLOR
+{
+    float3 c = PictureAt(input.Uv);
+    return Result(lerp(c, c * float3(1.15, 1.0, 0.8), Strength), input.Uv);
+}
+TECHNIQUE(Warm, WarmPS)</code></pre></div>
+<p>In the mod's <code>Load</code>:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/ModShader.html">ModShader</a> warm = context.<span class="f">AddShader</span>(<span class="s">"Shaders/Warm.mgfx"</span>, <a class="t" href="../api/ShaderStep.html">ShaderStep</a>.Grade, <a class="t" href="../api/ShaderPlace.html">ShaderPlace</a>.After);
+warm.<span class="f">Set</span>(<span class="s">"Strength"</span>, <span class="n">0.5f</span>);</code></pre></div>
+<p>The build compiles each <code>.fx</code> file of the <code>Shaders</code> folder to a <code>.mgfx</code> file beside the mod's library, and that is the file
+the mod names. <code>Shaders/Triforge.fxh</code> comes with the mod template and says everything a shader may read.</p>
+<h2 id="the-steps">The steps<a class="anchor" href="#the-steps" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The picture goes through these steps, in this order (<a class="codelink" href="../api/ShaderStep.html"><code>ShaderStep</code></a>):</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Step</th><th scope="col">What the engine does there</th></tr></thead><tbody><tr><td><code>Filter</code></td><td>The player's filter (Sharp, xBRZ...), from the game's pixels to the screen's size</td></tr><tr><td><code>Water</code></td><td>The HD water. Drawn only when there is water in the picture</td></tr><tr><td><code>Lights</code></td><td>The flames, the lamp, the dark rooms</td></tr><tr><td><code>Atmosphere</code></td><td>The clouds' shadows, the mist, the rain, the soft shadows</td></tr><tr><td><code>Grade</code></td><td>The mods' colors, night, weather and fog</td></tr><tr><td><code>Hud</code></td><td>The HUD laid over the finished world. A shader goes before it or after it, not in its place</td></tr><tr><td><code>Screen</code></td><td>The player's screen effect (CRT, Scanlines...)</td></tr><tr><td><code>Map</code></td><td>The HD world map (Real world, Parchment), instead of all from <code>Filter</code> to <code>Grade</code>: see <a href="#over-the-world-map">Over the world map</a></td></tr></tbody></table></div>
+<p>And where a shader goes by its step (<a class="codelink" href="../api/ShaderPlace.html"><code>ShaderPlace</code></a>):</p>
+<ul>
+<li><code>Before</code>, <code>After</code>: added to what the engine does. Several shaders in one place are drawn one after the other, in the order added.</li>
+<li><code>Instead</code>: the engine's own step is not drawn. It comes back when the shader is off (<code>On = false</code>) or fails. The shader is
+drawn even when the player has the engine's effect off. When several mods take one place, the last one added that is on is drawn.</li>
+</ul>
+<p>The steps up to <code>Hud</code> with <code>Before</code> belong to the world: they are drawn where Link is, not over the maps, the title screen
+or the file select. End them with <code>Result(color, input.Uv)</code>, which leaves the HUD and the texts alone and follows the game's fades.
+<code>Map</code> is the world map's own step. From <code>Hud</code> with <code>After</code>, the shader has the whole picture: read it with <code>WholePictureAt</code> and end with <code>WholeResult</code>.</p>
+<h2 id="what-a-shader-can-read">What a shader can read<a class="anchor" href="#what-a-shader-can-read" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Name it and the engine gives it. The engine makes only the maps some shader uses.</p>
+<ul>
+<li><strong>The picture:</strong> <code>PictureAt(uv)</code>, <code>SourceSize</code> (in the game's pixels), <code>OutputSize</code> (in the screen's).</li>
+<li><strong>Where and when:</strong> <code>Time</code>, <code>WorldAt(uv)</code>, <code>LinkPlace</code>, <code>Indoors</code>, <code>Outdoors</code>, <code>DarkWorld</code>, <code>Raining</code>, <code>NightLevel</code>, <code>CloudCover</code>.</li>
+<li><strong>The water:</strong> <code>WaterAt(uv)</code> (1 where Link swims, 0.6 where he walks, 0 no water), <code>WaterInfoTexture</code> (the shore, how far it is),
+<code>WaterTintTexture</code>, <code>WaterDeepTexture</code> and <code>WaterShallowTexture</code> (its colors), <code>WaterReflectionTexture</code> (the characters mirrored), <code>Ripples</code>
+(the rings Link and the creatures leave).</li>
+<li><strong>The light:</strong> <code>LightMapTexture</code> (the flames, dark rooms, shadows).</li>
+<li><strong>What drew each pixel:</strong> <code>LayerAt(uv)</code>: <code>LAYER_BG2</code> the ground, <code>LAYER_SPRITE</code> Link and the creatures, <code>LAYER_HUD</code>, <code>LAYER_BG1</code>, <code>LAYER_BACKDROP</code>...</li>
+<li><strong>A noise that repeats:</strong> <code>NoiseAt(p)</code>.</li>
+</ul>
+<p><code>Triforge.fxh</code> says what each channel holds. Use <code>WorldAt</code> for a pattern that must stay on the ground as the view moves.</p>
+<h2 id="over-the-world-map">Over the world map<a class="anchor" href="#over-the-world-map" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A shader of the step <code>Map</code> is drawn over the HD world map, with <code>After</code>: a weather, the night, a border. The marks are in the picture
+already, and the HUD's line of keys comes over it.</p>
+<div class="code" data-lang="hlsl"><span class="code__lang">hlsl</span><pre tabindex="0"><code>#include "Triforge.fxh"
+
+float2 Middle;   // a place of the world, in its pixels
+
+float4 FogPS(PixelInput input) : COLOR
+{
+    float2 place = MapPlaceAt(input.Uv);
+    float fog = saturate(1.0 - length(place - Middle) / 700.0) * MapSky * (1.0 - 0.8 * MapMarkAt(input.Uv));
+    return Result(lerp(PictureAt(input.Uv), 0.9, fog), input.Uv);
+}
+TECHNIQUE(Fog, FogPS)</code></pre></div>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">using</span> Microsoft.Xna.Framework;
+
+<a class="t" href="../api/ModShader.html">ModShader</a> fog = context.<span class="f">AddShader</span>(<span class="s">"Shaders/Fog.mgfx"</span>, <a class="t" href="../api/ShaderStep.html">ShaderStep</a>.Map, <a class="t" href="../api/ShaderPlace.html">ShaderPlace</a>.After);
+fog.Drawing = s =&gt; s.<span class="f">Set</span>(<span class="s">"Middle"</span>, <span class="k">new</span> <span class="f">Vector2</span>(<a class="t" href="../api/Game.html">Game</a>.Link.X, <a class="t" href="../api/Game.html">Game</a>.Link.Y));</code></pre></div>
+<ul>
+<li><code>MapPlaceAt(uv)</code>: the place of the world under a pixel, 0 to 4096 across and down. It stays right as the player zooms and moves, and while the
+camera rises from the place Link is in and comes back.</li>
+<li><code>MapSky</code>: 0 to 1 as the camera rises. What is in the sky is multiplied by it. <code>MapRise</code> is the whole way up.</li>
+<li><code>MapMarkAt(uv)</code>: 1 on one of the game's marks. Draw thinner there, so that the player still finds Link.</li>
+<li><code>DarkWorld</code>, <code>MapParchment</code> (1 on the Parchment), <code>Time</code>, <code>NoiseAt(p)</code>.</li>
+</ul>
+<p>To draw a sky of the mod's own, take the engine's away: <code>Game.World.Map.Look.Clouds = 0</code> and <code>Look.AreaWeather = false</code>. The game's own map
+(Original, Original HD) has no <code>Map</code> step: <a class="codelink" href="../api/GameMap.html#Style"><code>Game.World.Map.Style</code></a> says which one the player chose.</p>
+<h2 id="the-mods-own-values-and-pictures">The mod's own values and pictures<a class="anchor" href="#the-mods-own-values-and-pictures" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Declare them in the shader, give them with <code>Set</code>: a <code>float</code>, a <code>Vector2</code>, <code>Vector3</code> or <code>Vector4</code>, a <code>Matrix</code>, an array, a picture.
+<code>Drawing</code> is called just before each picture, for the values that follow it:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/ModShader.html">ModShader</a> water = context.<span class="f">AddShader</span>(<span class="s">"Shaders/Water.mgfx"</span>, <a class="t" href="../api/ShaderStep.html">ShaderStep</a>.Water);
+water.<span class="f">Set</span>(<span class="s">"WavesTexture"</span>, context.<span class="f">LoadShaderTexture</span>(<span class="s">"Content/waves.png"</span>));
+water.Drawing = s =&gt; s.<span class="f">Set</span>(<span class="s">"Dark"</span>, (<span class="k">float</span>)<a class="t" href="../api/Game.html">Game</a>.Time.SunDarkness);</code></pre></div>
+<p><a class="codelink" href="../api/ShaderTexture.html"><code>ShaderTexture</code></a> can also be made from the mod's own pixels or numbers, and changed with <code>SetPixels</code>. With <code>mipmaps: true</code>
+it gets smaller copies, and stays clean where it is drawn smaller than it is.</p>
+<h2 id="a-picture-drawn-by-a-shader">A picture drawn by a shader<a class="anchor" href="#a-picture-drawn-by-a-shader" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><code>AddShaderMap</code> adds a picture that a shader draws first, for the others to read: a blur, or a light worked out once at a
+small size. It may read what it drew the time before (<code>PreviousTexture</code>), so waves can spread from one picture to the next.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/ModShader.html">ModShader</a> water = context.<span class="f">AddShader</span>(<span class="s">"Shaders/Water.mgfx"</span>, <a class="t" href="../api/ShaderStep.html">ShaderStep</a>.Water);
+<a class="t" href="../api/ShaderMap.html">ShaderMap</a> rings = context.<span class="f">AddShaderMap</span>(<span class="s">"Shaders/Rings.mgfx"</span>, scale: <span class="n">1f</span>, precise: <span class="k">true</span>);
+water.<span class="f">Set</span>(<span class="s">"RingsTexture"</span>, rings);</code></pre></div>
+<p>Move what comes from <code>PreviousTexture</code> by <code>WorldOrigin - PreviousOrigin</code>, or it slides along with the view. <code>Frames</code> says how many of the
+game's frames went by: 0 for a picture between two frames, when nothing should advance.</p>
+<h2 id="when-a-shader-fails">When a shader fails<a class="anchor" href="#when-a-shader-fails" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A file that cannot be read, a value of the wrong kind, a <code>Drawing</code> that throws: it is written once to <code>Mods/mods.log</code>, the shader
+is left out and the engine's own step comes back. <code>Failed</code> tells the mod. A value the shader does not have, or does not use, is only a
+warning. <code>Reload()</code> reads the file again, after compiling it anew while the game runs.</p>
+<h2 id="the-compiler">The compiler<a class="anchor" href="#the-compiler" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>The first build of a mod with an <code>.fx</code> file fetches MonoGame's compiler (<code>dotnet-mgfxc</code>) from nuget.org into the project's <code>.triforge</code> folder.
+A mod without shaders fetches nothing.</li>
+<li>It runs on Windows. On Linux and macOS MonoGame's needs Wine, or <code>-p:TriforgeShaderCompiler="command"</code> names another one.</li>
+<li>Players need nothing: the package holds the compiled files.</li>
+<li><strong>A project made from an older template:</strong> copy <code>Triforge.Shaders.targets</code> and <code>Shaders/Triforge.fxh</code> from a new template into it, and add
+<code>&lt;Import Project="Triforge.Shaders.targets" /&gt;</code> to the <code>.csproj</code>.</li>
+</ul>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>Phones draw these too. What is worked out for each pixel is what they pay: put anything soft in a small <a class="codelink" href="../api/ShaderMap.html"><code>ShaderMap</code></a>.</li>
+<li>Give the player an option to turn it off (<code>On</code>).</li>
+<li>The game's own pixels are never in the mod: a shader reads them from the picture as the game runs.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/graphics.html" rel="prev"><span>Previous</span><strong>Graphics</strong></a><a class="next" href="../mod/sound.html" rel="next"><span>Next</span><strong>Sound</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#a-first-shader">A first shader</a></li><li class="l2"><a href="#the-steps">The steps</a></li><li class="l2"><a href="#what-a-shader-can-read">What a shader can read</a></li><li class="l2"><a href="#over-the-world-map">Over the world map</a></li><li class="l2"><a href="#the-mods-own-values-and-pictures">The mod&#x27;s own values and pictures</a></li><li class="l2"><a href="#a-picture-drawn-by-a-shader">A picture drawn by a shader</a></li><li class="l2"><a href="#when-a-shader-fails">When a shader fails</a></li><li class="l2"><a href="#the-compiler">The compiler</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.7, modding API 14.19. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

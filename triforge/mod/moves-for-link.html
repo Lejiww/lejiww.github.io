@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New moves for Link · Triforge</title>
+<meta name="description" content="A mod can give Link a move of its own: a jump, a roll, a climb, a glide, hover boots. The mod says when it starts, how fast he goes, how high he is and which pose he is in. The game goes on doing the rest: walls stop him, a pit takes him when he comes down over it, in water he swims, an enemy hurts ">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/moves-for-link.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="New moves for Link · Triforge">
+<meta property="og:description" content="A mod can give Link a move of its own: a jump, a roll, a climb, a glide, hover boots. The mod says when it starts, how fast he goes, how high he is and which pose he is in. The game goes on doing the rest: walls stop him, a pit takes him when he comes down over it, in water he swims, an enemy hurts ">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/moves-for-link.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.7</span><span>Modding API 14.19</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/moves-for-link.html" aria-current="page">New moves for Link</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">New moves for Link</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#a-jump">A jump</a></li><li class="l2"><a href="#when-it-starts">When it starts</a></li><li class="l2"><a href="#while-it-lasts">While it lasts</a></li><li class="l2"><a href="#what-he-goes-over">What he goes over</a></li><li class="l2"><a href="#how-it-ends">How it ends</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>New moves for Link</h1>
+<p>A mod can give Link a move of its own: a jump, a roll, a climb, a glide, hover boots. The mod says when it starts, how fast he goes, how high
+he is and which pose he is in. The game goes on doing the rest: walls stop him, a pit takes him when he comes down over it, in water he swims,
+an enemy hurts him, the camera follows him, the next area comes.</p>
+<h2 id="a-jump">A jump<a class="anchor" href="#a-jump" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">using</span> Microsoft.Xna.Framework.Input;
+
+<span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Load</span>(<a class="t" href="../api/ModContext.html">ModContext</a> context)
+{
+    <span class="k">var</span> jump = context.<span class="f">AddMove</span>(<span class="s">"jump"</span>);
+    jump.Control = context.<span class="f">AddControl</span>(<span class="s">"jump"</span>, <span class="s">"Jump"</span>, <span class="s">"Link jumps."</span>, <a class="t" href="../api/ControlInput.html">ControlInput</a>.<span class="f">OfKey</span>(Keys.Space), <a class="t" href="../api/ControlInput.html">ControlInput</a>.<span class="f">OfController</span>(<span class="s">"R3"</span>));
+    jump.Started = m =&gt; m.Rise = <span class="n">2.5</span>;
+    jump.Moving = m =&gt;
+    {
+        m.<span class="f">Steer</span>(<span class="n">1.75</span>);                                    <span class="c">// the way the player holds, pixels a frame (his walk: 1.5)</span>
+        (m.Pose, m.PoseStep) = (<a class="t" href="../api/BodyPose.html">BodyPose</a>.Walking, <span class="n">2</span>);
+    };
+    jump.Ended = (m, how) =&gt; { <span class="k">if</span> (how == <a class="t" href="../api/LinkMoveEnd.html">LinkMoveEnd</a>.Landed) <a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">PlayEffect</span>(<a class="t" href="../api/SoundEffect.html">SoundEffect</a>.Land); };
+}</code></pre></div>
+<p><code>Rise</code> is how fast he goes up; each frame <code>Gravity</code> (0.15) is taken from it, and he is over the ground until he comes back to it: here 33 frames,
+21 pixels high, 58 pixels far. <code>EndsOnLanding = false</code> lets the move go on after that (a second bounce, a slide).</p>
+<h2 id="when-it-starts">When it starts<a class="anchor" href="#when-it-starts" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>With its <code>Control</code>, when the player presses it, or with <code>Start()</code> (an item used, an event); <code>Start()</code> answers false when he can't now. He must be on
+his feet with his hands free: not swimming, falling, hurt, carrying, in a doorway, asleep or a rabbit. Then <code>CanStart</code> is asked, for an item to own or
+magic to have. One move at a time.</p>
+<p><code>WhileDashing = true</code> lets it start while he runs with the boots too, and <code>FromDash</code> tells: a longer jump. His run ends there.</p>
+<h2 id="while-it-lasts">While it lasts<a class="anchor" href="#while-it-lasts" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><code>Moving</code> is called once a game frame, before he goes: set what you want changed, the speeds stay as they are.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody><tr><td><code>SpeedX</code>, <code>SpeedY</code></td><td>pixels a frame, up to 7.5</td></tr><tr><td><code>Steer(speed)</code></td><td>sets both the way the player holds, and has him face it; <code>always: true</code>: the way he faces when nothing is held</td></tr><tr><td><code>Height</code>, <code>Rise</code>, <code>Gravity</code></td><td>his height, and what changes it; set <code>Rise</code> to a small number below 0 on each frame to glide</td></tr><tr><td><code>Pose</code>, <code>PoseStep</code></td><td>the body pose; a growing step plays it</td></tr><tr><td><code>Untouchable</code></td><td>enemies, shots and traps go through him</td></tr><tr><td><code>IsBlockedX</code>, <code>IsBlockedY</code></td><td>a wall stopped him with the last frame</td></tr><tr><td><code>Frame</code></td><td>how many frames it has run: 0 the first time</td></tr></tbody></table></div>
+<p><code>End()</code> ends it. His sword and items wait until then.</p>
+<h2 id="what-he-goes-over">What he goes over<a class="anchor" href="#what-he-goes-over" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>On the ground he is taken by pits, water, doors and ledges as when he walks. In the air he goes over what <code>Over</code> says, and with <code>Hovers = true</code> on the
+ground too:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col"><a class="codelink" href="../api/LinkOver.html"><code>LinkOver</code></a></th><th scope="col"></th></tr></thead><tbody><tr><td><code>Floors</code> (at first)</td><td>pits, water, spikes, ice, belts, warps</td></tr><tr><td><code>Ledges</code></td><td>the edges of the high ground</td></tr><tr><td><code>Walls</code></td><td>everything: the mod says where he may go</td></tr></tbody></table></div>
+<p>With <code>Walls</code>, ask <a class="codelink" href="../api/PlayerCharacter.html#CanStandAt"><code>Game.Link.CanStandAt(x, y)</code></a> where he could stand before he goes. A move that ends inside a wall puts him back where it started.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="c">// a climb: from the wall he faces up to the first floor above it, 12 tiles at the most</span>
+<span class="k">int</span> top = <span class="n">0</span>;
+<span class="k">var</span> climb = context.<span class="f">AddMove</span>(<span class="s">"climb"</span>);
+(climb.Hovers, climb.Over) = (<span class="k">true</span>, <a class="t" href="../api/LinkOver.html">LinkOver</a>.Walls);
+climb.CanStart = () =&gt;
+{
+    <span class="k">int</span> x = <a class="t" href="../api/Game.html">Game</a>.Link.X, y = <a class="t" href="../api/Game.html">Game</a>.Link.Y;
+    <span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.Link.Facing != <a class="t" href="../api/Facing.html">Facing</a>.Up || <a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">CanStandAt</span>(x, y - <span class="n">4</span>)) <span class="k">return</span> <span class="k">false</span>;
+    <span class="k">for</span> (<span class="k">int</span> up = <span class="n">8</span>; up &lt;= <span class="n">96</span>; up++)
+        <span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">CanStandAt</span>(x, y - up)) { top = y - up; <span class="k">return</span> <span class="k">true</span>; }
+    <span class="k">return</span> <span class="k">false</span>;
+};
+climb.Moving = m =&gt;
+{
+    (m.SpeedY, m.Pose, m.PoseStep) = (-<span class="n">0.75</span>, <a class="t" href="../api/BodyPose.html">BodyPose</a>.ClimbingUp, m.Frame / <span class="n">8</span>);
+    <span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.Link.Y &lt;= top) m.<span class="f">End</span>();
+};</code></pre></div>
+<h2 id="how-it-ends">How it ends<a class="anchor" href="#how-it-ends" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><code>Ended</code> is told how:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col"><a class="codelink" href="../api/LinkMoveEnd.html"><code>LinkMoveEnd</code></a></th><th scope="col"></th></tr></thead><tbody><tr><td><code>Done</code></td><td>the mod called <code>End()</code></td></tr><tr><td><code>Landed</code></td><td>he came down on his feet</td></tr><tr><td><code>Water</code>, <code>Pit</code></td><td>he came down there: he swims, he falls</td></tr><tr><td><code>Hurt</code></td><td>something hurt him: he is thrown back as always</td></tr><tr><td><code>Interrupted</code></td><td>the game took him: a door, the next area, a ledge he hops from</td></tr></tbody></table></div>
+<p>Put back there what the move changed besides itself (<a class="codelink" href="../api/PlayerCharacter.html#IsHidden"><code>Game.Link.IsHidden</code></a>, a sound).</p>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><a class="codelink" href="../api/PlayerCharacter.html#CurrentMove"><code>Game.Link.CurrentMove</code></a> is the move that has him, or null. <a class="codelink" href="../api/PlayerCharacter.html#State"><code>Game.Link.State</code></a> is <code>Ground</code> during it.</li>
+<li>A picture of your own in place of his: <a class="codelink" href="../api/PlayerCharacter.html#IsHidden"><code>Game.Link.IsHidden</code></a> and <a class="codelink" href="../api/GraphicsRegistry.html#DrawWorld"><code>Game.Graphics.DrawWorld</code></a> (<a href="../mod/graphics.html#see-through-turned-resized">Graphics</a>). <a class="codelink" href="../api/PlayerCharacter.html#Picture"><code>Game.Link.Picture()</code></a> is
+Link as he is drawn, which can be turned for a roll.</li>
+<li>A state saved in the middle of a move goes on with it when loaded, or without the mod with Link on the ground.</li>
+<li>Use the game's random numbers and frames only, not the clock: replays play the moves again.</li>
+<li>A function that throws ends the move and is written in <code>mods.log</code>.</li>
+</ul>
+<p>See also: <a href="../api/LinkMove.html">LinkMove</a>, <a href="../api/PlayerCharacter.html">PlayerCharacter</a>, <a href="../mod/graphics.html">Graphics</a>, <a href="../mod/items-and-the-game-file.html">Items and the game file</a>.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/enemies-that-think.html" rel="prev"><span>Previous</span><strong>Enemies that think</strong></a><a class="next" href="../mod/texts.html" rel="next"><span>Next</span><strong>Texts</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#a-jump">A jump</a></li><li class="l2"><a href="#when-it-starts">When it starts</a></li><li class="l2"><a href="#while-it-lasts">While it lasts</a></li><li class="l2"><a href="#what-he-goes-over">What he goes over</a></li><li class="l2"><a href="#how-it-ends">How it ends</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.7, modding API 14.19. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

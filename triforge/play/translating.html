@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translating Triforge · Triforge</title>
+<meta name="description" content="The launcher and the menus Triforge adds to the game (the options, the pause menu, the achievements...) can be in your language. Any player can do it: a whole language is one text file to fill in, with nothing to program.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/play/translating.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Translating Triforge · Triforge">
+<meta property="og:description" content="The launcher and the menus Triforge adds to the game (the options, the pause menu, the achievements...) can be in your language. Any player can do it: a whole language is one text file to fill in, with nothing to program.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/play/translating.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html" aria-current="true">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.7</span><span>Modding API 14.19</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../play/index.html">Player guide</a></li></ul><h2>Getting started</h2><ul><li><a href="../play/installing.html">Installing</a></li><li><a href="../play/first-start-and-your-rom.html">First start and your ROM</a></li><li><a href="../play/supported-game-versions.html">Supported game versions</a></li></ul><h2>The launcher</h2><ul><li><a href="../play/profiles.html">Profiles</a></li><li><a href="../play/game-data.html">Game data</a></li><li><a href="../play/installing-mods.html">Installing and updating mods</a></li><li><a href="../play/saves-and-backups.html">Saves and backups</a></li><li><a href="../play/achievements.html">Achievements</a></li></ul><h2>The game</h2><ul><li><a href="../play/game-options.html">Game options</a></li><li><a href="../play/controls.html">Controls</a></li><li><a href="../play/running-a-benchmark.html">Running a benchmark</a></li></ul><h2>Playing together</h2><ul><li><a href="../play/playing-online.html">Playing online</a></li><li><a href="../play/dedicated-server.html">Dedicated server</a></li></ul><h2>Help</h2><ul><li><a href="../play/troubleshooting.html">Troubleshooting</a></li><li><a href="../play/translating.html" aria-current="page">Translating Triforge</a></li><li><a href="../play/faq.html">FAQ</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../play/index.html">Play</a></li><li aria-current="page">Translating Triforge</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#1-take-the-file">1. Take the file</a></li><li class="l2"><a href="#2-fill-it-in">2. Fill it in</a></li><li class="l2"><a href="#3-try-it">3. Try it</a></li><li class="l2"><a href="#4-share-it">4. Share it</a></li></ul></details><h1>Translating Triforge</h1>
+<p>The launcher and the menus Triforge adds to the game (the options, the pause menu, the achievements...) can be in your
+language. Any player can do it: a whole language is <strong>one text file</strong> to fill in, with nothing to program.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Translated</th><th scope="col">Not translated</th></tr></thead><tbody><tr><td>The launcher</td><td>The game's own dialogues: they are Nintendo's, and come from your ROM. For them, play the French or the German version of the game.</td></tr><tr><td>The options, with their explanations</td><td>The texts of the mods: each mod has its author's</td></tr><tr><td>The pause menu, the achievements, the names of the places on the map</td><td>The GD Editor and the news</td></tr></tbody></table></div>
+<h2 id="1-take-the-file">1. Take the file<a class="anchor" href="#1-take-the-file" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>All the files are in <a href="https://github.com/Lejiww/Triforge/tree/main/src/Triforge/Languages" class="ext" rel="noopener">src/Triforge/Languages</a>.</p>
+<ul>
+<li><strong>Your language is not there</strong>: take <code>Triforge.pot</code>, and rename it with the code of your language and <code>.po</code> at the end:
+<code>es.po</code> for Spanish, <code>it.po</code> for Italian, <code>pt-BR.po</code> for the Portuguese of Brazil.</li>
+<li><strong>It is there, but not complete or not right</strong>: take its file.</li>
+</ul>
+<h2 id="2-fill-it-in">2. Fill it in<a class="anchor" href="#2-fill-it-in" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>With <a href="https://poedit.net" class="ext" rel="noopener">Poedit</a>, a free program made for these files, or with any text editor. Each text comes with
+the place where it is shown, the English, then yours:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>#. the pause menu
+msgid "Return to title screen"
+msgstr "Volver a la pantalla de título"</code></pre></div>
+<ul>
+<li>At the top of the file, write the name of your language as its speakers write it: <code>"X-Name: Español\n"</code>. It is the name
+shown in the settings.</li>
+<li><code>{0}</code> and <code>{1}</code> are filled in by Triforge, with a name or a number. Keep them; they can change places in the sentence.</li>
+<li><code>{0} mod</code> is for one, <code>{0} mods</code> for several.</li>
+<li><code>\n</code> is a new line: keep it where the English has one.</li>
+<li>Leave empty what you do not know: it is shown in English.</li>
+<li>Buttons and names of options have little room: short words are best.</li>
+</ul>
+<p>The game's menus have the letters of the languages of Europe written as English is, accents included, and Turkish's. In
+other alphabets (Greek, Cyrillic, Japanese...), only the launcher can be translated for now.</p>
+<h2 id="3-try-it">3. Try it<a class="anchor" href="#3-try-it" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Drop your file on the launcher's window: it changes at once, and so do the game's menus the next time you press <strong>Play</strong>.
+After each correction, drop it again. <strong>Settings</strong>, <strong>Language</strong> shows which language is used, and takes your file away.</p>
+<h2 id="4-share-it">4. Share it<a class="anchor" href="#4-share-it" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Send it, and the next version of Triforge has it, with your name in the thanks:</p>
+<ul>
+<li>on GitHub, a pull request that puts the file in <code>src/Triforge/Languages</code>;</li>
+<li>or simply the file, in a message on Discord or in an issue on GitHub.</li>
+</ul>
+<p>When a new version of Triforge has new texts, they are added to every language's file, empty: until someone translates
+them, they are shown in English.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../play/troubleshooting.html" rel="prev"><span>Previous</span><strong>Troubleshooting</strong></a><a class="next" href="../play/faq.html" rel="next"><span>Next</span><strong>FAQ</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#1-take-the-file">1. Take the file</a></li><li class="l2"><a href="#2-fill-it-in">2. Fill it in</a></li><li class="l2"><a href="#3-try-it">3. Try it</a></li><li class="l2"><a href="#4-share-it">4. Share it</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.7, modding API 14.19. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

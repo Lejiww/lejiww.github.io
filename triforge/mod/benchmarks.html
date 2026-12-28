@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmarks · Triforge</title>
+<meta name="description" content="A benchmark plays a recorded playthrough by itself, always the same one, and measures how fast the device draws it. Given with your mod, it tells your players which settings suit their device. It tells you what your mod costs, and if your last change made it faster or slower.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/benchmarks.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Benchmarks · Triforge">
+<meta property="og:description" content="A benchmark plays a recorded playthrough by itself, always the same one, and measures how fast the device draws it. Given with your mod, it tells your players which settings suit their device. It tells you what your mod costs, and if your last change made it faster or slower.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/benchmarks.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.7</span><span>Modding API 14.19</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html" aria-current="page">Benchmarks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Benchmarks</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#in-short">In short</a></li><li class="l2"><a href="#1-record-the-playthrough">1. Record the playthrough</a></li><li class="l2"><a href="#2-mark-the-sections">2. Mark the sections</a></li><li class="l2"><a href="#3-put-it-in-the-mod">3. Put it in the mod</a></li><li class="l2"><a href="#4-publish">4. Publish</a></li><li class="l2"><a href="#5-update-it-with-the-mod">5. Update it with the mod</a></li><li class="l2"><a href="#what-is-in-the-file">What is in the file</a></li><li class="l2"><a href="#measuring-a-part-of-your-mod">Measuring a part of your mod</a></li><li class="l2"><a href="#having-your-mods-settings-weighed">Having your mod&#x27;s settings weighed</a></li><li class="l2"><a href="#knowing-that-one-runs-and-running-one">Knowing that one runs, and running one</a></li><li class="l2"><a href="#without-anyone-there">Without anyone there</a></li></ul></details><h1>Benchmarks</h1>
+<p>A benchmark plays a recorded playthrough by itself, always the same one, and measures how fast the device draws it. Given with your mod, it tells your
+players which settings suit their device. It tells you what your mod costs, and if your last change made it faster or slower.</p>
+<p>This page is for a mod's maker: making one, giving it with the mod, and updating it with each version. <strong>None of it needs code.</strong> How players run one and read the results is in
+<a href="../play/running-a-benchmark.html">Running a benchmark</a>.</p>
+<h2 id="in-short">In short<a class="anchor" href="#in-short" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ol>
+<li>Play the places where your mod works the most.</li>
+<li>Options, <strong>SYSTEM</strong>, <strong>Benchmark</strong>, <strong>From what you just played</strong>: mark the sections, try it, save it.</li>
+<li><strong>For mod makers</strong>, your mod: <strong>Add one of yours</strong>, then <strong>Settings to weigh</strong>.</li>
+<li>Publish the mod. The benchmark is part of its <code>.tfmod</code>.</li>
+<li>At each new version: <strong>For mod makers</strong>, your mod, its benchmark, <strong>Update the replay</strong>, save, publish.</li>
+</ol>
+<h2 id="1-record-the-playthrough">1. Record the playthrough<a class="anchor" href="#1-record-the-playthrough" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Run your mod from its build (<strong>Play</strong> in Visual Studio), with the other mods off, and play. There is nothing to start: the game records all that you play (its bug log, on unless you turned
+it off). When you have been everywhere worth measuring, go on with the next step <strong>before you close the game</strong>: the next session is written over this one. Save your own game first if you want to
+keep it, as the editor ends it.</p>
+<ul>
+<li>Go where your mod costs the most, and to one quiet place to compare with.</li>
+<li>Walk as a player would, for 10 to 30 seconds in each place. You can play for as long as you like: the rest is cut out next.</li>
+<li>To have the water, the lights or the rain weighed, there must be some in the picture.</li>
+<li>Do not begin a section while a text that says the player's name is on the screen (see <a href="#what-is-in-the-file">What is in the file</a>).</li>
+</ul>
+<h2 id="2-mark-the-sections">2. Mark the sections<a class="anchor" href="#2-mark-the-sections" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Options, <strong>SYSTEM</strong>, <strong>Benchmark</strong>, <strong>From what you just played</strong> opens the recording with the benchmark editor under it (<strong>From a replay file</strong> opens a <code>.tfreplay</code>, one sent with a bug report for example). Everything can be done with the mouse, the keyboard or a controller.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Button</th><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>New section</strong></td><td></td><td>Adds one from the moment shown.</td></tr><tr><td><strong>Start here</strong>, <strong>End here</strong></td><td><code>I</code>, <code>O</code></td><td>The section chosen begins, or ends, at the moment shown. Its ends can be dragged on the bar too.</td></tr><tr><td><strong>Split here</strong></td><td><code>K</code></td><td>Cuts the section in two.</td></tr><tr><td><strong>Remove</strong></td><td><code>Delete</code></td><td>Takes the section chosen out. Only its mark goes: the replay is not changed.</td></tr><tr><td><strong>Name</strong></td><td></td><td>What the results call it: "Village", "Storm".</td></tr><tr><td><strong>Try it</strong></td><td></td><td>Plays it at once, then comes back here.</td></tr><tr><td><strong>Save benchmark</strong></td><td></td><td>Asks for its name and what it is for, then writes it in the profile's <code>benchmarks</code> folder.</td></tr></tbody></table></div>
+<p><strong>To cut a chunk out of the middle</strong>, split at its start, split again at its end, and remove the part between.</p>
+<p>Each section keeps its own state of the game at its start, so what happens in one never changes the next. They can be far apart, in any place and at any point of the
+story. Three or four of 10 to 30 seconds make a good benchmark.</p>
+<p>Saving plays the sections once with the mods that are on: make it with your mod on, and no other it does not need.</p>
+<h2 id="3-put-it-in-the-mod">3. Put it in the mod<a class="anchor" href="#3-put-it-in-the-mod" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><strong>SYSTEM</strong>, <strong>Benchmark</strong>, <strong>For mod makers</strong> has a page for each mod you are making:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody><tr><td><strong>Settings to weigh</strong></td><td>Every switch, choice and slider of the mod's menus. Those you choose are turned off and on by a benchmark, and the player is told what each one costs and which to change.</td></tr><tr><td><strong>Its benchmarks</strong></td><td>Those in the mod, with the version of the mod they were made with.</td></tr><tr><td><strong>Add one of yours</strong></td><td>Puts a copy of a benchmark you made in the mod. It is named after the mod; a second one gets a number.</td></tr></tbody></table></div>
+<p>Choose only settings that change the picture: see <a href="#having-your-mods-settings-weighed">Having your mod's settings weighed</a>.</p>
+<p><strong>Your mod is not in the list?</strong> The page is only for a mod that runs from its maker's build: <strong>Play</strong> in Visual Studio, or a folder you built into <code>Mods</code>. A mod installed from a
+<code>.tfmod</code> cannot be changed there, and a benchmark put in its folder afterwards is not shown as the mod's: what comes under a mod's name is what its maker published. Players
+can still make benchmarks of their own; those are listed under <strong>Your own</strong>.</p>
+<p>What you choose is kept in the project's <code>Package/Benchmarks</code> folder, beside the mod's icon: keep it with your source. With no project of the mod template, it is in the
+<code>Benchmarks</code> folder of the build.</p>
+<h2 id="4-publish">4. Publish<a class="anchor" href="#4-publish" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Nothing more to do: <strong>Publish</strong>, then <strong>Compile</strong>, puts the folder in the mod's <code>.tfmod</code>, and you send that file as always (see <a href="../mod/publishing-a-mod.html">Publishing a mod</a>). The build reminds you
+when one was made with another version of the mod. Players find it in their Benchmark list, under the mod's name.
+A benchmark plays with the version of Triforge it was made with and the newer ones; an older one says to update Triforge first.</p>
+<h2 id="5-update-it-with-the-mod">5. Update it with the mod<a class="anchor" href="#5-update-it-with-the-mod" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A new version of your mod, or of Triforge, can make a guard turn another way, and Link then walks into a wall. The results say so ("Link left the recorded path"),
+<a class="codelink" href="../api/BenchmarkResult.html#IsComparable"><code>BenchmarkResult.IsComparable</code></a> is false, and the next section begins right again. So, for each version:</p>
+<ol>
+<li>Give the mod its new version number and run it from its build.</li>
+<li><strong>For mod makers</strong>, your mod, its benchmark. <strong>Made with version</strong> says which one it has.</li>
+<li><strong>Update the replay</strong>: the editor opens with its sections. <strong>Try it</strong>, and look at each one.</li>
+<li>If Link goes where he should, <strong>Save benchmark</strong>: it is played again with this version, and takes the old one's place in the mod.</li>
+<li>If he does not, change the section, or remove it. If too little is left, record a new playthrough, add it, and take the old one out with <strong>Take it out of the mod</strong>.</li>
+<li>Publish. Players get the new one with the mod's update.</li>
+</ol>
+<p>With nobody there, the same is done by <code>Triforge --benchmark-editor FILE --TF_BENCHMAKE=</code>.</p>
+<h2 id="what-is-in-the-file">What is in the file<a class="anchor" href="#what-is-in-the-file" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A <code>.tfbench</code> file holds the moments of the game that were recorded and the state of its mods. It holds no ROM. The moments are encrypted, and open only for someone who
+has the game.</p>
+<p><strong>Your name is not in it.</strong> The names of the save's files are replaced with "Link" when it is saved. Two things are yours to look at: a text already drawn on the screen when a section begins is a
+picture and stays as it was, and so does what a mod itself keeps of the player.</p>
+<p>A mod's code can give one from elsewhere in its folder, or say more of it:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Load</span>(<a class="t" href="../api/ModContext.html">ModContext</a> context) =&gt;
+    context.<span class="f">AddBenchmark</span>(<span class="s">"Files/storm.tfbench"</span>, <span class="s">"A storm in Kakariko: the most rain there can be."</span>);</code></pre></div>
+<h2 id="measuring-a-part-of-your-mod">Measuring a part of your mod<a class="anchor" href="#measuring-a-part-of-your-mod" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">using</span> Microsoft.Xna.Framework;
+
+<span class="k">var</span> drops = <span class="k">new</span> <span class="f">List</span>&lt;Point&gt;();
+<a class="t" href="../api/Game.html">Game</a>.Ui.Hud.<span class="f">AddFixed</span>(p =&gt;
+{
+    <span class="k">using</span> (<a class="t" href="../api/Game.html">Game</a>.Benchmarks.<span class="f">Measure</span>(<span class="s">"Rain drops"</span>))
+        <span class="k">foreach</span> (<span class="k">var</span> drop <span class="k">in</span> drops)
+            p.<span class="f">Fill</span>(<span class="k">new</span> <span class="f">Rectangle</span>(drop.X, drop.Y, <span class="n">2</span>, <span class="n">8</span>), Color.LightBlue);
+    <a class="t" href="../api/Game.html">Game</a>.Benchmarks.<span class="f">Count</span>(<span class="s">"Drops"</span>, drops.Count);
+});</code></pre></div>
+<p>Both show on the <strong>Mods</strong> page, with their average and their most. They do nothing while no benchmark measures, so they can stay in the mod you publish.</p>
+<h2 id="having-your-mods-settings-weighed">Having your mod's settings weighed<a class="anchor" href="#having-your-mods-settings-weighed" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Choose them in the game: <strong>For mod makers</strong>, your mod, <strong>Settings to weigh</strong>. Every switch, choice and slider of the menus made with <a href="../api/ModMenu.html">ModMenu</a> is there,
+submenus too, and so are the mod's lines in the game's own options. A setting with several choices is weighed against the one you pick: the
+one that costs the least. If you rename a setting later, choose it again.</p>
+<p>A setting that is on a screen the mod draws itself needs a line of code:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code>context.<span class="f">AddBenchmarkSetting</span>(<span class="s">"Standing grass"</span>, () =&gt; context.Settings.<span class="f">Get</span>(<span class="s">"Grass"</span>, <span class="k">true</span>), v =&gt; context.Settings.<span class="f">Set</span>(<span class="s">"Grass"</span>, v));
+context.<span class="f">AddBenchmarkSetting</span>(<span class="s">"Rain"</span>, <span class="k">new</span>[] { <span class="s">"Light"</span>, <span class="s">"Heavy"</span> }, () =&gt; context.Settings.<span class="f">Get</span>(<span class="s">"Rain"</span>, <span class="n">1</span>), v =&gt; context.Settings.<span class="f">Set</span>(<span class="s">"Rain"</span>, v),
+    lightest: <span class="n">0</span>, enabled: () =&gt; context.Settings.<span class="f">Get</span>(<span class="s">"Weather"</span>, <span class="k">true</span>));</code></pre></div>
+<p>The benchmark turns each one off and on again, tells under your mod's name what it costs, and advises to turn it off on a device that needs it. A setting
+with several choices is weighed against its <code>lightest</code>. Your menu stays as it is: this only tells the benchmark how to read and change them.</p>
+<p>Chosen in the game or given in code, the same holds:</p>
+<ul>
+<li><strong>Only what changes the picture</strong>: grass, rain, shadows, particles. A setting that changes how the game plays would make Link leave the recorded path.</li>
+<li><strong>It must act at once</strong>: it is set several times a second. If turning it on loads a file or draws a big picture, keep that ready.</li>
+<li><strong>Nothing is written meanwhile</strong> in your mod's <code>Settings</code>, and the player's choices come back at the end, stopped or finished. If you keep
+your settings elsewhere, do not write them while <a class="codelink" href="../api/GameBenchmarks.html#IsRunning"><code>Game.Benchmarks.IsRunning</code></a>.</li>
+</ul>
+<h2 id="knowing-that-one-runs-and-running-one">Knowing that one runs, and running one<a class="anchor" href="#knowing-that-one-runs-and-running-one" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">bool</span> hints = <span class="k">true</span>;
+<a class="t" href="../api/Game.html">Game</a>.Benchmarks.Started.<span class="f">Subscribe</span>(b =&gt; hints = <span class="k">false</span>);          <span class="c">// nobody is there to read them</span>
+<a class="t" href="../api/Game.html">Game</a>.Benchmarks.SectionStarted.<span class="f">Subscribe</span>(s =&gt; <span class="f">Log</span>(<span class="s">$"{s.Name}, pass {s.Pass + 1}"</span>));
+<a class="t" href="../api/Game.html">Game</a>.Benchmarks.Finished.<span class="f">Subscribe</span>(r =&gt; <span class="f">Log</span>(<span class="s">$"{r.Overall.AverageFps:0} FPS, 1% low {r.Overall.Low1Fps:0}"</span>));
+<a class="t" href="../api/Game.html">Game</a>.Benchmarks.Ended.<span class="f">Subscribe</span>(() =&gt; hints = <span class="k">true</span>);           <span class="c">// finished or stopped</span>
+
+<span class="c">// from a button of the mod's own menu</span>
+<span class="k">var</span> storm = context.<span class="f">AddBenchmark</span>(<span class="s">"Files/storm.tfbench"</span>);
+<span class="k">string</span> why = <a class="t" href="../api/Game.html">Game</a>.Benchmarks.<span class="f">Run</span>(storm, <span class="k">new</span> <a class="t" href="../api/BenchmarkOptions.html">BenchmarkOptions</a> { Picture = <a class="t" href="../api/BenchmarkPicture.html">BenchmarkPicture</a>.Balanced, Passes = <span class="n">2</span>, WeighsSettings = <span class="k">true</span>, ShowsResults = <span class="k">false</span> });</code></pre></div>
+<p><code>Run</code> gives the reason when it cannot, null when it plays. Ask the player first: it takes the game from them. With <code>ShowsResults = false</code>
+the results are yours to show, from <code>Finished</code>. See <a href="../api/GameBenchmarks.html">GameBenchmarks</a> and <a href="../api/BenchmarkResult.html">BenchmarkResult</a>.</p>
+<p><strong>Keep the playthrough the same.</strong> A mod that takes a number at random or reads the clock in what changes play makes Link leave the path.
+What only changes the picture is free.</p>
+<h2 id="without-anyone-there">Without anyone there<a class="anchor" href="#without-anyone-there" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang=""><pre tabindex="0"><code>Triforge --benchmark storm.tfbench --TF_BENCHMARK=beautiful,3</code></pre></div>
+<p>plays it three times in Beautiful, writes the results and closes the game. The words: <code>own</code>, <code>fast</code>, <code>balanced</code> or <code>beautiful</code>, how many
+passes, <code>capped</code> to keep the FPS limit, and <code>weigh</code> to weigh each setting. Run it before and after a change, and compare the two <code>.json</code> files.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/bug-reports-and-replays.html" rel="prev"><span>Previous</span><strong>Bug reports and replays</strong></a><a class="next" href="../mod/publishing-a-mod.html" rel="next"><span>Next</span><strong>Publishing a mod</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#in-short">In short</a></li><li class="l2"><a href="#1-record-the-playthrough">1. Record the playthrough</a></li><li class="l2"><a href="#2-mark-the-sections">2. Mark the sections</a></li><li class="l2"><a href="#3-put-it-in-the-mod">3. Put it in the mod</a></li><li class="l2"><a href="#4-publish">4. Publish</a></li><li class="l2"><a href="#5-update-it-with-the-mod">5. Update it with the mod</a></li><li class="l2"><a href="#what-is-in-the-file">What is in the file</a></li><li class="l2"><a href="#measuring-a-part-of-your-mod">Measuring a part of your mod</a></li><li class="l2"><a href="#having-your-mods-settings-weighed">Having your mod&#x27;s settings weighed</a></li><li class="l2"><a href="#knowing-that-one-runs-and-running-one">Knowing that one runs, and running one</a></li><li class="l2"><a href="#without-anyone-there">Without anyone there</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.7, modding API 14.19. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

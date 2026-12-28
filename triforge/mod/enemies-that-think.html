@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enemies that think · Triforge</title>
+<meta name="description" content="Any creature, one of the game&#x27;s, a boss or a mod&#x27;s own, can find its way around walls, work with others, keep a formation, shoot where its target is going, and fight other creatures. Everything here is a behavior: it goes on a kind (Game.Enemies[...]), on one sprite, or on a type of your own.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/enemies-that-think.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Enemies that think · Triforge">
+<meta property="og:description" content="Any creature, one of the game&#x27;s, a boss or a mod&#x27;s own, can find its way around walls, work with others, keep a formation, shoot where its target is going, and fight other creatures. Everything here is a behavior: it goes on a kind (Game.Enemies[...]), on one sprite, or on a type of your own.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/enemies-that-think.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.7</span><span>Modding API 14.19</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html" aria-current="page">Enemies that think</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Enemies that think</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#around-walls">Around walls</a></li><li class="l2"><a href="#a-body-of-any-size">A body of any size</a></li><li class="l2"><a href="#a-squad-and-its-strategies">A squad and its strategies</a></li><li class="l3"><a href="#your-own-strategies">Your own strategies</a></li><li class="l2"><a href="#shots-ahead-of-the-target">Shots ahead of the target</a></li><li class="l2"><a href="#lookouts">Lookouts</a></li><li class="l2"><a href="#formations">Formations</a></li><li class="l2"><a href="#creatures-that-hate-each-other">Creatures that hate each other</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Enemies that think</h1>
+<p>Any creature, one of the game's, a boss or a mod's own, can find its way around walls, work with others, keep a formation, shoot
+where its target is going, and fight other creatures. Everything here is a <a href="../mod/writing-behaviors.html">behavior</a>: it goes on a kind
+(<code>Game.Enemies[...]</code>), on one sprite, or on a <a href="../mod/new-enemies-and-bosses.html">type of your own</a>.</p>
+<h2 id="around-walls">Around walls<a class="anchor" href="#around-walls" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Stalfos].Behavior = <a class="t" href="../api/Behaviors.html">Behaviors</a>.<span class="f">Hunt</span>(<span class="n">16</span>);    <span class="c">// to Link, by a way around walls, pits and water</span></code></pre></div>
+<p>In a behavior or a type of your own, call <code>WalkTo</code> each frame, to a creature or a place (<code>WalkTo(x, y, 14)</code>), and with <code>avoid</code> out of the places you say:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Octorok].Behavior = <a class="t" href="../api/Behavior.html">Behavior</a>.<span class="f">From</span>(a =&gt;
+{
+    <span class="k">var</span> sprite = (<a class="t" href="../api/Sprite.html">Sprite</a>)a;
+    sprite.<span class="f">RunOriginal</span>(move: <span class="k">false</span>);                            <span class="c">// the game's look and attacks, on our way</span>
+    sprite.<span class="f">WalkTo</span>(<a class="t" href="../api/Game.html">Game</a>.Link, <span class="n">14</span>);                               <span class="c">// a step on its way, facing where it goes</span>
+});</code></pre></div>
+<p><code>WalkTo</code> tells how it gets on (<a class="codelink" href="../api/WalkState.html"><code>WalkState</code></a>): <code>Walking</code>, <code>Arrived</code>, or <code>NoWay</code> (it goes as near as it can). <code>SteerTo</code> only sets its
+speed. <code>sprite.FindWay(x, y)</code> and <a class="codelink" href="../api/WorldRegistry.html#FindWay"><code>Game.World.FindWay(...)</code></a> give the way without going, its corners and its length; a long search
+takes a moment, so not each frame for many sprites.</p>
+<h2 id="a-body-of-any-size">A body of any size<a class="anchor" href="#a-body-of-any-size" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Moblin].Body = <span class="k">new</span> <a class="t" href="../api/Box.html">Box</a>(-<span class="n">8</span>, -<span class="n">24</span>, <span class="n">32</span>, <span class="n">40</span>);    <span class="c">// from its place (the top left of its 16 x 16 body)</span></code></pre></div>
+<p>Link's weapons, its touch and thrown things all go by it. It grows with <code>Scale</code>. A single sprite has its own <code>Body</code>, which comes first. A type of your own has <code>Body</code> too; walls still go by the
+game's own points.</p>
+<h2 id="a-squad-and-its-strategies">A squad and its strategies<a class="anchor" href="#a-squad-and-its-strategies" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A <a href="../api/Squad.html">Squad</a> is one behavior for many. Each member takes the first strategy in the list that suits it and has room left:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> arrows = <a class="t" href="../api/Behaviors.html">Behaviors</a>.<span class="f">ShootAhead</span>(<a class="t" href="../api/Game.html">Game</a>.Projectiles[<a class="t" href="../api/ProjectileId.html">ProjectileId</a>.Arrow], every: <span class="n">70</span>, speed: <span class="n">40</span>, range: <span class="n">220</span>);
+<span class="k">var</span> squad = <span class="k">new</span> <a class="t" href="../api/Squad.html">Squad</a>(
+    <a class="t" href="../api/Tactics.html">Tactics</a>.<span class="f">Retreat</span>(<span class="n">20</span>).<span class="f">When</span>(me =&gt; me.HealthLeft &lt; <span class="n">0.3</span>),
+    <a class="t" href="../api/Tactics.html">Tactics</a>.<span class="f">KeepBack</span>(<span class="n">96</span>, <span class="n">128</span>, <span class="n">16</span>, arrows).<span class="f">When</span>(me =&gt; me.<span class="f">Can</span>(<a class="t" href="../api/Abilities.html">Abilities</a>.Shoots)),
+    <a class="t" href="../api/Tactics.html">Tactics</a>.<span class="f">Rush</span>(<span class="n">20</span>).<span class="f">Most</span>(<span class="n">1</span>).<span class="f">For</span>(<span class="n">60</span>, <span class="n">180</span>).<span class="f">Rest</span>(<span class="n">120</span>),      <span class="c">// one at a time goes in, and then rests</span>
+    <a class="t" href="../api/Tactics.html">Tactics</a>.<span class="f">Flank</span>(<span class="n">18</span>).<span class="f">Most</span>(<span class="n">2</span>),                            <span class="c">// two go for his back</span>
+    <a class="t" href="../api/Tactics.html">Tactics</a>.<span class="f">Surround</span>(<span class="n">14</span>, <span class="n">56</span>));                            <span class="c">// the others hold a ring around him</span>
+<a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.BlueSwordSoldier].Behavior = squad;
+<a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.BlueArcher].Behavior = squad;</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Strategy</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>Rush(speed)</code></td><td>Goes straight at its target.</td></tr><tr><td><code>Flank(speed)</code></td><td>Goes around it, out of its reach, and strikes from behind.</td></tr><tr><td><code>Surround(speed, distance, turn)</code></td><td>Holds it in a ring with the others, evenly spread; the ring can turn.</td></tr><tr><td><code>KeepBack(min, max, speed, shoot)</code></td><td>Stays between two distances, where it sees it.</td></tr><tr><td><code>Retreat(speed, until)</code></td><td>Runs from it.</td></tr><tr><td><code>Hide(speed, within)</code></td><td>Goes where it is not seen, and waits.</td></tr><tr><td><code>Guard(speed, whom)</code></td><td>Stands between it and another: a boss, a magician.</td></tr><tr><td><code>March(formation, speed, ...)</code></td><td>Goes with the others in formation.</td></tr></tbody></table></div>
+<p>Each one can be told <code>When</code> it suits, how many are at it at the same time (<code>Most</code>), for how long (<code>For</code>) and how long one rests from it
+(<code>Rest</code>). <code>When</code> is told the <a href="../api/Fighter.html">Fighter</a>: its kind (<code>Is</code>, <code>Type</code>), what its kind can do (<code>Can</code>, <a href="../api/Abilities.html">Abilities</a>), its
+<code>HealthLeft</code>, its <code>Target</code> and <code>Distance</code>, <code>CanSeeTarget</code>, <code>SinceHurt</code>, and the <code>Others</code> near it with all the same about them.</p>
+<p>Abilities are what the game's own code of a kind does; a mod may set them: <code>Game.Enemies[EnemyId.Ropa].Abilities = Abilities.Magic;</code></p>
+<h3 id="your-own-strategies">Your own strategies<a class="anchor" href="#your-own-strategies" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>From any behavior, from a function, or as a class:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> original = <a class="t" href="../api/Tactic.html">Tactic</a>.<span class="f">From</span>(<a class="t" href="../api/Behaviors.html">Behaviors</a>.Original);                 <span class="c">// the game's own way, as one strategy among others</span>
+<span class="k">var</span> stalk = <a class="t" href="../api/Tactic.html">Tactic</a>.<span class="f">From</span>(me =&gt; me.<span class="f">GoTo</span>(me.Target, me.CanSeeTarget ? <span class="n">8</span> : <span class="n">20</span>));</code></pre></div>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="c">// Comes nearer only while Link looks the other way</span>
+<span class="k">class</span> <span class="t">Sneak</span> : <a class="t" href="../api/Tactic.html">Tactic</a>
+{
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="f">Update</span>(<a class="t" href="../api/Fighter.html">Fighter</a> me)
+    {
+        <span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">FacingToward</span>(me.Sprite) == <a class="t" href="../api/Game.html">Game</a>.Link.Facing)
+            me.<span class="f">Stand</span>();
+        <span class="k">else</span>
+            me.<span class="f">GoTo</span>(me.Target, <span class="n">20</span>);
+    }
+}</code></pre></div>
+<p>A fighter's <code>Data&lt;T&gt;()</code> is the strategy's own data on it. <code>Leave()</code> says it is done. <code>GameLook</code> false leaves out the game's own code of the
+sprite, which otherwise runs first, kept in place: its look, its attacks, its hurts.</p>
+<p><code>squad.Choose</code> replaces the rule of who takes which strategy, and <code>squad.ChooseTarget</code> whom each goes for:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Tactic.html">Tactic</a> hide = <a class="t" href="../api/Tactics.html">Tactics</a>.<span class="f">Hide</span>(<span class="n">20</span>), charge = <a class="t" href="../api/Tactics.html">Tactics</a>.<span class="f">Rush</span>(<span class="n">30</span>), guard = <a class="t" href="../api/Tactics.html">Tactics</a>.<span class="f">Surround</span>(<span class="n">16</span>, <span class="n">60</span>);
+<span class="k">var</span> squad = <span class="k">new</span> <a class="t" href="../api/Squad.html">Squad</a> { Choose = me =&gt; me.Others.Count == <span class="n">0</span> ? hide : me.<span class="f">Is</span>(<a class="t" href="../api/EnemyId.html">EnemyId</a>.Moblin) ? charge : guard };</code></pre></div>
+<h2 id="shots-ahead-of-the-target">Shots ahead of the target<a class="anchor" href="#shots-ahead-of-the-target" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a class="codelink" href="../api/Behaviors.html#ShootAhead"><code>Behaviors.ShootAhead</code></a> aims where the target will be when the shot gets there. <code>skill</code> says how well: 1 right there, 0.5 half as far ahead, 0
+where it is now. In a strategy: <code>me.Shoot(projectile, speed, skill)</code>, or <code>me.Ahead(speed)</code> for the place alone. Any creature can shoot
+anything, whether the game had it shoot or not: <code>Game.Projectiles[ProjectileId.Arrow]</code>, <a class="codelink" href="../api/Shot.html#Fireball"><code>Shot.Fireball</code></a>, <a class="codelink" href="../api/Shot.html#Bone"><code>Shot.Bone</code></a>, a type of your own,
+or <code>new Shot(type, shot =&gt; ...)</code> with what you set on each one.</p>
+<h2 id="lookouts">Lookouts<a class="anchor" href="#lookouts" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>With a <code>Sight</code>, members know nothing of their target until they see it (the way they face, not through walls), are hurt or are called:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> guards = <span class="k">new</span> <a class="t" href="../api/Squad.html">Squad</a>(<a class="t" href="../api/Tactics.html">Tactics</a>.<span class="f">Surround</span>(<span class="n">18</span>, <span class="n">48</span>))
+{
+    Sight = <span class="n">120</span>, CallRange = <span class="n">200</span>, AlertFor = <span class="n">300</span>,
+    Callers = me =&gt; me.<span class="f">Is</span>(<a class="t" href="../api/EnemyId.html">EnemyId</a>.BlueSwordSoldier),            <span class="c">// left out: whoever sees him calls</span>
+    Idle = <a class="t" href="../api/Behaviors.html">Behaviors</a>.<span class="f">Watch</span>(<span class="n">40</span>),
+};
+guards.Alerted += me =&gt; me.Sprite.<span class="f">PlaySound</span>(<a class="t" href="../api/SoundEffect.html">SoundEffect</a>.HeavyPush);
+guards.<span class="f">Alert</span>(<span class="n">2048</span>, <span class="n">2200</span>, <span class="n">300</span>);                                  <span class="c">// an alarm bell: all within 300 pixels know</span></code></pre></div>
+<h2 id="formations">Formations<a class="anchor" href="#formations" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> march = <a class="t" href="../api/Tactics.html">Tactics</a>.<span class="f">March</span>(<a class="t" href="../api/Formation.html">Formation</a>.<span class="f">Wedge</span>(), <span class="n">16</span>, stopAt: <span class="n">48</span>);                       <span class="c">// to their target</span>
+<span class="k">var</span> patrol = <a class="t" href="../api/Tactics.html">Tactics</a>.<span class="f">March</span>(<a class="t" href="../api/Formation.html">Formation</a>.<span class="f">Column</span>(), <span class="n">12</span>, (<span class="n">512</span>, <span class="n">3700</span>), (<span class="n">700</span>, <span class="n">3700</span>));       <span class="c">// from place to place, and again</span>
+<span class="k">var</span> arrowhead = <span class="k">new</span> <a class="t" href="../api/Formation.html">Formation</a>((place, count) =&gt; (-<span class="n">12</span> * place, place % <span class="n">2</span> == <span class="n">0</span> ? <span class="n">10</span> * place : -<span class="n">10</span> * place));</code></pre></div>
+<p>One leads and finds the way for all. The others keep their places from him, go in his steps one by one where the shape has no room (a gate,
+a bridge), and form up again after it. When he falls, the next one leads. A place of a patrol he cannot get to is passed over after a second. Ready shapes: <code>Column</code>, <code>Line</code>, <code>Wedge</code>, <code>Block</code>, <code>Circle</code>.</p>
+<h2 id="creatures-that-hate-each-other">Creatures that hate each other<a class="anchor" href="#creatures-that-hate-each-other" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Feuds.<span class="f">Between</span>(<span class="k">new</span>[] { <a class="t" href="../api/EnemyId.html">EnemyId</a>.BlueSwordSoldier }, <span class="k">new</span>[] { <a class="t" href="../api/EnemyId.html">EnemyId</a>.Octorok });  <span class="c">// kinds</span>
+<a class="t" href="../api/Game.html">Game</a>.Feuds.Rule = (who, whom) =&gt; who.Health &gt; whom.Health + <span class="n">4</span> ? <span class="n">2</span> : <span class="n">0</span>;               <span class="c">// any rule: the health a blow takes, 0 for none</span>
+
+<span class="k">void</span> <span class="f">Quarrel</span>(<a class="t" href="../api/Sprite.html">Sprite</a> one, <a class="t" href="../api/Sprite.html">Sprite</a> other) =&gt; <a class="t" href="../api/Game.html">Game</a>.Feuds.<span class="f">Between</span>(one, other);            <span class="c">// these two only, of the same kind or not</span></code></pre></div>
+<p>Foes hurt each other where they touch, and with what they shoot. A squad goes for its members' foes as for Link: <code>Hatred</code> says how much rather,
+<code>ChooseTarget</code> decides it by your own rule. For creatures on Link's side:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">void</span> <span class="f">Befriend</span>(<a class="t" href="../api/Sprite.html">Sprite</a> knight) =&gt; (knight.Harmless, knight.Untouchable, knight.IgnoresProjectiles) = (<span class="k">true</span>, <span class="k">true</span>, <span class="k">true</span>);    <span class="c">// he and Link do not hurt each other</span></code></pre></div>
+<p><code>sprite.HurtBy(amount, from)</code> hurts a sprite by any other cause, as the game does: it flashes, is pushed back and dies as it should.
+<code>Maker</code> tells who shot a shot.</p>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>Soldiers send something invisible ahead of them to look for Link, of the blue soldier's own type in the game's memory. It is no creature here: it keeps to the game's
+code, belongs to no squad, and is not among <a class="codelink" href="../api/ActorQuery-T.html#Enemies"><code>Game.Actors.Enemies</code></a>.</li>
+<li>What a strategy keeps about a sprite, and feuds between two single sprites, are not kept in save states: after loading one, squads think
+afresh from where everyone stands.</li>
+<li>Members keep <code>Space</code> pixels apart as they walk (18); 0: they walk through one another. In a formation, its own places count instead.</li>
+<li>Many searches in one frame are spread over the next ones; a sprite keeps to the way it has until its turn.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/new-enemies-and-bosses.html" rel="prev"><span>Previous</span><strong>New enemies and bosses</strong></a><a class="next" href="../mod/moves-for-link.html" rel="next"><span>Next</span><strong>New moves for Link</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#around-walls">Around walls</a></li><li class="l2"><a href="#a-body-of-any-size">A body of any size</a></li><li class="l2"><a href="#a-squad-and-its-strategies">A squad and its strategies</a></li><li class="l3"><a href="#your-own-strategies">Your own strategies</a></li><li class="l2"><a href="#shots-ahead-of-the-target">Shots ahead of the target</a></li><li class="l2"><a href="#lookouts">Lookouts</a></li><li class="l2"><a href="#formations">Formations</a></li><li class="l2"><a href="#creatures-that-hate-each-other">Creatures that hate each other</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.7, modding API 14.19. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

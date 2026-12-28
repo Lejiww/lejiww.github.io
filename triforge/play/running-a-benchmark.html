@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running a benchmark · Triforge</title>
+<meta name="description" content="A benchmark tells how fast your device draws the game. Link follows a recorded walk by himself, always the same one, while the game measures every frame. At the end you see your FPS, what takes the most time, and which settings to change for 30, 60, 90, 120 or 144 FPS.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/play/running-a-benchmark.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Running a benchmark · Triforge">
+<meta property="og:description" content="A benchmark tells how fast your device draws the game. Link follows a recorded walk by himself, always the same one, while the game measures every frame. At the end you see your FPS, what takes the most time, and which settings to change for 30, 60, 90, 120 or 144 FPS.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/play/running-a-benchmark.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html" aria-current="true">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.7</span><span>Modding API 14.19</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../play/index.html">Player guide</a></li></ul><h2>Getting started</h2><ul><li><a href="../play/installing.html">Installing</a></li><li><a href="../play/first-start-and-your-rom.html">First start and your ROM</a></li><li><a href="../play/supported-game-versions.html">Supported game versions</a></li></ul><h2>The launcher</h2><ul><li><a href="../play/profiles.html">Profiles</a></li><li><a href="../play/game-data.html">Game data</a></li><li><a href="../play/installing-mods.html">Installing and updating mods</a></li><li><a href="../play/saves-and-backups.html">Saves and backups</a></li><li><a href="../play/achievements.html">Achievements</a></li></ul><h2>The game</h2><ul><li><a href="../play/game-options.html">Game options</a></li><li><a href="../play/controls.html">Controls</a></li><li><a href="../play/running-a-benchmark.html" aria-current="page">Running a benchmark</a></li></ul><h2>Playing together</h2><ul><li><a href="../play/playing-online.html">Playing online</a></li><li><a href="../play/dedicated-server.html">Dedicated server</a></li></ul><h2>Help</h2><ul><li><a href="../play/troubleshooting.html">Troubleshooting</a></li><li><a href="../play/translating.html">Translating Triforge</a></li><li><a href="../play/faq.html">FAQ</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../play/index.html">Play</a></li><li aria-current="page">Running a benchmark</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#running-one">Running one</a></li><li class="l2"><a href="#reading-the-results">Reading the results</a></li><li class="l3"><a href="#results">Results</a></li><li class="l3"><a href="#render-weight">Render weight</a></li><li class="l3"><a href="#settings">Settings</a></li><li class="l3"><a href="#mods">Mods</a></li><li class="l3"><a href="#details">Details</a></li><li class="l2"><a href="#afterwards">Afterwards</a></li></ul></details><h1>Running a benchmark</h1>
+<p>A benchmark tells how fast your device draws the game. Link follows a recorded walk by himself, always the same one, while the game measures every
+frame. At the end you see your FPS, what takes the most time, and which settings to change for 30, 60, 90, 120 or 144 FPS.</p>
+<p>You touch nothing while it plays. Your own game waits and comes back as it was, none of your saves is touched, and nothing is sent anywhere.</p>
+<h2 id="running-one">Running one<a class="anchor" href="#running-one" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ol>
+<li>Open the options, then <strong>SYSTEM</strong>, <strong>Benchmark</strong>.</li>
+<li>Choose one in the list. Triforge's own come first, then those of your mods under each mod's name, then <strong>Your own</strong>.</li>
+<li>Choose how it is played (below). As it opens is right for a first time.</li>
+<li>Choose <strong>Start</strong>. Leave the game's window in front, and plug the device in if it has a battery.</li>
+<li>The results open by themselves.</li>
+</ol>
+<p><strong>Back</strong> (<code>Esc</code>) stops it at any time.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Choice</th><th scope="col"></th></tr></thead><tbody><tr><td><strong>Picture quality</strong></td><td><strong>Mine</strong> is your own settings. <strong>Fast</strong>, <strong>Balanced</strong> and <strong>Beautiful</strong> try a ready picture; your settings are not changed.</td></tr><tr><td><strong>Frame rate</strong></td><td><strong>Unlimited</strong> draws as many frames as the device can: use it to compare two settings or two devices. <strong>As I play</strong> keeps your FPS limit and VSync, to see if they are held.</td></tr><tr><td><strong>Passes</strong></td><td>How many times it is played. Three make a surer result than one.</td></tr><tr><td><strong>Weigh each setting</strong></td><td>After the last pass, a few moments are drawn with each effect on, then off, to tell what it costs by itself. Your mods' settings too, those their makers chose. It takes a minute or two more, and the settings advised are more exact.</td></tr></tbody></table></div>
+<p>The first seconds are a warm-up and are not measured. Neither is what loading could slow down: each time a section begins, the picture stays for a
+moment, then half a second is played before the frames count again.</p>
+<h2 id="reading-the-results">Reading the results<a class="anchor" href="#reading-the-results" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Start with the <strong>1% low</strong>, more than with the average: it is how the game runs in its slowest moments, those you feel.</p>
+<h3 id="results">Results<a class="anchor" href="#results" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody><tr><td><strong>Average FPS</strong></td><td>Frames a second over the whole benchmark.</td></tr><tr><td><strong>1% low</strong></td><td>The average of the slowest hundredth of the frames, in FPS. Close to the average: the game is smooth. Far under it: it stutters.</td></tr><tr><td><strong>0.1% low</strong></td><td>The same for the slowest thousandth. One long frame is enough to bring it down.</td></tr><tr><td><strong>Stutters</strong></td><td>Frames that took more than two and a half times the median, and at least 8 ms more.</td></tr><tr><td><strong>Game speed</strong></td><td>100% is right. Under it, the device does not keep up and the game itself slows down.</td></tr></tbody></table></div>
+<p>The graph is the time of each frame: low and flat is good, a spike is a stutter. Under it is each section, with what held it back: the processor, the graphics
+card or your FPS limit. The last run played the same way is beside the figures.</p>
+<p>If it says that <strong>Link left the recorded path</strong>, another version of the game or of a mod played the walk differently. Do not compare these figures with others.</p>
+<h3 id="render-weight">Render weight<a class="anchor" href="#render-weight" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Every step of a frame, the heaviest first, with the time the processor and the graphics card spent on it, in milliseconds. A frame has 16.7 ms at 60 FPS, 8.3 at
+120, 6.9 at 144. Under HD water, the lights and the atmosphere, each of their settings has its own line: reflections, caustics, cloud shadows, soft shadows...
+One that is not listed cost too little to be measured in this benchmark.</p>
+<p>Not every device tells the graphics card's times. That column is then empty.</p>
+<h3 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Choose a frame rate with Left and Right. Under each one:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody><tr><td><strong>Held</strong></td><td>The 1% low reaches it, within 3%: the slowest moments are smooth too.</td></tr><tr><td><strong>With changes</strong></td><td>It should be held if you change the settings listed.</td></tr><tr><td><strong>Out of reach</strong></td><td>No settings are enough on this device. Those listed still make it smoother.</td></tr></tbody></table></div>
+<p>The list says what to change and about how much each saves. <strong>Try these settings</strong> plays the benchmark again with them, so that you see what they really give.
+<strong>Nothing is changed until you choose Keep these settings.</strong></p>
+<h3 id="mods">Mods<a class="anchor" href="#mods" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>What each mod takes in a frame, and what the mods measured of themselves. If one takes much, look for its settings under Render weight and Settings.</p>
+<h3 id="details">Details<a class="anchor" href="#details" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<p>Everything else, with your device. <strong>Copy</strong> puts the results on the clipboard, to paste where you are asked for them.</p>
+<h2 id="afterwards">Afterwards<a class="anchor" href="#afterwards" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><strong>Past results</strong>, on the benchmark's page, keeps every run. The files are in the profile's <code>benchmarks/results</code> folder: a <code>.json</code> with everything, and a <code>.csv</code> with
+the time of every frame.</li>
+<li>To compare two settings, change one thing at a time and play it the same way: same window, same picture, same mods, <strong>Unlimited</strong>.</li>
+<li>You can <a href="../mod/benchmarks.html#1-record-the-playthrough">make a benchmark</a> of your own from what you just played. It is listed under <strong>Your own</strong>.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../play/controls.html" rel="prev"><span>Previous</span><strong>Controls</strong></a><a class="next" href="../play/playing-online.html" rel="next"><span>Next</span><strong>Playing online</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#running-one">Running one</a></li><li class="l2"><a href="#reading-the-results">Reading the results</a></li><li class="l3"><a href="#results">Results</a></li><li class="l3"><a href="#render-weight">Render weight</a></li><li class="l3"><a href="#settings">Settings</a></li><li class="l3"><a href="#mods">Mods</a></li><li class="l3"><a href="#details">Details</a></li><li class="l2"><a href="#afterwards">Afterwards</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.7, modding API 14.19. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

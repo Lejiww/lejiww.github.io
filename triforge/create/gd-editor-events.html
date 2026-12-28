@@ -29,7 +29,7 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html" aria-current="true">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.0.6</span><span>Modding API 14.5</span></span>
+      <span class="versions"><span>Triforge 1.0.7</span><span>Modding API 14.19</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
@@ -56,6 +56,11 @@ under a bush or a rock). Choose one, then click the map. Their settings are in t
 <h3 id="quick-event">Quick event<a class="anchor" href="#quick-event" aria-label="Link to this section" title="Link to this section">#</a></h3>
 <p><strong>Quick event</strong> makes one of four events, complete and ready to change:</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">Quick event</th><th scope="col">What it makes</th></tr></thead><tbody><tr><td>A person who talks</td><td>A villager who walks about at random; the action button shows a text</td></tr><tr><td>A sign to read</td><td>An invisible event; the action button, facing it, shows a text</td></tr><tr><td>A chest (an item, once)</td><td>Two pages. Page 1 plays the chest's sound, gives an item and turns self switch A on. Page 2, at work once A is on, says the chest is empty</td></tr><tr><td>A door to elsewhere</td><td>Link walking onto it plays the door's sound and transfers him; change the transfer to the place it leads to</td></tr></tbody></table></div>
+<p>On the closed door of one of the game's houses, put the event on either half of the door: the door opens when Link pushes it, and he
+goes in. To bring him back, transfer him to the tile just under the door: he stands in the middle of the door, and it is open, as when the
+game itself lets him out of a house.</p>
+<p>To add a house with its room and its way out in one go, see
+<a href="../create/gd-editor-maps.html#doors-and-entrances">An entrance</a>: the editor makes both ways.</p>
 <h3 id="set-links-start-here">Set Link's start here<a class="anchor" href="#set-links-start-here" aria-label="Link to this section" title="Link to this section">#</a></h3>
 <p>Right click a tile of one of your own maps, or of a room of a dungeon, a house or a cave you made, and choose <strong>Set Link's start here</strong>. A gold <strong>S</strong> marks the tile. A fresh game, and Test play, begin there. See
 <a href="../create/gd-editor-testing-and-sharing.html#test-play">Testing and sharing</a>.</p>
@@ -162,7 +167,7 @@ Link's form in the Dark World) are set in the database's <strong>Story</strong> 
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.0.6, modding API 14.5. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.0.7, modding API 14.19. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">

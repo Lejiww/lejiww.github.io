@@ -29,7 +29,7 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html" aria-current="true">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.0.6</span><span>Modding API 14.5</span></span>
+      <span class="versions"><span>Triforge 1.0.7</span><span>Modding API 14.19</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
@@ -87,7 +87,13 @@ and events, the world's doors, each room, the places and events you made, the co
 message, the database. A click goes there. <strong>Put the game's back</strong> makes that one thing as in the original;
 Ctrl+Z takes it back.</p>
 <h2 id="export-import-and-pictures">Export, import and pictures<a class="anchor" href="#export-import-and-pictures" aria-label="Link to this section" title="Link to this section">#</a></h2>
-<div class="tablewrap"><table><thead><tr><th scope="col">Command (File menu)</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><strong>Export this map...</strong></td><td>The map open with its events, written to a <code>.tfmap</code> file</td></tr><tr><td><strong>Export its events...</strong></td><td>The events with commands chosen, or all of the map's, written to a <code>.tfevents</code> file</td></tr><tr><td><strong>Import a map or events...</strong></td><td>Puts such a file onto the map open: an area of the same size for an area, a room for a room. Its events are added. One step to undo</td></tr><tr><td><strong>Save the map as a picture...</strong></td><td>The map as the editor draws it, as a PNG</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Command (File menu)</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><strong>Export this map...</strong></td><td>The map open with its events, written to a <code>.tfmap</code> file</td></tr><tr><td><strong>Export its events...</strong></td><td>The events with commands chosen, or all of the map's, written to a <code>.tfevents</code> file</td></tr><tr><td><strong>Import a map or events...</strong></td><td>Takes such a file into your game data. One step to undo</td></tr><tr><td><strong>Save the map as a picture...</strong></td><td>The map as the editor draws it, as a PNG</td></tr></tbody></table></div>
+<p>Any map can be exported: one of the game's areas, a room, or a map of your own with its size, its look, its music, its
+weather, both its layers and its tileset. What an import does depends on the file and on the map open:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">The file holds</th><th scope="col">Where it can go</th></tr></thead><tbody><tr><td>A map of your own</td><td>A new map in the tree, or the map of yours that is open. An area of the game too, when it has the same size and the map has no tile of its own tileset</td></tr><tr><td>One of the game's areas</td><td>An area of the same size, a new map of your own, or the map of yours that is open. On a map of your own, the game's characters and secrets are left out</td></tr><tr><td>A room</td><td>The room open</td></tr><tr><td>Events</td><td>The map open, whatever it is</td></tr></tbody></table></div>
+<p>When there is a choice, the editor asks. The events are always added to those already there. Their doors that lead to
+another map of your own find the map with the same name; when there is none, the editor names it, and you choose where the
+door leads again.</p>
 <p>These files carry one map or its events between two projects or two people. To give a whole game, see
 <a href="#sharing-your-game">Sharing your game</a>.</p>
 <h2 id="save-autosave-and-recovery">Save, autosave and recovery<a class="anchor" href="#save-autosave-and-recovery" aria-label="Link to this section" title="Link to this section">#</a></h2>
@@ -147,7 +153,7 @@ the game data of a profile that has them, and press <strong>Play</strong> in the
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.0.6, modding API 14.5. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.0.7, modding API 14.19. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">
