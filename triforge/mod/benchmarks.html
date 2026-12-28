@@ -76,7 +76,9 @@ can still make benchmarks of their own; those are listed under <strong>Your own<
 <p>What you choose is kept in the project's <code>Package/Benchmarks</code> folder, beside the mod's icon: keep it with your source. With no project of the mod template, it is in the
 <code>Benchmarks</code> folder of the build.</p>
 <h2 id="4-publish">4. Publish<a class="anchor" href="#4-publish" aria-label="Link to this section" title="Link to this section">#</a></h2>
-<p>Nothing more to do: <strong>Publish</strong>, then <strong>Compile</strong>, puts the folder in the mod's <code>.tfmod</code>, and you send that file as always (see <a href="../mod/publishing-a-mod.html">Publishing a mod</a>). The build reminds you
+<p><strong>Publish</strong>, then <strong>Compile</strong>, puts the folder in the mod's <code>.tfmod</code>. <strong>The mods' catalogue takes no package with a <code>.tfbench</code> in it for now</strong>: the file holds saved moments of the game, its
+graphics and sounds included, and nothing of the game is given out with Triforge or its mods. Keep the benchmark for your own measures, and take it out (<strong>Take it out of the mod</strong>) before you make
+the package for the catalogue (see <a href="../mod/publishing-a-mod.html">Publishing a mod</a>). The build reminds you
 when one was made with another version of the mod. Players find it in their Benchmark list, under the mod's name.
 A benchmark plays with the version of Triforge it was made with and the newer ones; an older one says to update Triforge first.</p>
 <h2 id="5-update-it-with-the-mod">5. Update it with the mod<a class="anchor" href="#5-update-it-with-the-mod" aria-label="Link to this section" title="Link to this section">#</a></h2>
@@ -88,11 +90,11 @@ A benchmark plays with the version of Triforge it was made with and the newer on
 <li><strong>Update the replay</strong>: the editor opens with its sections. <strong>Try it</strong>, and look at each one.</li>
 <li>If Link goes where he should, <strong>Save benchmark</strong>: it is played again with this version, and takes the old one's place in the mod.</li>
 <li>If he does not, change the section, or remove it. If too little is left, record a new playthrough, add it, and take the old one out with <strong>Take it out of the mod</strong>.</li>
-<li>Publish. Players get the new one with the mod's update.</li>
+<li>Publish: whoever you give the package to gets the new one.</li>
 </ol>
 <p>With nobody there, the same is done by <code>Triforge --benchmark-editor FILE --TF_BENCHMAKE=</code>.</p>
 <h2 id="what-is-in-the-file">What is in the file<a class="anchor" href="#what-is-in-the-file" aria-label="Link to this section" title="Link to this section">#</a></h2>
-<p>A <code>.tfbench</code> file holds the moments of the game that were recorded and the state of its mods. It holds no ROM. The moments are encrypted, and open only for someone who
+<p>A <code>.tfbench</code> file holds the moments of the game that were recorded, its graphics and sounds in memory included, and the state of its mods. It holds no ROM. The moments are encrypted, and open only for someone who
 has the game.</p>
 <p><strong>Your name is not in it.</strong> The names of the save's files are replaced with "Link" when it is saved. Two things are yours to look at: a text already drawn on the screen when a section begins is a
 picture and stays as it was, and so does what a mod itself keeps of the player.</p>
