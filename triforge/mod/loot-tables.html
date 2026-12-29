@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loot tables · Triforge</title>
+<meta name="description" content="A loot table says what may drop, how often, and from where. It holds the game&#x27;s items, a mod&#x27;s items, creatures, perks, or anything your own code gives.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/loot-tables.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Loot tables · Triforge">
+<meta property="og:description" content="A loot table says what may drop, how often, and from where. It holds the game&#x27;s items, a mod&#x27;s items, creatures, perks, or anything your own code gives.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/loot-tables.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.9</span><span>Modding API 14.32</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/weapons-of-your-own.html">Weapons of your own</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/tiled-and-aseprite.html">Tiled and Aseprite</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/joined-rooms.html">Joined rooms</a></li><li><a href="../mod/random-floors.html">Random floors</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/loot-tables.html" aria-current="page">Loot tables</a></li><li><a href="../mod/quests.html">Quests</a></li><li><a href="../mod/companions.html">Companions</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/other-players.html">Other players on this computer</a></li><li><a href="../mod/mods-working-together.html">Mods working together</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Enemies and fights</h2><ul><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/enemy-traits.html">Enemy traits</a></li><li><a href="../mod/elements-and-effects.html">Elements and effects</a></li><li><a href="../mod/waves-and-room-types.html">Waves and room types</a></li><li><a href="../mod/fight-scores.html">Fight scores</a></li><li><a href="../mod/fight-screens.html">Fight screens</a></li><li><a href="../mod/perks.html">Perks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Loot tables</li></ol></nav><article><h1>Loot tables</h1>
+<p>A loot table says what may drop, how often, and from where. It holds the game's items, a mod's items, creatures, perks, or anything your own code gives.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> loot = context.<span class="f">AddLootTable</span>(<span class="s">"soldiers"</span>);
+loot.Nothing = <span class="n">5</span>;                                          <span class="c">// the weight of getting nothing</span>
+loot.<span class="f">Add</span>(<a class="t" href="../api/SpriteId.html">SpriteId</a>.Heart, <span class="n">3</span>);
+loot.<span class="f">Add</span>(<a class="t" href="../api/LootThing.html">LootThing</a>.<span class="f">Item</span>(<a class="t" href="../api/ReceiptId.html">ReceiptId</a>.Boomerang), <span class="n">0.2</span>).Rarity = <a class="t" href="../api/LootRarity.html">LootRarity</a>.Rare;
+loot.<span class="f">On</span>(<a class="t" href="../api/LootSource.html">LootSource</a>.Enemy, roll =&gt; roll.Sprite.Name.<span class="f">Contains</span>(<span class="s">"Soldier"</span>));</code></pre></div>
+<p>Weights are shares: 3 comes three times as often as 1. <code>On</code> ties the table to a source, <code>replaces: true</code> takes the place of what the game would drop there. You can also roll yourself: <code>Drop(x, y)</code>
+puts it on the ground, <code>Give()</code> hands it to Link, and <code>Roll()</code> only tells you what it would be.</p>
+<h2 id="fine-tuning">Fine tuning<a class="anchor" href="#fine-tuning" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">Entry</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>Min</code>, <code>Max</code>, <code>CountFor</code></td><td>How many</td></tr><tr><td><code>Always</code>, <code>Chance</code></td><td>It always comes, or has a chance of its own</td></tr><tr><td><code>When</code>, <code>WeightFor</code></td><td>Only at times, or a weight that changes</td></tr><tr><td><code>Grows</code></td><td>It gets likelier each time it does not come</td></tr><tr><td><code>Rarity</code></td><td>Its color, light and sounds: a ready one or your own <a class="codelink" href="../api/LootRarity.html"><code>LootRarity</code></a></td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Table</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>Rolls</code>, <code>Distinct</code></td><td>How many things come at once, and whether all differ</td></tr><tr><td><code>Luck</code></td><td>Your own rule for luck. <a class="codelink" href="../api/LootRegistry.html#Luck"><code>Game.Loot.Luck</code></a> is the number perks can raise</td></tr><tr><td><code>Stays</code>, <code>ShowsName</code>, <code>Draw</code>, <code>CanTake</code></td><td>How it lies on the ground</td></tr><tr><td><code>Rolled</code>, <code>Taken</code></td><td>Your code. <code>Rolled</code> can still change what comes</td></tr></tbody></table></div>
+<p>A table can hold another table: <code>loot.Add(otherTable, 1)</code>. Things of your own are <a class="codelink" href="../api/LootThing.html#Own"><code>LootThing.Own(name, picture, got =&gt; ...)</code></a>.</p>
+<p>Another mod's table is <a class="codelink" href="../api/LootRegistry.html#Find"><code>Game.Loot.Find("OtherMod.soldiers")</code></a>. You can add to it or change its entries.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/items-and-the-game-file.html" rel="prev"><span>Previous</span><strong>Items and the game file</strong></a><a class="next" href="../mod/quests.html" rel="next"><span>Next</span><strong>Quests</strong></a></nav></main>
+<div></div>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.9, modding API 14.32. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

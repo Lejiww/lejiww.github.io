@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fight scores · Triforge</title>
+<meta name="description" content="A mod can grade a fight. The game counts what Link does, your rules turn the counts into points, and the points give a grade. The best score of each fight is kept in the player&#x27;s game file.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/fight-scores.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Fight scores · Triforge">
+<meta property="og:description" content="A mod can grade a fight. The game counts what Link does, your rules turn the counts into points, and the points give a grade. The best score of each fight is kept in the player&#x27;s game file.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/fight-scores.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.9</span><span>Modding API 14.32</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/weapons-of-your-own.html">Weapons of your own</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/tiled-and-aseprite.html">Tiled and Aseprite</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/joined-rooms.html">Joined rooms</a></li><li><a href="../mod/random-floors.html">Random floors</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/loot-tables.html">Loot tables</a></li><li><a href="../mod/quests.html">Quests</a></li><li><a href="../mod/companions.html">Companions</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/other-players.html">Other players on this computer</a></li><li><a href="../mod/mods-working-together.html">Mods working together</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Enemies and fights</h2><ul><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/enemy-traits.html">Enemy traits</a></li><li><a href="../mod/elements-and-effects.html">Elements and effects</a></li><li><a href="../mod/waves-and-room-types.html">Waves and room types</a></li><li><a href="../mod/fight-scores.html" aria-current="page">Fight scores</a></li><li><a href="../mod/fight-screens.html">Fight screens</a></li><li><a href="../mod/perks.html">Perks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Fight scores</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#what-a-fight-is">What a fight is</a></li><li class="l2"><a href="#the-rules">The rules</a></li><li class="l2"><a href="#combos-and-grades">Combos and grades</a></li><li class="l2"><a href="#the-results">The results</a></li><li class="l2"><a href="#in-a-data-file">In a data file</a></li></ul></details><h1>Fight scores</h1>
+<p>A mod can grade a fight. The game counts what Link does, your rules turn the counts into points, and the points give a grade. The best score of each fight is kept in the
+player's game file.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> waves = context.<span class="f">AddWaves</span>(<span class="s">"pit"</span>);
+waves.<span class="f">Add</span>().<span class="f">With</span>(<a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Octorok], <span class="n">4</span>);
+
+<span class="k">var</span> arena = context.<span class="f">AddScoring</span>(<span class="s">"arena"</span>);
+arena.Rules.<span class="f">Add</span>(<a class="t" href="../api/ScoreRule.html">ScoreRule</a>.<span class="f">Time</span>(par: <span class="n">60</span>));
+arena.Rules.<span class="f">Add</span>(<a class="t" href="../api/ScoreRule.html">ScoreRule</a>.<span class="f">Hits</span>());
+arena.Rules.<span class="f">Add</span>(<a class="t" href="../api/ScoreRule.html">ScoreRule</a>.<span class="f">Combo</span>(<span class="n">8</span>));
+arena.Finished = card =&gt; <a class="t" href="../api/Game.html">Game</a>.Link.Rupees += card.Points / <span class="n">100</span>;
+
+waves.Scoring = arena;   <span class="c">// counted from the first wave to the last one beaten</span></code></pre></div>
+<p>With no rule of your own, the usual ones count: time, hits taken, accuracy, combo and weapons used.</p>
+<h2 id="what-a-fight-is">What a fight is<a class="anchor" href="#what-a-fight-is" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">Give it to</th><th scope="col">Counted from</th><th scope="col">To</th></tr></thead><tbody><tr><td>Waves: <a class="codelink" href="../api/WaveSet.html#Scoring"><code>WaveSet.Scoring</code></a></td><td>Their start</td><td>The last one beaten</td></tr><tr><td>A room with types: <a class="codelink" href="../api/Room.html#Scoring"><code>Room.Scoring</code></a></td><td>The room's start</td><td>The room won</td></tr><tr><td>Anything else: <code>arena.Start("boss 3")</code></td><td>Then</td><td><a class="codelink" href="../api/ScoreRun.html#Finish"><code>ScoreRun.Finish()</code></a>, or <code>Stop()</code> to give it up</td></tr></tbody></table></div>
+<p>The name given to <code>Start</code> says which fight it is, so that each has its own best score. A fight goes on from room to room, and is kept in save states. It stops, with no
+results, when Link dies. While <a class="codelink" href="../api/ScoreRun.html#Paused"><code>ScoreRun.Paused</code></a> is true, nothing is counted.</p>
+<h2 id="the-rules">The rules<a class="anchor" href="#the-rules" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">Rule</th><th scope="col">Points for</th><th scope="col">Most</th></tr></thead><tbody><tr><td><code>Time(par, last)</code></td><td>All up to <code>par</code> seconds, then fewer, none from <code>last</code> on</td><td>2000</td></tr><tr><td><code>Hits(points, each)</code></td><td>Not being hurt; each time takes <code>each</code> away</td><td>2000</td></tr><tr><td><code>Damage(points, eachHeart)</code></td><td>Not losing hearts</td><td>2000</td></tr><tr><td><code>Accuracy()</code></td><td>The share of the attacks that reached an enemy</td><td>1500</td></tr><tr><td><code>Combo(blows)</code></td><td>The longest combo</td><td>1500</td></tr><tr><td><code>Blocks(count)</code></td><td>Shots stopped by the shield</td><td>500</td></tr><tr><td><code>Variety(weapons)</code></td><td>Different weapons used</td><td>1000</td></tr><tr><td><code>Beaten(count)</code></td><td>Enemies beaten</td><td>1000</td></tr><tr><td><code>Count(name, counted, count)</code></td><td>Something your mod counts</td><td>500</td></tr></tbody></table></div>
+<p>Your own rule takes the counts and gives points:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> arena = <a class="t" href="../api/Game.html">Game</a>.Scorings.<span class="f">Find</span>(<span class="s">"MyMod.arena"</span>);
+arena.Rules.<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/ScoreRule.html">ScoreRule</a>(<span class="s">"Never healed"</span>, <span class="n">500</span>, t =&gt; t.Healed == <span class="n">0</span> ? <span class="n">500</span> : <span class="n">0</span>, t =&gt; t.Healed == <span class="n">0</span> ? <span class="s">"yes"</span> : <span class="s">"no"</span>));</code></pre></div>
+<p>The last part is what the results show beside its name.</p>
+<p>To count something of your own, add to the tally of the fight that is going on:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> arena = <a class="t" href="../api/Game.html">Game</a>.Scorings.<span class="f">Find</span>(<span class="s">"MyMod.arena"</span>);
+arena.Running?.Tally.<span class="f">Add</span>(<span class="s">"secrets"</span>);
+arena.Rules.<span class="f">Add</span>(<a class="t" href="../api/ScoreRule.html">ScoreRule</a>.<span class="f">Count</span>(<span class="s">"Secrets"</span>, <span class="s">"secrets"</span>, count: <span class="n">3</span>));</code></pre></div>
+<h2 id="combos-and-grades">Combos and grades<a class="anchor" href="#combos-and-grades" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Each blow that lands makes the combo one longer. It ends when no blow lands for <code>ComboTime</code> frames (150), or when Link is hurt, unless <code>HurtEndsCombo</code> is false.</p>
+<p>The grades are S from 90% of the points, A from 75%, B from 60%, C from 40%, and D. Change them as you like:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> arena = <a class="t" href="../api/Game.html">Game</a>.Scorings.<span class="f">Find</span>(<span class="s">"MyMod.arena"</span>);
+arena.Grades.<span class="f">Clear</span>();
+arena.Grades.<span class="f">Add</span>(<span class="k">new</span>(<span class="s">"Gold"</span>, <span class="n">0.8</span>));
+arena.Grades.<span class="f">Add</span>(<span class="k">new</span>(<span class="s">"Silver"</span>, <span class="n">0</span>));</code></pre></div>
+<h2 id="the-results">The results<a class="anchor" href="#the-results" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>For a ready page that shows them, set <code>ResultsAfter</code>: see <a href="../mod/fight-screens.html">Fight screens</a>.</p>
+<p><code>Finished</code> is called with a <a class="codelink" href="../api/ScoreCard.html"><code>ScoreCard</code></a>, and <a class="codelink" href="../api/EventHub.WorldEvents.html#FightScored"><code>Game.Events.World.FightScored</code></a> tells every mod. The card has a line for each rule (<code>Name</code>, <code>Shows</code>, <code>Points</code>, <code>Most</code>), the
+total, the <code>Grade</code>, the whole <code>Tally</code>, and <code>IsBest</code>. Your mod can also show it its own way.</p>
+<p>While a fight goes on, <code>arena.Running.Tally</code> has the counts so far, such as <code>Combo</code>, <code>HitsTaken</code> and <code>TimeText</code>. <code>arena.Running.Card</code> is what it would be worth now.
+<code>arena.Best("boss 3")</code> is the best score in the game file played, or null.</p>
+<h2 id="in-a-data-file">In a data file<a class="anchor" href="#in-a-data-file" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="json"><span class="code__lang">JSON</span><pre tabindex="0"><code>{
+  <span class="p">"scorings"</span>: {
+    <span class="p">"gate"</span>: {
+      <span class="p">"grades"</span>: { <span class="p">"Gold"</span>: <span class="n">80</span>, <span class="p">"Silver"</span>: <span class="n">0</span> },
+      <span class="p">"comboTime"</span>: <span class="n">90</span>,
+      <span class="p">"rules"</span>: [ { <span class="p">"time"</span>: <span class="n">45</span>, <span class="p">"last"</span>: <span class="n">120</span>, <span class="p">"points"</span>: <span class="n">1000</span> }, { <span class="p">"hits"</span>: <span class="n">500</span>, <span class="p">"name"</span>: <span class="s">"Untouched"</span> }, <span class="s">"accuracy"</span>, { <span class="p">"combo"</span>: <span class="n">6</span> } ]
+    }
+  },
+  <span class="p">"waves"</span>: { <span class="p">"siege"</span>: { <span class="p">"scoring"</span>: <span class="s">"gate"</span>, <span class="p">"list"</span>: [ { <span class="p">"enemies"</span>: [ { <span class="p">"type"</span>: <span class="s">"GreenSwordSoldier"</span>, <span class="p">"count"</span>: <span class="n">3</span> } ] } ] } }
+}</code></pre></div>
+<p>The rules are <code>time</code>, <code>hits</code>, <code>damage</code>, <code>accuracy</code>, <code>combo</code>, <code>blocks</code>, <code>variety</code> and <code>beaten</code>. A room in <code>"rooms"</code> takes <code>"scoring"</code> too.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/waves-and-room-types.html" rel="prev"><span>Previous</span><strong>Waves and room types</strong></a><a class="next" href="../mod/fight-screens.html" rel="next"><span>Next</span><strong>Fight screens</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#what-a-fight-is">What a fight is</a></li><li class="l2"><a href="#the-rules">The rules</a></li><li class="l2"><a href="#combos-and-grades">Combos and grades</a></li><li class="l2"><a href="#the-results">The results</a></li><li class="l2"><a href="#in-a-data-file">In a data file</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.9, modding API 14.32. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

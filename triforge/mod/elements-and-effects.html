@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elements and effects · Triforge</title>
+<meta name="description" content="An effect is something that is on a creature, or on Link, for a while: burning, frozen, slowed, shocked, poisoned. An element is what weapons and effects are made of, so that a creature can be strong or weak against all of it at once. You use the ready ones, change them, or make your own in code or ">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/elements-and-effects.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Elements and effects · Triforge">
+<meta property="og:description" content="An effect is something that is on a creature, or on Link, for a while: burning, frozen, slowed, shocked, poisoned. An element is what weapons and effects are made of, so that a creature can be strong or weak against all of it at once. You use the ready ones, change them, or make your own in code or ">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/elements-and-effects.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.9</span><span>Modding API 14.32</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/weapons-of-your-own.html">Weapons of your own</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/tiled-and-aseprite.html">Tiled and Aseprite</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/joined-rooms.html">Joined rooms</a></li><li><a href="../mod/random-floors.html">Random floors</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/loot-tables.html">Loot tables</a></li><li><a href="../mod/quests.html">Quests</a></li><li><a href="../mod/companions.html">Companions</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/other-players.html">Other players on this computer</a></li><li><a href="../mod/mods-working-together.html">Mods working together</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Enemies and fights</h2><ul><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/enemy-traits.html">Enemy traits</a></li><li><a href="../mod/elements-and-effects.html" aria-current="page">Elements and effects</a></li><li><a href="../mod/waves-and-room-types.html">Waves and room types</a></li><li><a href="../mod/fight-scores.html">Fight scores</a></li><li><a href="../mod/fight-screens.html">Fight screens</a></li><li><a href="../mod/perks.html">Perks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Elements and effects</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-ready-ones">The ready ones</a></li><li class="l2"><a href="#who-gives-them">Who gives them</a></li><li class="l2"><a href="#strong-and-weak">Strong and weak</a></li><li class="l2"><a href="#an-effect-of-your-own">An effect of your own</a></li><li class="l2"><a href="#in-a-file">In a file</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Elements and effects</h1>
+<p>An effect is something that is on a creature, or on Link, for a while: burning, frozen, slowed, shocked, poisoned. An element is what weapons and
+effects are made of, so that a creature can be strong or weak against all of it at once. You use the ready ones, change them, or make your own in code
+or in a file. Nothing in the game gives an effect by itself: a mod does.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Actors.Enemies.<span class="f">First</span>().Statuses.<span class="f">Give</span>(<a class="t" href="../api/Game.html">Game</a>.Statuses.Burning);
+<a class="t" href="../api/Game.html">Game</a>.Link.Statuses.<span class="f">Give</span>(<a class="t" href="../api/Game.html">Game</a>.Statuses.Slowed, <span class="n">120</span>);      <span class="c">// for two seconds</span></code></pre></div>
+<h2 id="the-ready-ones">The ready ones<a class="anchor" href="#the-ready-ones" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>In <a href="../api/StatusRegistry.html">Game.Statuses</a>. They are made like any mod's, so you may change them too.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Effect</th><th scope="col">Element</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>Burning</code></td><td>fire</td><td>3 seconds. Takes 1 health every three quarters of a second; a quarter of a heart from Link.</td></tr><tr><td><code>Frozen</code></td><td>ice</td><td>3 seconds, Link a little over one. Held in place, and harmless. The hammer shatters the ice for three times the harm.</td></tr><tr><td><code>Slowed</code></td><td>ice</td><td>4 seconds at half the speed.</td></tr><tr><td><code>Shocked</code></td><td>lightning</td><td>3 seconds. Stiff for a moment every second, and every other hurt takes half as much again.</td></tr><tr><td><code>Poisoned</code></td><td>poison</td><td>8 seconds. Takes 1 health now and then, and counts up to four times over. It leaves the last bit of health.</td></tr></tbody></table></div>
+<p>Fire thaws what is frozen or slowed, and ice puts out what burns. Who was frozen or shocked cannot be so again for a moment (<code>Rest</code>), so nobody is held
+for good. Bosses are hurt and slowed, but not held, unless you set <code>HoldsBosses</code>.</p>
+<h2 id="who-gives-them">Who gives them<a class="anchor" href="#who-gives-them" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><strong>You, at any time:</strong> <code>creature.Statuses</code> (<a href="../api/StatusSet.html">StatusSet</a>): <code>Give</code>, <code>Remove</code>, <code>Clear</code>, <code>Has</code>. A <a class="codelink" href="../api/Creature.html"><code>Creature</code></a> is any sprite, or Link.</li>
+<li><strong>Link's weapons:</strong></li>
+</ul>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Statuses.<span class="f">OnWeapon</span>(<a class="t" href="../api/Weapon.html">Weapon</a>.FireRod, <a class="t" href="../api/Game.html">Game</a>.Statuses.Burning, damage: <span class="n">2</span>);
+<a class="t" href="../api/Game.html">Game</a>.Statuses.<span class="f">OnSword</span>(<a class="t" href="../api/Game.html">Game</a>.Statuses.Poisoned, <span class="n">240</span>);</code></pre></div>
+<p><code>damage</code> is what the blow itself takes. Give one for the rods, the medallions and the powder: by themselves they may burn a creature up or freeze it for
+good, and then there is nobody left to have the effect. <code>OnHammer</code> and <code>OnThrown</code> are for the hammer and what Link throws.</p>
+<ul>
+<li><strong>A trait:</strong> what its creature touches or shoots gets the effect, Link or one it has a <a href="../mod/enemies-that-think.html">feud</a> with. Of the
+<a href="../mod/enemy-traits.html">ready traits</a>, <code>Fire</code> sets Link on fire and <code>Ice</code> slows him.</li>
+</ul>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Traits.Magic.<span class="f">Inflict</span>(<a class="t" href="../api/Game.html">Game</a>.Statuses.Shocked, chance: <span class="n">0.25</span>);   <span class="c">// one time in four</span></code></pre></div>
+<h2 id="strong-and-weak">Strong and weak<a class="anchor" href="#strong-and-weak" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A trait says how much an element or a single effect does to its creature. 0 is nothing at all, 2 twice as much:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Traits.Flying.<span class="f">Against</span>(<a class="t" href="../api/Game.html">Game</a>.Elements.Lightning, <span class="n">2</span>);
+<a class="t" href="../api/Game.html">Game</a>.Traits.Elite.<span class="f">Against</span>(<a class="t" href="../api/Game.html">Game</a>.Statuses.Frozen, <span class="n">0.5</span>);</code></pre></div>
+<p>For a weapon of that element it counts for the blow; for an effect, for how long it lasts and how much it hurts. Several traits multiply.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Element</th><th scope="col">Its weapons</th><th scope="col">Its effects</th></tr></thead><tbody><tr><td><code>Fire</code></td><td>fire rod, Bombos</td><td><code>Burning</code></td></tr><tr><td><code>Ice</code></td><td>ice rod, Ether</td><td><code>Frozen</code>, <code>Slowed</code></td></tr><tr><td><code>Lightning</code></td><td></td><td><code>Shocked</code></td></tr><tr><td><code>Poison</code></td><td></td><td><code>Poisoned</code></td></tr><tr><td><code>Magic</code></td><td>magic powder</td><td></td></tr></tbody></table></div>
+<p><a class="codelink" href="../api/Element.html#Weapons"><code>Game.Elements.Lightning.Weapons.Add(Weapon.Ether)</code></a> puts a weapon in one, and <a class="codelink" href="../api/ModContext.html#AddElement"><code>context.AddElement("wind")</code></a> makes one of your own.</p>
+<h2 id="an-effect-of-your-own">An effect of your own<a class="anchor" href="#an-effect-of-your-own" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> rooted = context.<span class="f">AddStatus</span>(<span class="s">"rooted"</span>);
+(rooted.Name, rooted.Duration, rooted.Holds) = (<span class="s">"Rooted"</span>, <span class="n">90</span>, <span class="k">true</span>);
+(rooted.Every, rooted.Damage, rooted.DamageOnLink) = (<span class="n">30</span>, <span class="n">1</span>, <span class="n">1</span>);
+rooted.Color = <a class="t" href="../api/Trait.html">Trait</a>.<span class="f">Tint</span>(<span class="n">0xff40a060</span>, <span class="n">0.8</span>);                       <span class="c">// 0xAABBGGRR</span>
+rooted.PutsOut.<span class="f">Add</span>(<a class="t" href="../api/Game.html">Game</a>.Statuses.Slowed);
+rooted.Ended = (who, status) =&gt; context.<span class="f">Log</span>(<span class="s">$"{who.Name} is free"</span>);</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Part</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>Duration</code>, <code>DurationOnLink</code></td><td>How many frames it lasts, 60 a second.</td></tr><tr><td><code>Rest</code></td><td>Frames after it in which it cannot come back.</td></tr><tr><td><code>MaxStacks</code></td><td>How many times over it can be had; each hurts once more.</td></tr><tr><td><code>Every</code>, <code>Damage</code>, <code>DamageOnLink</code>, <code>Kills</code></td><td>How often it hurts, how much (Link's in eighths of a heart), and whether it can kill.</td></tr><tr><td><code>Speed</code>, <code>Harm</code></td><td>How many times as fast one goes, and how many times as much any other hurt takes.</td></tr><tr><td><code>Holds</code>, <code>HoldEvery</code>, <code>HoldFrames</code>, <code>HoldsBosses</code></td><td>One can do nothing: all the time, or for some frames of every so many.</td></tr><tr><td><a class="codelink" href="../api/Element.html"><code>Element</code></a></td><td>What it is made of.</td></tr><tr><td><code>PutsOut</code></td><td>Other effects it ends.</td></tr><tr><td><code>Color</code></td><td>A change of each color; <a class="codelink" href="../api/Trait.html#Tint"><code>Trait.Tint</code></a> makes one.</td></tr><tr><td><code>Started</code>, <code>Updated</code>, <code>Ended</code></td><td>Your code as it comes, each frame, and as it goes.</td></tr><tr><td><code>Damaging</code></td><td>Who has it is about to be hurt by something else: change how much, or cancel.</td></tr></tbody></table></div>
+<p>Each one that is on somebody is a <a href="../api/Status.html">Status</a>: <code>Left</code>, <code>Time</code>, <code>Stacks</code>, and <code>From</code>, who gave it.</p>
+<p>A say in every effect that is about to come, here for a ring against the cold:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Statuses.Giving.<span class="f">Subscribe</span>(e =&gt; e.Cancel |= e.Who == <a class="t" href="../api/Game.html">Game</a>.Link &amp;&amp; e.Effect == <a class="t" href="../api/Game.html">Game</a>.Statuses.Frozen);</code></pre></div>
+<p>And in what they take: <a class="codelink" href="../api/DamageArgs.html#Status"><code>DamageArgs.Status</code></a> is the effect that hurts, null for anything else.</p>
+<h2 id="in-a-file">In a file<a class="anchor" href="#in-a-file" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The same with no code, in a <a href="../mod/data-files.html">data file</a>:</p>
+<div class="code" data-lang="json"><span class="code__lang">JSON</span><pre tabindex="0"><code>{
+  <span class="p">"statuses"</span>: {
+    <span class="p">"rooted"</span>: { <span class="p">"name"</span>: <span class="s">"Rooted"</span>, <span class="p">"element"</span>: <span class="s">"poison"</span>, <span class="p">"duration"</span>: <span class="n">90</span>, <span class="p">"holds"</span>: <span class="k">true</span>, <span class="p">"every"</span>: <span class="n">30</span>, <span class="p">"damage"</span>: <span class="n">1</span>, <span class="p">"tint"</span>: <span class="s">"#60A040"</span>, <span class="p">"putsOut"</span>: [<span class="s">"burning"</span>] },
+    <span class="p">"weak"</span>: { <span class="p">"name"</span>: <span class="s">"Weak"</span>, <span class="p">"duration"</span>: <span class="n">400</span>, <span class="p">"speed"</span>: <span class="n">0.8</span>, <span class="p">"harm"</span>: <span class="n">2</span>, <span class="p">"tint"</span>: <span class="s">"#A060C0"</span> }
+  },
+  <span class="p">"traits"</span>: {
+    <span class="p">"thorny"</span>: { <span class="p">"name"</span>: <span class="s">"Thorny"</span>, <span class="p">"inflicts"</span>: { <span class="p">"rooted"</span>: <span class="n">60</span>, <span class="p">"poisoned"</span>: <span class="k">null</span> }, <span class="p">"against"</span>: { <span class="p">"fire"</span>: <span class="n">2</span>, <span class="p">"poison"</span>: <span class="n">0</span>, <span class="p">"frozen"</span>: <span class="n">0.5</span> } }
+  }
+}</code></pre></div>
+<p><code>inflicts</code> gives how many frames each lasts, <code>null</code> for its own time. <code>against</code> takes weapons, elements and effects.</p>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>Effects are kept in save states by their ids, so never change an id once the mod is out.</li>
+<li>Link is only held once he stands on the ground: a jump off a ledge or a sword stroke is finished first, and the time starts then.</li>
+<li>Who is held can still be hurt.</li>
+<li>An effect's hurt is no blow: Link does not blink or get pushed back.</li>
+<li>With a Link of your own whose picture has true colors, <code>Color</code> does not change him.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/enemy-traits.html" rel="prev"><span>Previous</span><strong>Enemy traits</strong></a><a class="next" href="../mod/waves-and-room-types.html" rel="next"><span>Next</span><strong>Waves and room types</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#the-ready-ones">The ready ones</a></li><li class="l2"><a href="#who-gives-them">Who gives them</a></li><li class="l2"><a href="#strong-and-weak">Strong and weak</a></li><li class="l2"><a href="#an-effect-of-your-own">An effect of your own</a></li><li class="l2"><a href="#in-a-file">In a file</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.9, modding API 14.32. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

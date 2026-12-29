@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fight screens · Triforge</title>
+<meta name="description" content="What a fight shows: health bars, damage numbers, a wave counter, a results page and a shop page. A mod takes the ones it wants. The bars, numbers and counter only draw: the fight goes on the same with or without them.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/fight-screens.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Fight screens · Triforge">
+<meta property="og:description" content="What a fight shows: health bars, damage numbers, a wave counter, a results page and a shop page. A mod takes the ones it wants. The bars, numbers and counter only draw: the fight goes on the same with or without them.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/fight-screens.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.9</span><span>Modding API 14.32</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/weapons-of-your-own.html">Weapons of your own</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/tiled-and-aseprite.html">Tiled and Aseprite</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/joined-rooms.html">Joined rooms</a></li><li><a href="../mod/random-floors.html">Random floors</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/loot-tables.html">Loot tables</a></li><li><a href="../mod/quests.html">Quests</a></li><li><a href="../mod/companions.html">Companions</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/other-players.html">Other players on this computer</a></li><li><a href="../mod/mods-working-together.html">Mods working together</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Enemies and fights</h2><ul><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/enemy-traits.html">Enemy traits</a></li><li><a href="../mod/elements-and-effects.html">Elements and effects</a></li><li><a href="../mod/waves-and-room-types.html">Waves and room types</a></li><li><a href="../mod/fight-scores.html">Fight scores</a></li><li><a href="../mod/fight-screens.html" aria-current="page">Fight screens</a></li><li><a href="../mod/perks.html">Perks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Fight screens</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#health-bars">Health bars</a></li><li class="l2"><a href="#damage-numbers">Damage numbers</a></li><li class="l2"><a href="#wave-counter">Wave counter</a></li><li class="l2"><a href="#results">Results</a></li><li class="l2"><a href="#a-page-for-a-shop">A page for a shop</a></li></ul></details><h1>Fight screens</h1>
+<p>What a fight shows: health bars, damage numbers, a wave counter, a results page and a shop page. A mod takes the ones it wants. The bars, numbers and counter only draw: the
+fight goes on the same with or without them.</p>
+<h2 id="health-bars">Health bars<a class="anchor" href="#health-bars" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> bars = context.<span class="f">AddHealthBars</span>(<span class="s">"enemies"</span>);
+bars.Show = <a class="t" href="../api/BarsFor.html">BarsFor</a>.All;
+bars.Parts.<span class="f">Add</span>(<a class="t" href="../api/BarPart.html">BarPart</a>.<span class="f">Name</span>());
+bars.Parts.<span class="f">Add</span>(<a class="t" href="../api/BarPart.html">BarPart</a>.<span class="f">Crown</span>());
+bars.Parts.<span class="f">Add</span>(<a class="t" href="../api/BarPart.html">BarPart</a>.<span class="f">Elements</span>());
+bars.Parts.<span class="f">Add</span>(<a class="t" href="../api/BarPart.html">BarPart</a>.<span class="f">Effects</span>());</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th scope="col"><code>Show</code></th><th scope="col">Who has a bar</th></tr></thead><tbody><tr><td><code>All</code></td><td>Every enemy</td></tr><tr><td><code>Bosses</code></td><td>Only bosses</td></tr><tr><td><code>Attacked</code></td><td>The one Link attacked last, for <code>AttackedFor</code> frames</td></tr><tr><td><code>Custom</code></td><td>Those your own rule picks: <code>Which</code></td></tr><tr><td><code>None</code></td><td>Nobody (the default)</td></tr></tbody></table></div>
+<p><code>Which</code> also narrows down the other choices. <code>OnlyHurt</code> leaves out those with all their health.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col"><code>Place</code></th><th scope="col">Where</th></tr></thead><tbody><tr><td><code>OverEnemy</code></td><td>Over each enemy's head</td></tr><tr><td><code>Left</code>, <code>Right</code>, <code>Top</code>, <code>Bottom</code></td><td>A list on the screen, at most <code>Most</code> long. The player can move it with Move the HUD.</td></tr></tbody></table></div>
+<p>What stands beside the health is up to you. Nothing is shown until you add it:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Part</th><th scope="col">Shows</th></tr></thead><tbody><tr><td><a class="codelink" href="../api/BarPart.html#Name"><code>BarPart.Name()</code></a></td><td>Its name, with its traits</td></tr><tr><td><a class="codelink" href="../api/BarPart.html#Health"><code>BarPart.Health()</code></a></td><td>The health in numbers</td></tr><tr><td><a class="codelink" href="../api/BarPart.html#Elements"><code>BarPart.Elements()</code></a></td><td>The symbols of its elements</td></tr><tr><td><a class="codelink" href="../api/BarPart.html#Effects"><code>BarPart.Effects()</code></a></td><td>What it suffers from or is helped by, with the time left</td></tr><tr><td><a class="codelink" href="../api/BarPart.html#Crown"><code>BarPart.Crown()</code></a></td><td>A crown on the elite</td></tr><tr><td><a class="codelink" href="../api/BarPart.html#Banner"><code>BarPart.Banner(...)</code></a></td><td>A banner in its team's color</td></tr><tr><td><a class="codelink" href="../api/BarPart.html#TraitIcons"><code>BarPart.TraitIcons()</code></a></td><td>The pictures of its traits (<a class="codelink" href="../api/Trait.html#Icon"><code>Trait.Icon</code></a>)</td></tr></tbody></table></div>
+<p>A part of your own gives a picture, a text, or several. <a class="codelink" href="../api/FightIcons.html"><code>FightIcons</code></a> has small pictures to use:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> bars = context.<span class="f">AddHealthBars</span>(<span class="s">"marks"</span>);
+bars.Show = <a class="t" href="../api/BarsFor.html">BarsFor</a>.All;
+bars.Parts.<span class="f">Add</span>(<a class="t" href="../api/BarPart.html">BarPart</a>.<span class="f">Banner</span>(s =&gt; s.Traits.<span class="f">Has</span>(<a class="t" href="../api/Game.html">Game</a>.Traits.Fire) ? <span class="n">0xff2040e0</span> : <span class="k">null</span>));
+bars.Parts.<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/BarPart.html">BarPart</a>(<span class="s">"danger"</span>, <a class="t" href="../api/BarSide.html">BarSide</a>.After, s =&gt; s.MaxHealth &gt;= <span class="n">20</span> ? <span class="k">new</span> <a class="t" href="../api/BarMark.html">BarMark</a>(<a class="t" href="../api/FightIcons.html">FightIcons</a>.Skull) : <span class="k">null</span>));</code></pre></div>
+<p>A big bar for a boss at the bottom, all its bodies in one:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> boss = context.<span class="f">AddHealthBars</span>(<span class="s">"boss"</span>);
+boss.Show = <a class="t" href="../api/BarsFor.html">BarsFor</a>.Bosses;
+boss.Place = <a class="t" href="../api/BarsPlace.html">BarsPlace</a>.Bottom;
+boss.Together = <span class="k">true</span>;
+boss.Parts.<span class="f">Add</span>(<a class="t" href="../api/BarPart.html">BarPart</a>.<span class="f">Name</span>());</code></pre></div>
+<p><code>Width</code>, <code>Height</code>, <code>Size</code>, <code>Lift</code> and the colors change how a bar looks, and <code>Draw</code> draws it your way. <code>bars.AddOptions()</code> lets the player choose for whom and where, in the
+options. <a class="codelink" href="../api/Sprite.html#MaxHealth"><code>Sprite.MaxHealth</code></a> is the most health a sprite has had, for bars you make yourself.</p>
+<h2 id="damage-numbers">Damage numbers<a class="anchor" href="#damage-numbers" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> numbers = context.<span class="f">AddDamageNumbers</span>();
+numbers.Show = <a class="t" href="../api/BarsFor.html">BarsFor</a>.All;   <span class="c">// the same choices as the bars</span>
+numbers.OnLink = <span class="k">true</span>;        <span class="c">// the hearts Link loses</span>
+numbers.Healing = <span class="k">true</span>;       <span class="c">// and gets back</span></code></pre></div>
+<p><code>Text</code> and <code>Color</code> change what is written for a blow.</p>
+<h2 id="wave-counter">Wave counter<a class="anchor" href="#wave-counter" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> counter = context.<span class="f">AddWaveCounter</span>(<span class="s">"wave"</span>);
+counter.Announces = <span class="k">true</span>;     <span class="c">// each new wave in big letters</span></code></pre></div>
+<p>It shows while <a href="../mod/waves-and-room-types.html">waves</a> run: which one it is, and how many enemies are left. <code>Title</code>, <code>Line</code> and <code>Announcement</code> change the words.</p>
+<h2 id="results">Results<a class="anchor" href="#results" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>For a fight with <a href="../mod/fight-scores.html">scores</a>, the page comes by itself once the fight is over:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> arena = context.<span class="f">AddScoring</span>(<span class="s">"floors"</span>);
+arena.ResultsAfter = <span class="n">60</span>;      <span class="c">// frames after the end</span>
+arena.Results = page =&gt;
+{
+    page.Title = <span class="s">"Floor cleared"</span>;
+    page.More.<span class="f">Add</span>((<span class="s">"Rupees"</span>, <a class="t" href="../api/Game.html">Game</a>.Link.Rupees.<span class="f">ToString</span>()));
+    page.Buttons.<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/ResultsButton.html">ResultsButton</a>(<span class="s">"Next floor"</span>, () =&gt; <a class="t" href="../api/Game.html">Game</a>.Log.<span class="f">Write</span>(<span class="s">"MyMod"</span>, <span class="s">"on we go"</span>)));
+    page.Buttons.<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/ResultsButton.html">ResultsButton</a>(<span class="s">"Rest here"</span>));
+};</code></pre></div>
+<p>Or open it when you like: <a class="codelink" href="../api/ModScreens.html#Open"><code>Game.Ui.Screens.Open(new ResultsScreen(card))</code></a>.</p>
+<h2 id="a-page-for-a-shop">A page for a shop<a class="anchor" href="#a-page-for-a-shop" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> page = <span class="k">new</span> <a class="t" href="../api/ShopPage.html">ShopPage</a>(<span class="s">"Between the floors"</span>, <span class="k">new</span> <a class="t" href="../api/ShopOffer.html">ShopOffer</a>[]
+{
+    <span class="k">new</span>(<a class="t" href="../api/ReceiptId.html">ReceiptId</a>.TenBombs, <span class="n">30</span>, <span class="s">"Ten bombs"</span>) { Description = <span class="s">"For walls, and for crowds."</span> },
+    <span class="k">new</span>(<span class="s">"Full hearts"</span>, <span class="n">50</span>, () =&gt; <a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">Heal</span>(<span class="n">160</span>)) { Picture = <a class="t" href="../api/FightIcons.html">FightIcons</a>.Heart, Stock = <span class="n">1</span> },
+});
+page.Greeting = <span class="s">"Rest while you can."</span>;
+<a class="t" href="../api/Game.html">Game</a>.Shops.<span class="f">OpenPage</span>(page);</code></pre></div>
+<p>As many goods as you like. The price is taken at once. Items of the game or of a mod are held up when the page closes, one after the other, and a save state in between loses
+none. Anything else is your own function. <code>Stock</code> is how many there are, <code>CanBuy</code> whether it is for sale now.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/fight-scores.html" rel="prev"><span>Previous</span><strong>Fight scores</strong></a><a class="next" href="../mod/perks.html" rel="next"><span>Next</span><strong>Perks</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#health-bars">Health bars</a></li><li class="l2"><a href="#damage-numbers">Damage numbers</a></li><li class="l2"><a href="#wave-counter">Wave counter</a></li><li class="l2"><a href="#results">Results</a></li><li class="l2"><a href="#a-page-for-a-shop">A page for a shop</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.9, modding API 14.32. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

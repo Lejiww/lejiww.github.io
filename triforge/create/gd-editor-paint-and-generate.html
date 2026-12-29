@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GD Editor: Paint, Build, Generate · Triforge</title>
+<meta name="description" content="Draw a landscape, put up buildings, or have a whole place made for you, in the GD Editor. You choose what you want, a lake or a village, and the editor puts the right tiles, borders included. Everything is drawn from your own copy of the game. These tools are the work of SageAzakaela.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/create/gd-editor-paint-and-generate.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="GD Editor: Paint, Build, Generate · Triforge">
+<meta property="og:description" content="Draw a landscape, put up buildings, or have a whole place made for you, in the GD Editor. You choose what you want, a lake or a village, and the editor puts the right tiles, borders included. Everything is drawn from your own copy of the game. These tools are the work of SageAzakaela.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/create/gd-editor-paint-and-generate.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html" aria-current="true">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.9</span><span>Modding API 14.32</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../create/index.html">GD Editor</a></li></ul><h2>The GD Editor</h2><ul><li><a href="../create/gd-editor-maps.html">GD Editor: Maps</a></li><li><a href="../create/gd-editor-paint-and-generate.html" aria-current="page">GD Editor: Paint, Build, Generate</a></li><li><a href="../create/gd-editor-events.html">GD Editor: Events</a></li><li><a href="../create/gd-editor-database.html">GD Editor: Database</a></li><li><a href="../create/gd-editor-testing-and-sharing.html">GD Editor: Testing and Sharing</a></li><li><a href="../create/gd-editor-keys.html">GD Editor: Keys</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../create/index.html">Create</a></li><li aria-current="page">GD Editor: Paint, Build, Generate</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-row-of-buttons">The row of buttons</a></li><li class="l2"><a href="#paint">Paint</a></li><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#generate">Generate</a></li><li class="l3"><a href="#a-whole-world">A whole world</a></li><li class="l2"><a href="#world-overview">World Overview</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>GD Editor: Paint, Build, Generate</h1>
+<p>Draw a landscape, put up buildings, or have a whole place made for you, in the <a href="../create/index.html">GD Editor</a>. You choose what
+you want, a lake or a village, and the editor puts the right tiles, borders included. Everything is drawn from your own
+copy of the game. These tools are the work of SageAzakaela.</p>
+<h2 id="the-row-of-buttons">The row of buttons<a class="anchor" href="#the-row-of-buttons" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>It is under the menus.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Button</th><th scope="col">What it opens</th></tr></thead><tbody><tr><td><strong>Map Editor</strong>, <strong>World Overview</strong></td><td>The map open, or all your maps side by side (<a href="#world-overview">below</a>)</td></tr><tr><td><strong>Stamp</strong></td><td>The palette and its tools, tile by tile: see <a href="../create/gd-editor-maps.html">Maps</a></td></tr><tr><td><strong>Paint</strong></td><td>Brushes that draw a landscape. The key <strong>T</strong> opens it too</td></tr><tr><td><strong>Build</strong></td><td>Houses, shops, castles, temples, bridges and tunnels</td></tr><tr><td><strong>Generate</strong></td><td>A terrain, a village, a dungeon, a cave or a whole world, made from a number (the <em>seed</em>) and a few settings</td></tr></tbody></table></div>
+<p>They are made for the lower layer of <strong>a map of your own</strong>. On the game's own areas, <strong>Paint</strong> has only paths, lakes, cliffs,
+groves, meadows, shrubs and plain ground. In a room, <strong>T</strong> draws floors and furniture.</p>
+<p><strong>Side panel</strong> and <strong>Bar below</strong>, at the right, choose where the brushes are: in a panel at the left, or in a bar under the map
+that leaves it more room.</p>
+<p>Don't want these tools? <strong>Tools › Paint and Generate workflows</strong> turns them off; what they made stays.</p>
+<h2 id="paint">Paint<a class="anchor" href="#paint" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ol>
+<li>Press <strong>T</strong>, or <strong>Paint</strong>.</li>
+<li>Choose a brush: <strong>Terrain</strong> (path, lake, cliff, hills and ramps, waterfalls, crossings), <strong>Nature</strong> (grove, meadow, trees, flowers, ferns,
+shrubs, regions) or <strong>Build</strong>. <strong>Find a brush…</strong> searches them by name.</li>
+<li>Drag on the map. <strong>Freehand</strong>, <strong>Rectangle</strong> and <strong>Ellipse</strong> choose the shape. The map shows the result while you drag.</li>
+</ol>
+<ul>
+<li><strong>Apply each stroke</strong>, on, puts each stroke on the map when you let go. Off, you work on a draft: a drag adds, a drag with the
+right button takes away, <strong>Apply</strong> (Enter) puts it on the map, <strong>Cancel</strong> (Escape) forgets it.</li>
+<li><strong>Pin brush</strong> keeps a brush in the bar below.</li>
+<li><strong>Hills / ramps</strong> makes hills on several levels, with ramps to climb them. A path drawn from one hill to another becomes a bridge.</li>
+<li><strong>Crossings</strong> makes a wooden bridge, or a tunnel through a hill: Link can walk through it, and over it.</li>
+<li><strong>Biome</strong> plants what grows in one kind of land, one thing at a time or all together: birches, cherry trees, giant mushrooms, crystals,
+swamp water, lava. Lava burns Link; the magenta spring poisons him: it takes his magic, then his hearts.</li>
+<li><strong>Regions</strong> paints the ground of a land: mountain, swamp, desert, forest, the Dark World's grounds, basalt. Where two of them meet, they blend.</li>
+</ul>
+<h2 id="build">Build<a class="anchor" href="#build" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Choose <strong>House</strong>, <strong>Shop</strong>, <strong>Hut</strong>, <strong>Castle</strong>, <strong>Temple</strong> or <strong>Block</strong> (a group of houses), then click for the usual size or drag for another one.</p>
+<ul>
+<li><strong>Roof</strong>, <strong>Finish</strong> and <strong>Height</strong> change a building, now or later.</li>
+<li><strong>Generate interiors</strong> makes a furnished room for each floor, with its stairs and its door. <strong>Open interior</strong> goes in to change it.</li>
+<li><strong>Add villagers and shops</strong> puts people at home and outside, and things to sell in the shops.</li>
+<li><strong>Clear site</strong> takes away the trees and rocks in the way. Off, a building is refused where there is something.</li>
+<li><strong>Pieces</strong> builds with walls, roofs, doors and arches one at a time.</li>
+<li><strong>Bridge</strong> and <strong>Tunnel</strong> are the crossings of Paint.</li>
+</ul>
+<h2 id="generate">Generate<a class="anchor" href="#generate" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Choose what to make: a window opens with its settings and a picture of the result. <strong>Nothing changes in your project before you press the
+last button</strong> (<strong>Apply terrain</strong>, <strong>Create world</strong>…), and one Ctrl+Z takes it all back.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Choice</th><th scope="col">What it makes</th></tr></thead><tbody><tr><td><strong>Terrain</strong></td><td>The landscape of the whole map: ground, hills, water, plants, rocks, paths. A part you like can be locked while you change the others</td></tr><tr><td><strong>Wilderness</strong></td><td>A wild landscape inside the shape you draw</td></tr><tr><td><strong>Village</strong></td><td>Streets and houses, with their rooms, people and shops if you ask for them</td></tr><tr><td><strong>Encounters</strong></td><td>Octoroks on the open ground, up to twelve. Each one is an ordinary event you can move or change</td></tr><tr><td><strong>World</strong></td><td>Several maps joined by roads and rivers (below)</td></tr><tr><td><strong>Polish field</strong></td><td>The borders of the lakes, paths and cliffs already painted, made again</td></tr><tr><td><strong>Dungeon</strong></td><td>Floors, rooms, doors, keys and stairs. Draw the rooms yourself, or let it do so</td></tr><tr><td><strong>Cave</strong></td><td>The same for a cave</td></tr></tbody></table></div>
+<p>A dungeon or a cave starts empty: no enemy, no treasure, no locked door until you ask for them.</p>
+<h3 id="a-whole-world">A whole world<a class="anchor" href="#a-whole-world" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<ol>
+<li><strong>World › New world</strong>: its name, how many maps wide and tall, the size of its maps, and its seed. <strong>Shuffle</strong> takes another one;
+<strong>Compare seeds</strong> shows several at once.</li>
+<li><strong>Terrain</strong>, <strong>Height</strong>, <strong>Scenery</strong> and <strong>Biomes</strong> change the land; <strong>Presets</strong> has some ready, and keeps your own.</li>
+<li><strong>Population</strong> adds villages, caves, dungeons and enemies, for each kind of land. All are at zero at first.</li>
+<li><strong>Inspect &amp; paint</strong> draws on the whole world before it is made.</li>
+<li><strong>Create world</strong> adds the maps to your project. The maps you had stay as they are.</li>
+</ol>
+<ul>
+<li><strong>Open borders</strong>: Link walks from a map to the next anywhere on dry land. Off, only by the roads.</li>
+<li><strong>Also create Dark World</strong>: a second world under the first one, with portals between them.</li>
+<li><strong>Start new games here</strong>: Link begins his game in this world.</li>
+</ul>
+<h2 id="world-overview">World Overview<a class="anchor" href="#world-overview" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>It shows your maps side by side, as they join each other, to check a world at a glance.</p>
+<ul>
+<li><strong>Fit World</strong> shows all of it; <strong>Connections</strong>, <strong>Boundaries</strong>, <strong>Names</strong>, <strong>Entrances</strong> and <strong>Collision</strong> choose what is written over it.</li>
+<li>Click a map to see its neighbors and its warnings, such as a way out that leads nowhere. Double click it to edit it.</li>
+<li>For a world made by <strong>Generate</strong>, you can draw across the borders of its maps.</li>
+</ul>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>Make a copy of your project before trying these tools on it: the GD Editor is a demo, not a finished program.</li>
+<li>A project that uses them needs Triforge 1.0.9 or later.</li>
+<li><strong>Test play</strong> (F9) shows the place as Link will see it.</li>
+<li>The grounds they blend are kept as changes to your own copy of the game, never as pictures of its tiles. They go with
+<a href="../create/gd-editor-testing-and-sharing.html"><strong>Share my game</strong></a>, like the rest.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../create/gd-editor-maps.html" rel="prev"><span>Previous</span><strong>GD Editor: Maps</strong></a><a class="next" href="../create/gd-editor-events.html" rel="next"><span>Next</span><strong>GD Editor: Events</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#the-row-of-buttons">The row of buttons</a></li><li class="l2"><a href="#paint">Paint</a></li><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#generate">Generate</a></li><li class="l3"><a href="#a-whole-world">A whole world</a></li><li class="l2"><a href="#world-overview">World Overview</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.9, modding API 14.32. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

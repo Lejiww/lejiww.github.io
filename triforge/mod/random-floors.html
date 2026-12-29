@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random floors · Triforge</title>
+<meta name="description" content="A random floor is different every time. Your mod gives rooms and rules, and the game joins them into a floor: doors, locked doors with their keys, side rooms, and a way from the start to the exit that can always be walked. Stepping on the exit leads to the next floor.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/random-floors.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Random floors · Triforge">
+<meta property="og:description" content="A random floor is different every time. Your mod gives rooms and rules, and the game joins them into a floor: doors, locked doors with their keys, side rooms, and a way from the start to the exit that can always be walked. Stepping on the exit leads to the next floor.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/random-floors.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.9</span><span>Modding API 14.32</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/weapons-of-your-own.html">Weapons of your own</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/tiled-and-aseprite.html">Tiled and Aseprite</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/joined-rooms.html">Joined rooms</a></li><li><a href="../mod/random-floors.html" aria-current="page">Random floors</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/loot-tables.html">Loot tables</a></li><li><a href="../mod/quests.html">Quests</a></li><li><a href="../mod/companions.html">Companions</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/other-players.html">Other players on this computer</a></li><li><a href="../mod/mods-working-together.html">Mods working together</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Enemies and fights</h2><ul><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/enemy-traits.html">Enemy traits</a></li><li><a href="../mod/elements-and-effects.html">Elements and effects</a></li><li><a href="../mod/waves-and-room-types.html">Waves and room types</a></li><li><a href="../mod/fight-scores.html">Fight scores</a></li><li><a href="../mod/fight-screens.html">Fight screens</a></li><li><a href="../mod/perks.html">Perks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Random floors</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#a-first-floor">A first floor</a></li><li class="l2"><a href="#shapes">Shapes</a></li><li class="l2"><a href="#rules-of-the-plan">Rules of the plan</a></li><li class="l2"><a href="#on-the-floor">On the floor</a></li></ul></details><h1>Random floors</h1>
+<p>A random floor is different every time. Your mod gives rooms and rules, and the game joins them into a floor: doors, locked doors with their keys, side rooms, and a way from the start
+to the exit that can always be walked. Stepping on the exit leads to the next floor.</p>
+<h2 id="a-first-floor">A first floor<a class="anchor" href="#a-first-floor" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">using</span> Microsoft.Xna.Framework.Input;
+
+<span class="k">var</span> cellar = context.<span class="f">AddRandomFloor</span>(<span class="s">"cellar"</span>, <a class="t" href="../api/Game.html">Game</a>.World.Rooms.<span class="f">NewId</span>(<span class="n">0x14</span>));
+cellar.<span class="f">LookLike</span>(<a class="t" href="../api/Game.html">Game</a>.World.Rooms[(<a class="t" href="../api/RoomId.html">RoomId</a>)<span class="n">0x71</span>]);          <span class="c">// its walls, floor and colors</span>
+
+cellar.<span class="f">Add</span>(<span class="s">"start"</span>).Part = <a class="t" href="../api/FloorPart.html">FloorPart</a>.Start;
+cellar.<span class="f">Add</span>(<span class="s">"exit"</span>).Part = <a class="t" href="../api/FloorPart.html">FloorPart</a>.Exit;
+cellar.<span class="f">Add</span>(<span class="s">"vault"</span>, room =&gt; room.Torches.<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/RoomTorch.html">RoomTorch</a>(<span class="n">30</span>, <span class="n">30</span>))).Part = <a class="t" href="../api/FloorPart.html">FloorPart</a>.DeadEnd;
+
+<span class="k">var</span> den = cellar.<span class="f">Add</span>(<span class="s">"den"</span>);
+den.Weight = <span class="n">3</span>;                                           <span class="c">// three times as often</span>
+den.Shuts = <span class="k">true</span>;                                         <span class="c">// its doors open once its enemies are beaten</span>
+den.Building = (cell, room) =&gt;
+{
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">2</span> + cell.Plan.Level; i++)          <span class="c">// more of them the deeper it is</span>
+        room.Sprites.<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/RoomSprite.html">RoomSprite</a>(<a class="t" href="../api/SpriteId.html">SpriteId</a>.Stalfos, cell.Random.<span class="f">Next</span>(<span class="n">10</span>, <span class="n">22</span>), cell.Random.<span class="f">Next</span>(<span class="n">10</span>, <span class="n">22</span>)));
+};
+
+cellar.Locks = <span class="n">1</span>;
+context.<span class="f">AddControl</span>(<span class="s">"cellar"</span>, <span class="s">"Go down to the cellar"</span>, <span class="s">"Floors that are never the same."</span>, <a class="t" href="../api/ControlInput.html">ControlInput</a>.<span class="f">OfKey</span>(Keys.G), <span class="k">null</span>)
+    .Pressed.<span class="f">Subscribe</span>(() =&gt; cellar.<span class="f">Begin</span>());             <span class="c">// Link stands on the first one</span></code></pre></div>
+<p><code>Begin</code> needs a game being played: call it from a control as here, from a person's words, a door or an event, not while your mod loads.</p>
+<p>A floor has small keys, a big key, a map and a compass of its own (<code>cellar.Dungeon</code>): it takes none of a dungeon's of the game. Each new floor begins without any.</p>
+<p>Use <code>cell.Random</code> for your dice. The same seed then makes the same floor again, in save states and in replays too.</p>
+<p>Saving and quitting ends the floor: the player starts again where the game file starts. To let them take it up again, keep <code>cellar.Current.Seed</code> and
+<code>cellar.Current.Level</code> in your mod's file data, then <code>cellar.Make(seed, level)</code> and <code>cellar.Enter()</code>: the same floor, as new.</p>
+<h2 id="shapes">Shapes<a class="anchor" href="#shapes" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Rooms are not all big squares. Each empty room gets a ground of its own, with the walls of its look around it: <a class="codelink" href="../api/RandomFloor.html#Shape"><code>RandomFloor.Shape</code></a> for all of them, <a class="codelink" href="../api/FloorRoom.html#Shape"><code>FloorRoom.Shape</code></a> for one.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Shape</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><a class="codelink" href="../api/FloorShapes.html#Mixed"><code>FloorShapes.Mixed</code></a></td><td>One of the others each time (what you get if you say nothing)</td></tr><tr><td><code>Chamber</code></td><td>A small room with short ways to its doors</td></tr><tr><td><code>Corridor</code></td><td>Narrow ways from door to door</td></tr><tr><td><code>Hall</code></td><td>Long, across or down</td></tr><tr><td><code>Bends</code></td><td>A big room with some of its corners walled up</td></tr><tr><td><code>Ring</code></td><td>A way round a block of wall</td></tr><tr><td><code>Blocks</code></td><td>A big room with blocks of wall standing in it</td></tr><tr><td><code>Nooks</code></td><td>Chambers that run into each other</td></tr><tr><td><code>Whole</code></td><td>The whole room</td></tr></tbody></table></div>
+<p><a class="codelink" href="../api/FloorShapes.html#Any"><code>FloorShapes.Any(...)</code></a> takes one of those you name. A shape of your own is a few lines:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> hall = context.<span class="f">AddRandomFloor</span>(<span class="s">"hall"</span>, <a class="t" href="../api/Game.html">Game</a>.World.Rooms.<span class="f">NewId</span>(<span class="n">0x14</span>));
+<span class="k">var</span> den = hall.<span class="f">Add</span>(<span class="s">"den"</span>);
+den.Shape = (cell, shape) =&gt;
+{
+    shape.<span class="f">Fill</span>(<span class="n">8</span>, <span class="n">8</span>, <span class="n">16</span>, <span class="n">16</span>);      <span class="c">// 16-pixel tiles: a chamber</span>
+    shape.<span class="f">Cut</span>(<span class="n">13</span>, <span class="n">13</span>, <span class="n">6</span>, <span class="n">6</span>);       <span class="c">// with a block of wall in it</span>
+};
+
+hall.<span class="f">Add</span>(<span class="s">"vault"</span>).Shape = (cell, shape) =&gt; shape.<span class="f">Draw</span>(<span class="n">10</span>, <span class="n">10</span>,
+    <span class="s">"....####...."</span>,
+    <span class="s">"............"</span>,
+    <span class="s">"............"</span>,
+    <span class="s">"....####...."</span>);</code></pre></div>
+<p>You don't have to think of the doors. A way from each door is always there, places no door leads to are closed, and gaps too thin for a wall become floor.</p>
+<p>What you place in a room may end up in a wall of its shape. It is then put on the nearest floor, never so that it bars the way between two doors. <code>Settles = false</code> leaves all as you
+placed it.</p>
+<p><a class="codelink" href="../api/RandomFloor.html#Halls"><code>RandomFloor.Halls</code></a> is how often two rooms are one open hall with no wall between them. In a plan of your own, <a class="codelink" href="../api/FloorDoor.html#Open"><code>FloorDoor.Open</code></a> sets how wide.</p>
+<p>A room you give as a definition (<code>Add(name, definition)</code>) keeps its own walls.</p>
+<h2 id="rules-of-the-plan">Rules of the plan<a class="anchor" href="#rules-of-the-plan" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">Property</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>Width</code>, <code>Height</code></td><td>How many rooms the floor may be wide and high</td></tr><tr><td><code>Least</code>, <code>Most</code></td><td>How many rooms it has</td></tr><tr><td><code>Winding</code></td><td>0 many short ways, 100 one long one</td></tr><tr><td><code>Loops</code></td><td>Round ways</td></tr><tr><td><code>Locks</code></td><td>Locked doors on the way to the exit. Their keys can always be reached first</td></tr><tr><td><code>Joined</code></td><td>One big room with no screen change</td></tr><tr><td><a class="codelink" href="../api/FloorRoom.html#Part"><code>FloorRoom.Part</code></a>, <code>Fits</code>, <code>Sides</code></td><td>Where a room may be</td></tr><tr><td><a class="codelink" href="../api/FloorRoom.html#Weight"><code>FloorRoom.Weight</code></a>, <code>Least</code>, <code>Most</code></td><td>How often it comes</td></tr></tbody></table></div>
+<p><code>Planned</code> gets each plan before it is built. You can change its rooms, doors, locks and keys. If the exit could not be reached then, another plan is drawn up. <code>Accepts</code> turns a plan down.
+<code>Plan(seed)</code> draws one up without building it, and <a class="codelink" href="../api/RandomFloorPlan.html#Draw"><code>RandomFloorPlan.Draw()</code></a> shows it with letters in a log.</p>
+<h2 id="on-the-floor">On the floor<a class="anchor" href="#on-the-floor" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><code>RoomEntered</code> and <code>Made</code> tell you what happens, <code>Here</code> and <code>Current</code> where Link is.</li>
+<li><code>ExitOpens</code> says when the exit works, <code>Ended</code> what comes after it, and <code>DrawExit</code> how it looks.</li>
+<li><code>ShowsMap</code> and <code>ShowsAll</code> are about the map in the corner. <a class="codelink" href="../api/RandomFloorRegistry.html#DrawMap"><code>Game.Floors.DrawMap</code></a> draws your own.</li>
+<li><code>End()</code> ends the run.</li>
+</ul>
+<p>Another mod can add rooms to yours: <a class="codelink" href="../api/RandomFloorRegistry.html#Find"><code>Game.Floors.Find("YourMod.cellar")?.Add("shop")</code></a>.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/joined-rooms.html" rel="prev"><span>Previous</span><strong>Joined rooms</strong></a><a class="next" href="../mod/items-and-the-game-file.html" rel="next"><span>Next</span><strong>Items and the game file</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#a-first-floor">A first floor</a></li><li class="l2"><a href="#shapes">Shapes</a></li><li class="l2"><a href="#rules-of-the-plan">Rules of the plan</a></li><li class="l2"><a href="#on-the-floor">On the floor</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.9, modding API 14.32. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

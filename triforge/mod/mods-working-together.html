@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mods working together · Triforge</title>
+<meta name="description" content="A mod can offer things by name, and others can use them without a reference to it. Each still works when the other is not there.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/mods-working-together.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Mods working together · Triforge">
+<meta property="og:description" content="A mod can offer things by name, and others can use them without a reference to it. Each still works when the other is not there.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/mods-working-together.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.9</span><span>Modding API 14.32</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/weapons-of-your-own.html">Weapons of your own</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/tiled-and-aseprite.html">Tiled and Aseprite</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/joined-rooms.html">Joined rooms</a></li><li><a href="../mod/random-floors.html">Random floors</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/loot-tables.html">Loot tables</a></li><li><a href="../mod/quests.html">Quests</a></li><li><a href="../mod/companions.html">Companions</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/other-players.html">Other players on this computer</a></li><li><a href="../mod/mods-working-together.html" aria-current="page">Mods working together</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Enemies and fights</h2><ul><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/enemy-traits.html">Enemy traits</a></li><li><a href="../mod/elements-and-effects.html">Elements and effects</a></li><li><a href="../mod/waves-and-room-types.html">Waves and room types</a></li><li><a href="../mod/fight-scores.html">Fight scores</a></li><li><a href="../mod/fight-screens.html">Fight screens</a></li><li><a href="../mod/perks.html">Perks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Mods working together</li></ol></nav><article><h1>Mods working together</h1>
+<p>A mod can offer things by name, and others can use them without a reference to it. Each still works when the other is not there.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="c">// in the shop's mod</span>
+context.<span class="f">Offer</span>(<span class="s">"Price"</span>, (<span class="k">string</span> item) =&gt; item == <span class="s">"fox"</span> ? <span class="n">100</span> : <span class="n">20</span>);
+
+<span class="c">// in another mod</span>
+<span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.Mods.<span class="f">TryCall</span>(<span class="s">"TheShop"</span>, <span class="s">"Price"</span>, <span class="k">out</span> <span class="k">int</span> price, <span class="s">"fox"</span>))
+    context.<span class="f">Log</span>(<span class="s">$"a fox costs {price}"</span>);</code></pre></div>
+<p><code>TryCall</code> is false when that mod is not there, does not offer it, or offers something of another shape.</p>
+<p>In a mod's own code:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Call</th><th scope="col">What it is for</th></tr></thead><tbody><tr><td><a class="codelink" href="../api/ModContext.html#Offer"><code>context.Offer(name, function)</code></a></td><td>A function others can call</td></tr><tr><td><a class="codelink" href="../api/ModContext.html#Offer"><code>context.Offer(thing)</code></a></td><td>All public methods and properties of an object, by their names</td></tr><tr><td><a class="codelink" href="../api/ModContext.html#OfferEvent"><code>context.OfferEvent&lt;T&gt;(name)</code></a></td><td>An event others can hear: <code>Raise</code> it when it happens</td></tr><tr><td><a class="codelink" href="../api/ModContext.html#Ask"><code>context.Ask(name, value)</code></a></td><td>A value others may change before the mod uses it</td></tr></tbody></table></div>
+<p>In the other mods:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Call</th><th scope="col">What it is for</th></tr></thead><tbody><tr><td><a class="codelink" href="../api/GameMods.html#TryCall"><code>Game.Mods.TryCall(id, name, ...)</code></a></td><td>Calls one thing a mod offers</td></tr><tr><td><a class="codelink" href="../api/GameMods.html#Get"><code>Game.Mods.Get&lt;T&gt;(id)</code></a></td><td>Several of them as an interface of your own; null when the mod is not there or lacks one</td></tr><tr><td><a class="codelink" href="../api/GameMods.html#Event"><code>Game.Mods.Event&lt;T&gt;("TheShop.Sold")</code></a></td><td>Hears its event</td></tr><tr><td><a class="codelink" href="../api/GameMods.html#Change"><code>Game.Mods.Change&lt;T&gt;("TheShop.Price", price =&gt; price / 2)</code></a></td><td>Changes its value</td></tr><tr><td><a class="codelink" href="../api/GameMods.html#OfferedBy"><code>Game.Mods.OfferedBy(id)</code></a></td><td>All a mod offers</td></tr><tr><td><a class="codelink" href="../api/GameMods.html#IsRunning"><code>Game.Mods.IsRunning(id, version)</code></a></td><td>It is there, and new enough</td></tr></tbody></table></div>
+<p>Offer in <code>Load</code>, look for others in <code>PostLoad</code>: all mods are there by then.</p>
+<h2 id="two-mods-that-do-the-same-thing">Two mods that do the same thing<a class="anchor" href="#two-mods-that-do-the-same-thing" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>When two mods both draw the night, one can leave parts of it to the other. The first offers a switch for each of its parts:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> off = <span class="k">new</span> <span class="f">HashSet</span>&lt;<span class="k">string</span>&gt;();                                     <span class="c">// not kept: the other mod says it again at each start</span>
+context.<span class="f">Offer</span>(<span class="s">"Parts"</span>, () =&gt; <span class="k">new</span>[] { <span class="s">"Night"</span>, <span class="s">"Weather"</span>, <span class="s">"Animals"</span> });
+context.<span class="f">Offer</span>(<span class="s">"SetPart"</span>, (<span class="k">string</span> part, <span class="k">bool</span> on) =&gt; { <span class="k">if</span> (on) off.<span class="f">Remove</span>(part); <span class="k">else</span> off.<span class="f">Add</span>(part); });
+
+<a class="t" href="../api/Game.html">Game</a>.Events.Frame.Ended.<span class="f">Subscribe</span>(_ =&gt;
+{
+    <span class="k">if</span> (!off.<span class="f">Contains</span>(<span class="s">"Night"</span>))
+        <a class="t" href="../api/Game.html">Game</a>.Graphics.Grade.Darkness = <span class="n">0.5f</span>;
+});</code></pre></div>
+<p>The other names what it wants as an interface, and shows its options only when it gets it:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">interface</span> <span class="t">ILivelyNight</span>
+{
+    <span class="k">string</span>[] <span class="f">Parts</span>();
+    <span class="k">void</span> <span class="f">SetPart</span>(<span class="k">string</span> part, <span class="k">bool</span> on);
+}</code></pre></div>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.Mods.<span class="f">TryCall</span>(<span class="s">"LivelyNight"</span>, <span class="s">"Parts"</span>, <span class="k">out</span> <span class="k">string</span>[] parts))   <span class="c">// in PostLoad; with the interface: Game.Mods.Get&lt;ILivelyNight&gt;("LivelyNight")</span>
+    <span class="k">foreach</span> (<span class="k">string</span> part <span class="k">in</span> parts)
+        <a class="t" href="../api/Game.html">Game</a>.Mods.<span class="f">TryCall</span>(<span class="s">"LivelyNight"</span>, <span class="s">"SetPart"</span>, part, context.Settings.<span class="f">Get</span>(<span class="s">"theirs."</span> + part, part == <span class="s">"Animals"</span>));</code></pre></div>
+<p>What both need to agree on, such as the hour and the weather, is in <a class="codelink" href="../api/Game.html#Time"><code>Game.Time</code></a> and <a class="codelink" href="../api/Game.html#Weather"><code>Game.Weather</code></a>: the mod that has that part sets it, the other only reads it.</p>
+<p>Change nothing about an offer once others use it. Add a new one instead.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/other-players.html" rel="prev"><span>Previous</span><strong>Other players on this computer</strong></a><a class="next" href="../mod/a-complete-game.html" rel="next"><span>Next</span><strong>A complete game</strong></a></nav></main>
+<div></div>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.9, modding API 14.32. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

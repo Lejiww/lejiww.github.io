@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joined rooms · Triforge</title>
+<meta name="description" content="Several rooms can be played as one: no screen change between them, and the camera goes over all of them. SetBigRoom joins them (The world). This page is about what comes after: seeing and changing each of those rooms while Link plays, also the ones he is not in.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/joined-rooms.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Joined rooms · Triforge">
+<meta property="og:description" content="Several rooms can be played as one: no screen change between them, and the camera goes over all of them. SetBigRoom joins them (The world). This page is about what comes after: seeing and changing each of those rooms while Link plays, also the ones he is not in.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/joined-rooms.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.9</span><span>Modding API 14.32</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/weapons-of-your-own.html">Weapons of your own</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/tiled-and-aseprite.html">Tiled and Aseprite</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/joined-rooms.html" aria-current="page">Joined rooms</a></li><li><a href="../mod/random-floors.html">Random floors</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/loot-tables.html">Loot tables</a></li><li><a href="../mod/quests.html">Quests</a></li><li><a href="../mod/companions.html">Companions</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/other-players.html">Other players on this computer</a></li><li><a href="../mod/mods-working-together.html">Mods working together</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Enemies and fights</h2><ul><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/enemy-traits.html">Enemy traits</a></li><li><a href="../mod/elements-and-effects.html">Elements and effects</a></li><li><a href="../mod/waves-and-room-types.html">Waves and room types</a></li><li><a href="../mod/fight-scores.html">Fight scores</a></li><li><a href="../mod/fight-screens.html">Fight screens</a></li><li><a href="../mod/perks.html">Perks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Joined rooms</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#what-each-room-does-by-itself">What each room does by itself</a></li><li class="l2"><a href="#reading-and-changing-a-room">Reading and changing a room</a></li><li class="l2"><a href="#knowing-where-link-is">Knowing where Link is</a></li><li class="l2"><a href="#which-room-a-sprite-belongs-to">Which room a sprite belongs to</a></li><li class="l2"><a href="#rooms-with-other-enemies">Rooms with other enemies</a></li><li class="l2"><a href="#putting-a-rooms-blocks-and-torches-back">Putting a room&#x27;s blocks and torches back</a></li><li class="l2"><a href="#a-room-that-is-a-copy-of-the-games">A room that is a copy of the game&#x27;s</a></li></ul></details><h1>Joined rooms</h1>
+<p>Several rooms can be played as one: no screen change between them, and the camera goes over all of them. <code>SetBigRoom</code> joins them
+(<a href="../mod/the-world.html">The world</a>). This page is about what comes after: seeing and changing each of those rooms while Link plays, also the ones he is not in.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/RoomId.html">RoomId</a> hall = (<a class="t" href="../api/RoomId.html">RoomId</a>)<span class="n">0x1250</span>;   <span class="c">// four new rooms: 0x1250 0x1251</span>
+                                <span class="c">//                 0x1260 0x1261, each with its definition</span>
+<a class="t" href="../api/Game.html">Game</a>.World.Rooms.<span class="f">SetBigRoom</span>(hall, <span class="n">2</span>, <span class="n">2</span>, openSeams: <span class="k">false</span>, <a class="t" href="../api/BigRoomRules.html">BigRoomRules</a>.RoomByRoom);</code></pre></div>
+<h2 id="what-each-room-does-by-itself">What each room does by itself<a class="anchor" href="#what-each-room-does-by-itself" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The game loads a big room once. So, unless told otherwise, a block that Link pushed stays there until he leaves all of the rooms, and the enemies of the last one
+are already on their way as he opens the first door. The rules bring back what the game does as it loads a room:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Rule</th><th scope="col"></th></tr></thead><tbody><tr><td><code>BlocksReturn</code></td><td>Pushed blocks go back once Link is in another room. Where a block opened something, it stays: the game tells by the room's tags, so a mod that takes them off gets its blocks back.</td></tr><tr><td><code>FloorsReturn</code></td><td>The floor that fell away is whole again.</td></tr><tr><td><code>EnemiesReturn</code></td><td>Enemies are put back at their places as he leaves. The beaten ones stay beaten.</td></tr><tr><td><code>EnemiesWait</code></td><td>They stand still until he comes in.</td></tr><tr><td><code>OwnEnemies</code></td><td>A door that asks for every enemy beaten counts its own room's only.</td></tr><tr><td><code>LocksOpenBothSides</code></td><td>A lock between two of the rooms, opened from one, is open in the other.</td></tr><tr><td><code>OwnPictures</code></td><td>Its enemies are drawn with the pictures of their own room.</td></tr><tr><td><code>OwnColors</code></td><td>The same, and in the colors of their own room too.</td></tr></tbody></table></div>
+<p><code>RoomByRoom</code> is all of them but <code>OwnColors</code>, which the game does not do from room to room. Take the ones you want: <code>BigRoomRules.EnemiesWait | BigRoomRules.OwnEnemies</code>.</p>
+<h2 id="reading-and-changing-a-room">Reading and changing a room<a class="anchor" href="#reading-and-changing-a-room" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a class="codelink" href="../api/WorldRegistry.html#BigRoom"><code>Game.World.BigRoom</code></a> is the big room Link is in, or null. Each of its rooms is a <a class="codelink" href="../api/BigRoomPart.html"><code>BigRoomPart</code></a>.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.World.BigRoom <span class="k">is</span> { } big &amp;&amp; big[(<a class="t" href="../api/RoomId.html">RoomId</a>)<span class="n">0x1261</span>] <span class="k">is</span> { } treasury)
+{
+    treasury.<span class="f">OpenShutters</span>();             <span class="c">// as the game opens them; OpenShutters(atOnce: true) with no movement</span>
+    treasury.IsAsleep = <span class="k">false</span>;           <span class="c">// its guards wake up</span>
+    treasury.Sprites.<span class="f">First</span>().<span class="f">Remove</span>();   <span class="c">// one less</span>
+}</code></pre></div>
+<p>A bridge over a pit in the next room, made of the floor beside it:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.World.BigRoom?[(<a class="t" href="../api/RoomId.html">RoomId</a>)<span class="n">0x1261</span>] <span class="k">is</span> { } part)
+    <span class="k">for</span> (<span class="k">int</span> x = <span class="n">12</span>; x &lt; <span class="n">34</span>; x++)
+        <span class="k">for</span> (<span class="k">int</span> y = <span class="n">31</span>; y &lt; <span class="n">35</span>; y++)
+            part.<span class="f">SetTile</span>(x, y, part.<span class="f">Tile</span>(<span class="n">10</span>, y));</code></pre></div>
+<p>A <a class="codelink" href="../api/RoomTile.html"><code>RoomTile</code></a> is a picture and what it does (<a class="codelink" href="../api/TileBehavior.html"><code>TileBehavior</code></a>). The change shows at once, and lasts until Link leaves the big room.</p>
+<ul>
+<li><strong>What Link did:</strong> <code>PushedBlocks</code> (from where, to where), <code>PutBlocksBack()</code>, <code>HasFallenFloor</code>, <code>MendFloor()</code>, <code>WasVisited</code>.</li>
+<li><strong>Doors:</strong> <code>Doors</code>, each with its <code>Side</code>, its <code>Type</code>, <code>IsOpen</code>, <code>HasLock</code>, <code>Unlock()</code>, and <code>OtherSide</code>, the door it faces in the next room.</li>
+<li><strong>Ways out:</strong> <code>HoleDestination</code>, <code>StairDestination(n)</code>, <code>SetStairDestination(n, room)</code>.</li>
+<li><strong>Enemies:</strong> <code>Sprites</code>, <code>IsCleared</code>, <code>IsAsleep</code>, <code>ResetSprites()</code> (<code>revive: true</code>: the beaten ones too), <code>IsBeaten(n)</code> and <code>SetBeaten(n, true)</code> by their place in the room's list.</li>
+<li><strong>All else:</strong> <code>part[address]</code>, for the bytes of the game's memory that each room has its own value of (<a class="codelink" href="../api/BigRoomPart.html#Keeps"><code>BigRoomPart.Keeps(address)</code></a>).</li>
+</ul>
+<p>Doors, locks and sprites that are set up anew take the game's own code: they are done on the next frame that Link can move.</p>
+<h2 id="knowing-where-link-is">Knowing where Link is<a class="anchor" href="#knowing-where-link-is" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Events.World.RoomChanged.<span class="f">Subscribe</span>(e =&gt;
+{
+    <span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.World.BigRoom?.LinksPart <span class="k">is</span> { } part)
+        <a class="t" href="../api/Game.html">Game</a>.Log.<span class="f">Write</span>(<span class="s">"MyMod"</span>, <span class="s">$"{part}, {part.Sprites.Count()} there"</span>);
+});</code></pre></div>
+<p><code>RoomEntered</code> is raised once for the whole big room. <code>RoomChanged</code> comes each time he walks into another of its rooms.</p>
+<h2 id="which-room-a-sprite-belongs-to">Which room a sprite belongs to<a class="anchor" href="#which-room-a-sprite-belongs-to" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A sprite of a room's list belongs to that room wherever it goes: its key, its doors. <code>sprite.HomePart</code> tells which, and can be set, also for one that your mod made.
+<code>sprite.ListPlace</code> is its place in the list.</p>
+<p>The game itself has places for 16 sprites. Triforge puts the others in extra ones, where nearly all of them work as well. For one that does not:
+<code>sprite.TakeGameSlot()</code>, if <a class="codelink" href="../api/ActorQuery.html#FreeGameSlots"><code>Game.Actors.FreeGameSlots</code></a> is not 0. <code>LeaveGameSlot()</code> gives its place back.</p>
+<h2 id="rooms-with-other-enemies">Rooms with other enemies<a class="anchor" href="#rooms-with-other-enemies" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The game has the pictures of one room's enemies loaded at a time (<a class="codelink" href="../api/RoomDefinition.html#SpriteGraphics"><code>RoomDefinition.SpriteGraphics</code></a>): those of the room Link came in by. With <code>OwnPictures</code>, each of the
+rooms can have its own, so that Stalfos and Pengators can stand in two rooms side by side. A single sprite can be drawn as in any room, in a big room or not:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Pengator].<span class="f">SpawnAnyway</span>(<a class="t" href="../api/Game.html">Game</a>.Link.X + <span class="n">40</span>, <a class="t" href="../api/Game.html">Game</a>.Link.Y) <span class="k">is</span> { } guest)
+    guest.PicturesFrom = <a class="t" href="../api/Game.html">Game</a>.World.Rooms[<a class="t" href="../api/RoomId.html">RoomId</a>.IcePalaceB1BigKey];   <span class="c">// null: as the others again</span></code></pre></div>
+<p>What it makes, such as its shots, is drawn the same way.</p>
+<h2 id="putting-a-rooms-blocks-and-torches-back">Putting a room's blocks and torches back<a class="anchor" href="#putting-a-rooms-blocks-and-torches-back" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a class="codelink" href="../api/BigRoomPart.html#PutBlocksBack"><code>BigRoomPart.PutBlocksBack()</code></a> takes the blocks Link pushed back to where they stood. <a class="codelink" href="../api/Room.html#PutObjectsBack"><code>Room.PutObjectsBack()</code></a> also does it for a room he is not in, with the
+blocks that fell to another room and the torches: the room has what its definition gives it.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.World.Rooms[(<a class="t" href="../api/RoomId.html">RoomId</a>)<span class="n">0x1261</span>].<span class="f">PutObjectsBack</span>();</code></pre></div>
+<h2 id="a-room-that-is-a-copy-of-the-games">A room that is a copy of the game's<a class="anchor" href="#a-room-that-is-a-copy-of-the-games" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Joining the game's own rooms takes copies of them, with new numbers. Say which one a copy stands for, and it is that room for all else: its chests, its keys, and what the
+game does there only:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/RoomId.html">RoomId</a> copy = (<a class="t" href="../api/RoomId.html">RoomId</a>)<span class="n">0x1250</span>;
+<a class="t" href="../api/Game.html">Game</a>.World.Rooms[copy].<span class="f">Set</span>(<a class="t" href="../api/Game.html">Game</a>.World.Rooms[<a class="t" href="../api/RoomId.html">RoomId</a>.SwampPalace1FEntrance].Definition);
+<a class="t" href="../api/Game.html">Game</a>.World.Rooms[copy].StandsFor = <a class="t" href="../api/RoomId.html">RoomId</a>.SwampPalace1FEntrance;</code></pre></div></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/the-world.html" rel="prev"><span>Previous</span><strong>The world</strong></a><a class="next" href="../mod/random-floors.html" rel="next"><span>Next</span><strong>Random floors</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#what-each-room-does-by-itself">What each room does by itself</a></li><li class="l2"><a href="#reading-and-changing-a-room">Reading and changing a room</a></li><li class="l2"><a href="#knowing-where-link-is">Knowing where Link is</a></li><li class="l2"><a href="#which-room-a-sprite-belongs-to">Which room a sprite belongs to</a></li><li class="l2"><a href="#rooms-with-other-enemies">Rooms with other enemies</a></li><li class="l2"><a href="#putting-a-rooms-blocks-and-torches-back">Putting a room&#x27;s blocks and torches back</a></li><li class="l2"><a href="#a-room-that-is-a-copy-of-the-games">A room that is a copy of the game&#x27;s</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.9, modding API 14.32. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

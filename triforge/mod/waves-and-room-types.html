@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waves and room types · Triforge</title>
+<meta name="description" content="Two things that go well together: waves, groups of enemies that come one after the other, and room types, kinds of rooms you make once and give to as many rooms as you like: beat all the waves, hold out for a minute, light the torches in the right order, and what you invent.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/waves-and-room-types.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Waves and room types · Triforge">
+<meta property="og:description" content="Two things that go well together: waves, groups of enemies that come one after the other, and room types, kinds of rooms you make once and give to as many rooms as you like: beat all the waves, hold out for a minute, light the torches in the right order, and what you invent.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/waves-and-room-types.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.9</span><span>Modding API 14.32</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/weapons-of-your-own.html">Weapons of your own</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/tiled-and-aseprite.html">Tiled and Aseprite</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/joined-rooms.html">Joined rooms</a></li><li><a href="../mod/random-floors.html">Random floors</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/loot-tables.html">Loot tables</a></li><li><a href="../mod/quests.html">Quests</a></li><li><a href="../mod/companions.html">Companions</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/other-players.html">Other players on this computer</a></li><li><a href="../mod/mods-working-together.html">Mods working together</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Enemies and fights</h2><ul><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/enemy-traits.html">Enemy traits</a></li><li><a href="../mod/elements-and-effects.html">Elements and effects</a></li><li><a href="../mod/waves-and-room-types.html" aria-current="page">Waves and room types</a></li><li><a href="../mod/fight-scores.html">Fight scores</a></li><li><a href="../mod/fight-screens.html">Fight screens</a></li><li><a href="../mod/perks.html">Perks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Waves and room types</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#waves">Waves</a></li><li class="l2"><a href="#room-types">Room types</a></li><li class="l2"><a href="#a-type-of-your-own">A type of your own</a></li><li class="l2"><a href="#in-a-file">In a file</a></li></ul></details><h1>Waves and room types</h1>
+<p>Two things that go well together: <strong>waves</strong>, groups of enemies that come one after the other, and <strong>room types</strong>, kinds of rooms you make once and give to
+as many rooms as you like: beat all the waves, hold out for a minute, light the torches in the right order, and what you invent.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> pit = context.<span class="f">AddWaves</span>(<span class="s">"pit"</span>);
+pit.<span class="f">Add</span>(<span class="s">"Scouts"</span>).<span class="f">With</span>(<a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Octorok], <span class="n">4</span>);
+pit.<span class="f">Add</span>(<span class="s">"The big one"</span>).<span class="f">With</span>(<a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Octorok], <span class="n">1</span>, <a class="t" href="../api/Game.html">Game</a>.Traits.Huge, <a class="t" href="../api/Game.html">Game</a>.Traits.Fire);
+
+<a class="t" href="../api/Game.html">Game</a>.World.Rooms[<a class="t" href="../api/RoomId.html">RoomId</a>.LinksHouse].Types.<span class="f">Add</span>(<a class="t" href="../api/Game.html">Game</a>.RoomTypes.Waves, (<span class="s">"waves"</span>, pit)).<span class="f">Add</span>(<a class="t" href="../api/Game.html">Game</a>.RoomTypes.FallingFloor);</code></pre></div>
+<h2 id="waves">Waves<a class="anchor" href="#waves" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A <a href="../api/WaveSet.html">WaveSet</a> is a whole fight. List its waves, give it a budget, or both: those listed come first, then those the budget picks.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> raid = context.<span class="f">AddWaves</span>(<span class="s">"raid"</span>);
+raid.<span class="f">Add</span>().<span class="f">With</span>(<a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.GreenSwordSoldier], <span class="n">3</span>).<span class="f">With</span>(<a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.BlueSwordSoldier], <span class="n">1</span>);
+raid.Budget = <span class="k">new</span> <a class="t" href="../api/WaveBudget.html">WaveBudget</a>(points: <span class="n">6</span>, grow: <span class="n">2</span>)                                       <span class="c">// 6 points for its first wave, 2 more for each after</span>
+    .<span class="f">Choice</span>(<a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.GreenSwordSoldier], <span class="n">1</span>)
+    .<span class="f">Choice</span>(<a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.BlueSwordSoldier], <span class="n">3</span>, fromWave: <span class="n">3</span>);
+raid.Total = <span class="n">10</span>;                                                                       <span class="c">// null: with a budget they never end</span>
+raid.Where = <a class="t" href="../api/WavePlaces.html">WavePlaces</a>.<span class="f">Around</span>(<span class="n">96</span>);
+raid.Behavior = <a class="t" href="../api/Behaviors.html">Behaviors</a>.<span class="f">Hunt</span>(<span class="n">12</span>);
+raid.Cleared = run =&gt; <a class="t" href="../api/Game.html">Game</a>.Link.Rupees += <span class="n">50</span>;
+raid.<span class="f">Start</span>();                                                                          <span class="c">// here and now, in a room or outdoors</span></code></pre></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Part</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>Rest</code></td><td>Frames of rest before each wave (120).</td></tr><tr><td><code>MaxAtOnce</code>, <code>Every</code></td><td>Most there at once (8; the others come as those are beaten), and the frames between two that come (15).</td></tr><tr><td><code>TimeLimit</code></td><td>After so many frames the next wave starts, though some are left.</td></tr><tr><td><code>Warning</code></td><td>For so many frames a glitter shows where one is about to appear (40).</td></tr><tr><td><code>Where</code></td><td><a class="codelink" href="../api/WavePlaces.html#Anywhere"><code>WavePlaces.Anywhere()</code></a> in sight, <code>Around(radius)</code> Link, <code>At(points)</code> of the room or area, or <code>By(your code)</code>.</td></tr><tr><td><a class="codelink" href="../api/Behavior.html"><code>Behavior</code></a></td><td>What they do in place of their kind's behavior: a <a href="../api/Squad.html">squad</a>, so that the wave fights as one.</td></tr><tr><td><code>InOrder</code></td><td>They come in the order listed instead of mixed.</td></tr><tr><td><code>WaveStarted</code>, <code>WaveCleared</code>, <code>Cleared</code>, <code>Spawned</code></td><td>Your code.</td></tr></tbody></table></div>
+<p>A single <a href="../api/Wave.html">Wave</a> may have its own <code>Rest</code>, <code>MaxAtOnce</code>, <code>Every</code>, <code>TimeLimit</code>, <code>Where</code> and <a class="codelink" href="../api/Behavior.html"><code>Behavior</code></a>. Whatever is a kind of creature can come: a type of the
+game, your own, a <a href="../mod/enemy-traits.html">breed</a>, each with traits.</p>
+<p><code>pit.Running</code> is the fight going on (<a href="../api/WaveRun.html">WaveRun</a>), for what you show on screen: <code>Number</code>, <code>Total</code>, <code>Left</code>, <code>Alive</code>, <code>Beaten</code>, <a class="codelink" href="../api/State.html"><code>State</code></a>, <code>Time</code>, and <code>Stop()</code>
+and <code>EndRest()</code>. Every mod hears of every fight in <a class="codelink" href="../api/EventHub.html#World"><code>Game.Events.World</code></a>: <code>WaveStarted</code>, <code>WaveCleared</code>, <code>WavesCleared</code>. A fight ends when Link leaves the place.</p>
+<h2 id="room-types">Room types<a class="anchor" href="#room-types" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The ready ones, in <a href="../api/RoomTypeRegistry.html">Game.RoomTypes</a>:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Type</th><th scope="col">Its goal</th><th scope="col">Settings</th></tr></thead><tbody><tr><td><code>Clear</code></td><td>Beat every enemy of the room.</td><td></td></tr><tr><td><code>Waves</code></td><td>Beat all the waves.</td><td><code>waves</code> (a <a class="codelink" href="../api/WaveSet.html"><code>WaveSet</code></a> or its id), <code>from</code> (1)</td></tr><tr><td><code>Survive</code></td><td>Hold out.</td><td><code>seconds</code> (60)</td></tr><tr><td><code>TimeLimit</code></td><td>Lost when the time is over first.</td><td><code>seconds</code> (60)</td></tr><tr><td><code>NoHits</code></td><td>Lost when Link is hurt more often.</td><td><code>hits</code> (0)</td></tr><tr><td><code>TorchesInOrder</code></td><td>Light the torches in the right order; a wrong one, and all go out.</td><td><code>order</code> (their numbers, 0 the first)</td></tr><tr><td><code>FallingFloor</code></td><td>None: the floor falls away, never right under Link.</td><td><code>after</code> (3 seconds), <code>every</code> (40 frames), <code>warning</code> (40), <code>most</code> (60 pieces)</td></tr></tbody></table></div>
+<p>Give a room as many as you like, each with settings of its own there:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> room = <a class="t" href="../api/Game.html">Game</a>.World.Rooms[<a class="t" href="../api/RoomId.html">RoomId</a>.LinksHouse];
+room.Types.<span class="f">Add</span>(<a class="t" href="../api/Game.html">Game</a>.RoomTypes.Survive, (<span class="s">"seconds"</span>, <span class="n">30</span>)).<span class="f">Add</span>(<a class="t" href="../api/Game.html">Game</a>.RoomTypes.FallingFloor, (<span class="s">"every"</span>, <span class="n">20</span>)).<span class="f">Add</span>(<a class="t" href="../api/Game.html">Game</a>.RoomTypes.NoHits, (<span class="s">"hits"</span>, <span class="n">3</span>));
+room.Types.Once = <span class="k">true</span>;                      <span class="c">// once won, it stays won in that game file</span>
+room.Types.WhenLost = <a class="t" href="../api/RoomLoss.html">RoomLoss</a>.StayLost;     <span class="c">// instead of starting over after two seconds</span></code></pre></div>
+<p>The room starts once Link is well inside. It is <strong>won</strong> when every goal is reached, and <strong>lost</strong> as soon as one type says so. With a type that shuts them
+(<code>Clear</code>, <code>Waves</code>, <code>Survive</code>), its shutters shut until then: doors of the kind <a class="codelink" href="../api/RoomDoorType.html#Shutters"><code>RoomDoorType.Shutters</code></a>. A room that starts over keeps the enemies Link has
+beaten away: <code>Clear</code> is then won with those that are left. Chests stay hidden until it is won when one of its types has
+<code>HidesChests</code>. Say what a hole in the floor does with <a href="../api/RoomDefinition.html#PitsHurt"><a class="codelink" href="../api/RoomDefinition.html#PitsHurt"><code>RoomDefinition.PitsHurt</code></a></a>: hurt Link, or let him fall to the room below. With neither, the floor of <code>FallingFloor</code> stays.</p>
+<p>In <a href="../mod/joined-rooms.html">joined rooms</a>, each room has its own types. They start when Link walks into that room, and move its doors only. While one is going on, the others wait.</p>
+<p>To grade the fight, see <a href="../mod/fight-scores.html">Fight scores</a>.</p>
+<h2 id="a-type-of-your-own">A type of your own<a class="anchor" href="#a-type-of-your-own" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> circle = context.<span class="f">AddRoomType</span>(<span class="s">"circle"</span>);
+circle.Name = <span class="s">"Hold the circle"</span>;
+circle.ShutsDoors = <span class="k">true</span>;
+circle.Settings.<span class="f">Set</span>(<span class="s">"seconds"</span>, <span class="n">6</span>);                                                     <span class="c">// unless a room says otherwise</span>
+circle.Updated = part =&gt;                                                               <span class="c">// each frame while it is played</span>
+{
+    <span class="k">if</span> (Math.<span class="f">Abs</span>(<a class="t" href="../api/Game.html">Game</a>.Link.X % <span class="n">512</span> - <span class="n">248</span>) &lt; <span class="n">40</span> &amp;&amp; Math.<span class="f">Abs</span>(<a class="t" href="../api/Game.html">Game</a>.Link.Y % <span class="n">512</span> - <span class="n">240</span>) &lt; <span class="n">40</span>)       <span class="c">// the middle of the room</span>
+        part.Data.<span class="f">Set</span>(<span class="s">"held"</span>, part.Data.<span class="f">Get</span>(<span class="s">"held"</span>, <span class="n">0</span>) + <span class="n">1</span>);
+};
+circle.ReachedWhen = part =&gt; part.Data.<span class="f">Get</span>(<span class="s">"held"</span>, <span class="n">0</span>) &gt;= part.<span class="f">Get</span>(<span class="s">"seconds"</span>, <span class="n">6</span>) * <span class="n">60</span>;
+circle.Won = part =&gt; <a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">PlayEffect</span>(<a class="t" href="../api/SoundEffect.html">SoundEffect</a>.Secret);</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Part</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>Settings</code></td><td>Their names and what they are when a room does not say.</td></tr><tr><td><code>StartsWhen</code></td><td>When it begins; nothing: once Link is inside.</td></tr><tr><td><code>ReachedWhen</code>, <code>LostWhen</code></td><td>Its goal, and what loses the room. A type may have neither.</td></tr><tr><td><code>TimeLeft</code></td><td>Frames left, for what shows them.</td></tr><tr><td><code>ShutsDoors</code>, <code>HidesChests</code></td><td>What the room does until it is won.</td></tr><tr><td><code>Entered</code>, <code>Started</code>, <code>Updated</code>, <code>Ended</code>, <code>Won</code>, <code>Lost</code></td><td>Your code.</td></tr><tr><td><code>With</code></td><td>Another type that comes with it, with settings.</td></tr></tbody></table></div>
+<p>Your code gets a <a href="../api/RoomPart.html">RoomPart</a>: <code>Get("seconds", 60)</code> is a setting as this room has it, <code>Data</code> your own notes for this try (kept in save states), and <code>Play</code> the whole room
+(<a href="../api/RoomPlay.html">RoomPlay</a>): <code>Start</code>, <code>Win</code>, <code>Lose</code>, <code>OpenDoors</code>, <code>ShutDoors</code>, <code>ShowChests</code>, <code>DropFloor</code>, <code>MendFloor</code>, <code>Time</code>, <code>Hits</code>, <code>Tries</code>.</p>
+<p><a class="codelink" href="../api/RoomTypeRegistry.html#Playing"><code>Game.RoomTypes.Playing</code></a> is the room Link is in, null when it has no type. <a class="codelink" href="../api/EventHub.html#World"><code>Game.Events.World</code></a> tells <code>RoomStarted</code>, <code>RoomWon</code> and <code>RoomLost</code>. Another mod's type:
+<a class="codelink" href="../api/RoomTypeRegistry.html#Find"><code>Game.RoomTypes.Find("TheirMod.circle")</code></a>, null when that mod is not there.</p>
+<h2 id="in-a-file">In a file<a class="anchor" href="#in-a-file" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>All but your own code, in a <a href="../mod/data-files.html">data file</a>:</p>
+<div class="code" data-lang="json"><span class="code__lang">JSON</span><pre tabindex="0"><code>{
+  <span class="p">"waves"</span>: {
+    <span class="p">"gate"</span>: {
+      <span class="p">"name"</span>: <span class="s">"The gate"</span>, <span class="p">"rest"</span>: <span class="n">45</span>, <span class="p">"atOnce"</span>: <span class="n">5</span>, <span class="p">"where"</span>: { <span class="p">"around"</span>: <span class="n">88</span> }, <span class="p">"behavior"</span>: <span class="s">"hunt"</span>,
+      <span class="p">"list"</span>: [
+        { <span class="p">"enemies"</span>: [ { <span class="p">"type"</span>: <span class="s">"GreenSwordSoldier"</span>, <span class="p">"count"</span>: <span class="n">3</span> } ] },
+        { <span class="p">"name"</span>: <span class="s">"The captain"</span>, <span class="p">"where"</span>: { <span class="p">"at"</span>: [[<span class="n">256</span>, <span class="n">176</span>]] }, <span class="p">"enemies"</span>: [ { <span class="p">"type"</span>: <span class="s">"BlueSwordSoldier"</span>, <span class="p">"traits"</span>: [<span class="s">"huge"</span>, <span class="s">"fire"</span>] } ] }
+      ],
+      <span class="p">"budget"</span>: { <span class="p">"points"</span>: <span class="n">4</span>, <span class="p">"grow"</span>: <span class="n">1</span>, <span class="p">"choices"</span>: [ { <span class="p">"type"</span>: <span class="s">"GreenSwordSoldier"</span>, <span class="p">"cost"</span>: <span class="n">1</span> }, { <span class="p">"type"</span>: <span class="s">"BlueSwordSoldier"</span>, <span class="p">"cost"</span>: <span class="n">2</span>, <span class="p">"fromWave"</span>: <span class="n">4</span> } ] },
+      <span class="p">"total"</span>: <span class="n">6</span>
+    }
+  },
+  <span class="p">"roomTypes"</span>: {
+    <span class="p">"siege"</span>: { <span class="p">"name"</span>: <span class="s">"The siege"</span>, <span class="p">"hidesChests"</span>: <span class="k">true</span>, <span class="p">"with"</span>: [ { <span class="p">"type"</span>: <span class="s">"waves"</span>, <span class="p">"waves"</span>: <span class="s">"gate"</span> }, { <span class="p">"type"</span>: <span class="s">"timeLimit"</span>, <span class="p">"seconds"</span>: <span class="n">120</span> }, <span class="s">"fallingFloor"</span> ] }
+  },
+  <span class="p">"rooms"</span>: { <span class="p">"LinksHouse"</span>: { <span class="p">"types"</span>: [ <span class="s">"siege"</span>, { <span class="p">"type"</span>: <span class="s">"noHits"</span>, <span class="p">"hits"</span>: <span class="n">5</span> } ], <span class="p">"once"</span>: <span class="k">true</span> } }
+}</code></pre></div>
+<p>A fight, its enemies and the room are kept in save states. In a room that was left, everything starts anew, unless it was won <code>Once</code>.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/elements-and-effects.html" rel="prev"><span>Previous</span><strong>Elements and effects</strong></a><a class="next" href="../mod/fight-scores.html" rel="next"><span>Next</span><strong>Fight scores</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#waves">Waves</a></li><li class="l2"><a href="#room-types">Room types</a></li><li class="l2"><a href="#a-type-of-your-own">A type of your own</a></li><li class="l2"><a href="#in-a-file">In a file</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.9, modding API 14.32. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

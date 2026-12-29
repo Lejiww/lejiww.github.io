@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enemy traits · Triforge</title>
+<meta name="description" content="A trait is something added to a creature that changes what it is: flying, made of fire, huge, the elite of its kind. Any creature takes any of them, one of the game&#x27;s or a mod&#x27;s own, and as many at once as you like: an Octorok can be a huge flying fire Octorok. You use the ready ones, make your own ">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/enemy-traits.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Enemy traits · Triforge">
+<meta property="og:description" content="A trait is something added to a creature that changes what it is: flying, made of fire, huge, the elite of its kind. Any creature takes any of them, one of the game&#x27;s or a mod&#x27;s own, and as many at once as you like: an Octorok can be a huge flying fire Octorok. You use the ready ones, make your own ">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/enemy-traits.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.0.9</span><span>Modding API 14.32</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/weapons-of-your-own.html">Weapons of your own</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/tiled-and-aseprite.html">Tiled and Aseprite</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/joined-rooms.html">Joined rooms</a></li><li><a href="../mod/random-floors.html">Random floors</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/loot-tables.html">Loot tables</a></li><li><a href="../mod/quests.html">Quests</a></li><li><a href="../mod/companions.html">Companions</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/other-players.html">Other players on this computer</a></li><li><a href="../mod/mods-working-together.html">Mods working together</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Enemies and fights</h2><ul><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/enemy-traits.html" aria-current="page">Enemy traits</a></li><li><a href="../mod/elements-and-effects.html">Elements and effects</a></li><li><a href="../mod/waves-and-room-types.html">Waves and room types</a></li><li><a href="../mod/fight-scores.html">Fight scores</a></li><li><a href="../mod/fight-screens.html">Fight screens</a></li><li><a href="../mod/perks.html">Perks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Enemy traits</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-ready-ones">The ready ones</a></li><li class="l2"><a href="#who-has-them">Who has them</a></li><li class="l2"><a href="#a-trait-of-your-own">A trait of your own</a></li><li class="l2"><a href="#in-a-file">In a file</a></li><li class="l2"><a href="#with-enemies-that-think">With enemies that think</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Enemy traits</h1>
+<p>A trait is something added to a creature that changes what it is: flying, made of fire, huge, the elite of its kind. Any creature takes any of
+them, one of the game's or a mod's own, and as many at once as you like: an Octorok can be a huge flying fire Octorok. You use the ready ones, make
+your own in code or in a file, and other mods can use yours.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Octorok].<span class="f">Spawn</span>(<a class="t" href="../api/Game.html">Game</a>.Link.X, <a class="t" href="../api/Game.html">Game</a>.Link.Y - <span class="n">64</span>)?.Traits.<span class="f">Add</span>(<a class="t" href="../api/Game.html">Game</a>.Traits.Huge, <a class="t" href="../api/Game.html">Game</a>.Traits.Flying, <a class="t" href="../api/Game.html">Game</a>.Traits.Fire);</code></pre></div>
+<h2 id="the-ready-ones">The ready ones<a class="anchor" href="#the-ready-ones" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>In <a href="../api/TraitRegistry.html">Game.Traits</a>. They are made like any mod's, so you may change them too.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Trait</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>Flying</code></td><td>Flies above the ground, over pits and water. Walls and cliffs still stop it.</td></tr><tr><td><code>Huge</code></td><td>Twice the size, 2.5 times the health, a touch half as hard again, slower.</td></tr><tr><td><code>Tiny</code></td><td>Half the size, the health and the harm; quick.</td></tr><tr><td><code>Elite</code></td><td>Golden: three times the health, twice the harm, quicker, a better prize.</td></tr><tr><td><code>Fire</code></td><td>A harder touch that sets Link on fire, and it spits fireballs. Fire does nothing to it, ice twice as much.</td></tr><tr><td><code>Ice</code></td><td>Half as much again of health, and the sword does half. Its touch slows Link. Ice does nothing to it; fire and the hammer do twice as much.</td></tr><tr><td><code>Magic</code></td><td>Its touch takes magic from Link too, and when hurt it is suddenly elsewhere.</td></tr></tbody></table></div>
+<p>With several, the numbers multiply, the abilities add up, the colors are laid one over the other in the order given, and each does what it does.</p>
+<h2 id="who-has-them">Who has them<a class="anchor" href="#who-has-them" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li><strong>One sprite:</strong> <code>sprite.Traits</code> (<a href="../api/TraitSet.html">TraitSet</a>): <code>Add</code>, <code>Remove</code>, <code>Clear</code>, <code>Has</code>, at any time.</li>
+<li><strong>Every one of a type:</strong> <code>Game.Enemies[EnemyId.Moblin].Traits.Add(Game.Traits.Ice);</code></li>
+<li><strong>A breed</strong>, a kind of your own made of a type and traits, with a name, and a behavior and a look if you like:</li>
+</ul>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> terror = context.<span class="f">AddBreed</span>(<span class="s">"terror"</span>, <a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Octorok], <a class="t" href="../api/Game.html">Game</a>.Traits.Huge, <a class="t" href="../api/Game.html">Game</a>.Traits.Flying, <a class="t" href="../api/Game.html">Game</a>.Traits.Fire);
+terror.Name = <span class="s">"Terror of the Lake"</span>;
+terror.Behavior = <a class="t" href="../api/Behaviors.html">Behaviors</a>.<span class="f">Hunt</span>(<span class="n">14</span>);
+terror.<span class="f">Spawn</span>(<a class="t" href="../api/Game.html">Game</a>.Link.X, <a class="t" href="../api/Game.html">Game</a>.Link.Y - <span class="n">64</span>);</code></pre></div>
+<ul>
+<li><strong>A <a href="../api/SpriteVariant.html">SpriteVariant</a></strong> has <code>Traits</code> too, on top of its numbers.</li>
+</ul>
+<p><code>sprite.Title</code> is a name to show: the breed's, or "Huge Fire Octorok". <code>sprite.Breed</code> tells its breed, <code>breed.Instances</code> those there now. What takes a
+type or a breed alike takes an <a href="../api/ICreatureKind.html">ICreatureKind</a>.</p>
+<h2 id="a-trait-of-your-own">A trait of your own<a class="anchor" href="#a-trait-of-your-own" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> splitting = context.<span class="f">AddTrait</span>(<span class="s">"splitting"</span>);
+splitting.Name = <span class="s">"Splitting"</span>;
+(splitting.Health, splitting.Speed) = (<span class="n">1.5</span>, <span class="n">0.8</span>);                 <span class="c">// how many times the creature's own</span>
+splitting.Color = <a class="t" href="../api/Trait.html">Trait</a>.<span class="f">Tint</span>(<span class="n">0xff50e060</span>, <span class="n">0.8</span>);                    <span class="c">// 0xAABBGGRR</span>
+splitting.<span class="f">Against</span>(<a class="t" href="../api/Weapon.html">Weapon</a>.FireRod, <span class="n">2</span>).<span class="f">AgainstSword</span>(<span class="n">0.5</span>);           <span class="c">// how many times a weapon's usual harm</span>
+splitting.Died = me =&gt;                                            <span class="c">// beaten, it falls apart into three tiny ones</span>
+{
+    <span class="k">for</span> (<span class="k">int</span> i = -<span class="n">1</span>; i &lt;= <span class="n">1</span>; i++)
+        ((<a class="t" href="../api/CreatureType.html">CreatureType</a>)me.Type).<span class="f">Spawn</span>(me.X + i * <span class="n">24</span>, me.Y)?.Traits.<span class="f">Add</span>(<a class="t" href="../api/Game.html">Game</a>.Traits.Tiny);
+};</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Part</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>Health</code>, <code>Speed</code>, <code>Damage</code>, <code>Scale</code></td><td>How many times the creature's own.</td></tr><tr><td><code>Hover</code></td><td>It flies this many pixels up.</td></tr><tr><td><code>PrizePack</code></td><td>What it leaves, in place of the creature's.</td></tr><tr><td><code>Shoots</code>, <code>ShootEvery</code>, <code>ShootSpeed</code>, <code>ShootRange</code></td><td>What it shoots at Link when it sees him, beside its own attacks.</td></tr><tr><td><code>Against</code>, <code>AgainstSword</code>, <code>AgainstHammer</code>, <code>AgainstThrown</code></td><td>0: no harm at all; 2: twice. <code>Against</code> takes a weapon, or an <a href="../mod/elements-and-effects.html">element or effect</a>.</td></tr><tr><td><code>Inflict</code></td><td>What it hurts gets an <a href="../mod/elements-and-effects.html">effect</a>: burning, slowed...</td></tr><tr><td><code>Color</code></td><td>A change of each color of its picture; <a class="codelink" href="../api/Trait.html#Tint"><code>Trait.Tint</code></a> makes one.</td></tr><tr><td><code>Gives</code>, <code>Takes</code></td><td>What the strategies are told it can and can no longer do.</td></tr><tr><td><code>Includes</code></td><td>Other traits that come with it.</td></tr><tr><td><code>Started</code>, <code>Updated</code>, <code>Ended</code></td><td>Your code as it gets the trait, each frame, and as it loses it.</td></tr><tr><td><code>Damaging</code>, <code>Damaged</code>, <code>Died</code></td><td>Link's weapons are about to hurt it (change how much, or cancel), did, or beat it.</td></tr><tr><td><code>HurtingLink</code></td><td>It, or what it shot, is about to hurt Link: the same.</td></tr></tbody></table></div>
+<p>Another mod's trait: <a class="codelink" href="../api/TraitRegistry.html#Find"><code>Game.Traits.Find("TheirMod.splitting")</code></a>, null when that mod is not there.</p>
+<h2 id="in-a-file">In a file<a class="anchor" href="#in-a-file" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>The same with no code, in a <a href="../mod/data-files.html">data file</a>:</p>
+<div class="code" data-lang="json"><span class="code__lang">JSON</span><pre tabindex="0"><code>{
+  <span class="p">"traits"</span>: {
+    <span class="p">"armored"</span>: { <span class="p">"name"</span>: <span class="s">"Armored"</span>, <span class="p">"health"</span>: <span class="n">2</span>, <span class="p">"speed"</span>: <span class="n">0.7</span>, <span class="p">"tint"</span>: <span class="s">"#8890A0"</span>, <span class="p">"against"</span>: { <span class="p">"sword"</span>: <span class="n">0.5</span>, <span class="p">"Arrow"</span>: <span class="n">0</span>, <span class="p">"hammer"</span>: <span class="n">3</span> } },
+    <span class="p">"blazing"</span>: { <span class="p">"name"</span>: <span class="s">"Blazing"</span>, <span class="p">"includes"</span>: [<span class="s">"fire"</span>, <span class="s">"flying"</span>], <span class="p">"speed"</span>: <span class="n">1.3</span> }
+  },
+  <span class="p">"breeds"</span>: {
+    <span class="p">"terror"</span>: { <span class="p">"name"</span>: <span class="s">"Terror of the Lake"</span>, <span class="p">"type"</span>: <span class="s">"Octorok"</span>, <span class="p">"traits"</span>: [<span class="s">"huge"</span>, <span class="s">"blazing"</span>], <span class="p">"behavior"</span>: { <span class="p">"hunt"</span>: { <span class="p">"speed"</span>: <span class="n">14</span> } } }
+  },
+  <span class="p">"types"</span>: { <span class="p">"Moblin"</span>: { <span class="p">"traits"</span>: [<span class="s">"armored"</span>] } },
+  <span class="p">"spawns"</span>: [ { <span class="p">"area"</span>: <span class="s">"LinksHouse"</span>, <span class="p">"type"</span>: <span class="s">"terror"</span>, <span class="p">"x"</span>: <span class="n">200</span>, <span class="p">"y"</span>: <span class="n">300</span>, <span class="p">"traits"</span>: [<span class="s">"ice"</span>] } ]
+}</code></pre></div>
+<h2 id="with-enemies-that-think">With enemies that think<a class="anchor" href="#with-enemies-that-think" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A <a href="../mod/enemies-that-think.html">squad</a> sees them. <code>me.Can(Abilities.Flies)</code> counts what its traits give, <code>me.Has(trait)</code> asks for one, and paths go over water
+and pits for those that fly:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> squad = <span class="k">new</span> <a class="t" href="../api/Squad.html">Squad</a>(
+    <a class="t" href="../api/Tactics.html">Tactics</a>.<span class="f">KeepBack</span>(<span class="n">80</span>, <span class="n">130</span>, <span class="n">18</span>).<span class="f">When</span>(me =&gt; me.<span class="f">Can</span>(<a class="t" href="../api/Abilities.html">Abilities</a>.Magic) || me.<span class="f">Has</span>(<a class="t" href="../api/Game.html">Game</a>.Traits.Fire)),
+    <a class="t" href="../api/Tactics.html">Tactics</a>.<span class="f">Flank</span>(<span class="n">24</span>).<span class="f">When</span>(me =&gt; me.<span class="f">Can</span>(<a class="t" href="../api/Abilities.html">Abilities</a>.Flies)),
+    <a class="t" href="../api/Tactics.html">Tactics</a>.<span class="f">Rush</span>(<span class="n">12</span>).<span class="f">When</span>(me =&gt; me.<span class="f">Has</span>(<a class="t" href="../api/Game.html">Game</a>.Traits.Huge)),
+    <a class="t" href="../api/Tactics.html">Tactics</a>.<span class="f">Surround</span>(<span class="n">18</span>, <span class="n">56</span>));</code></pre></div>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>Traits and breeds are kept in save states by their ids, so never change an id once the mod is out.</li>
+<li>Health is given once, when the trait is added; the other numbers hold at once when you change the trait.</li>
+<li>A creature holds 255 health at the most, its size goes from 0.25 to 4 and its speed up to 2.55 times.</li>
+<li><code>Color</code> is asked once for each color: give the same answer each time, and give another function to change it.</li>
+<li>A creature of the game shows its own pictures only where the place has them loaded, traits or not. One with a <a href="../api/ILook.html">look</a> shows everywhere.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/enemies-that-think.html" rel="prev"><span>Previous</span><strong>Enemies that think</strong></a><a class="next" href="../mod/elements-and-effects.html" rel="next"><span>Next</span><strong>Elements and effects</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#the-ready-ones">The ready ones</a></li><li class="l2"><a href="#who-has-them">Who has them</a></li><li class="l2"><a href="#a-trait-of-your-own">A trait of your own</a></li><li class="l2"><a href="#in-a-file">In a file</a></li><li class="l2"><a href="#with-enemies-that-think">With enemies that think</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.0.9, modding API 14.32. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>
