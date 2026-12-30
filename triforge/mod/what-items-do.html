@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What items do, from anything · Triforge</title>
+<meta name="description" content="The hammer drives in pegs, the fire rod lights torches, a bomb opens a cracked wall. A mod can have any of it done by anything: a companion, an enemy, a trap, a weapon of its own, a spell. And it can have Link dash, spin or use an item, without the button and without having the item.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/what-items-do.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="What items do, from anything · Triforge">
+<meta property="og:description" content="The hammer drives in pegs, the fire rod lights torches, a bomb opens a cracked wall. A mod can have any of it done by anything: a companion, an enemy, a trap, a weapon of its own, a spell. And it can have Link dash, spin or use an item, without the button and without having the item.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/what-items-do.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.11.0</span><span>Modding API 14.41</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/weapons-of-your-own.html">Weapons of your own</a></li><li><a href="../mod/what-items-do.html" aria-current="page">What items do, from anything</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/tiled-and-aseprite.html">Tiled and Aseprite</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/joined-rooms.html">Joined rooms</a></li><li><a href="../mod/puzzles-and-switches.html">Puzzles and switches</a></li><li><a href="../mod/random-floors.html">Random floors</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/loot-tables.html">Loot tables</a></li><li><a href="../mod/quests.html">Quests</a></li><li><a href="../mod/companions.html">Companions</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/other-players.html">Other players on this computer</a></li><li><a href="../mod/mods-working-together.html">Mods working together</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Enemies and fights</h2><ul><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/enemy-traits.html">Enemy traits</a></li><li><a href="../mod/elements-and-effects.html">Elements and effects</a></li><li><a href="../mod/waves-and-room-types.html">Waves and room types</a></li><li><a href="../mod/fight-scores.html">Fight scores</a></li><li><a href="../mod/fight-screens.html">Fight screens</a></li><li><a href="../mod/perks.html">Perks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">What items do, from anything</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#tools">Tools</a></li><li class="l2"><a href="#links-own-actions">Link&#x27;s own actions</a></li><li class="l2"><a href="#a-tool-of-your-own">A tool of your own</a></li><li class="l2"><a href="#on-weapons-and-companions">On weapons and companions</a></li><li class="l2"><a href="#change-what-others-do">Change what others do</a></li></ul></details><h1>What items do, from anything</h1>
+<p>The hammer drives in pegs, the fire rod lights torches, a bomb opens a cracked wall. A mod can have any of it done by anything: a companion, an enemy, a trap,
+a weapon of its own, a spell. And it can have Link dash, spin or use an item, without the button and without having the item.</p>
+<ul>
+<li><a href="#tools">Tools</a>: what an item does to the world, anywhere</li>
+<li><a href="#links-own-actions">Link's own actions</a></li>
+<li><a href="#a-tool-of-your-own">A tool of your own</a></li>
+<li><a href="#on-weapons-and-companions">On weapons and companions</a></li>
+<li><a href="#change-what-others-do">Change what others do</a></li>
+</ul>
+<h2 id="tools">Tools<a class="anchor" href="#tools" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A <a href="../api/Tool.html">Tool</a> is used at a place, and does what it can to all that is there. The game's are in <a class="codelink" href="../api/Game.html#Tools"><code>Game.Tools</code></a>:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">int</span> x = <a class="t" href="../api/Game.html">Game</a>.Link.X, y = <a class="t" href="../api/Game.html">Game</a>.Link.Y;               <span class="c">// any place, in world pixels</span>
+<a class="t" href="../api/Game.html">Game</a>.Tools.Hammer.<span class="f">Use</span>(x, y);                        <span class="c">// within 6 pixels of there</span>
+<a class="t" href="../api/Game.html">Game</a>.Tools.Bomb.<span class="f">Use</span>(x, y, reach: <span class="n">24</span>);               <span class="c">// a wider one</span>
+<a class="t" href="../api/Game.html">Game</a>.Tools.Fire.<span class="f">Use</span>(<span class="k">new</span> <a class="t" href="../api/Box.html">Box</a>(x, y, <span class="n">128</span>, <span class="n">128</span>));       <span class="c">// everything in a box</span>
+<a class="t" href="../api/Game.html">Game</a>.Tools.Shovel.<span class="f">UseAhead</span>(<a class="t" href="../api/Game.html">Game</a>.Link);              <span class="c">// in front of somebody</span></code></pre></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>Sword</code></td><td>cuts grass and bushes, breaks pots, turns crystal switches, hurts (2)</td></tr><tr><td><code>Hammer</code></td><td>the same, and drives in pegs; breaks frozen enemies, turns Terrorpins over</td></tr><tr><td><code>Fire</code></td><td>lights torches, burns enemies</td></tr><tr><td><code>Ice</code></td><td>puts torches out, freezes enemies</td></tr><tr><td><code>Shovel</code></td><td>digs up what is buried</td></tr><tr><td><code>Bomb</code></td><td>opens cracked walls, caves and floors, cuts plants, turns switches, hurts</td></tr><tr><td><code>Dash</code></td><td>bursts piles of rocks, opens cracked walls, shakes trees</td></tr><tr><td><code>Gloves</code></td><td>takes away bushes, rocks, big rocks and pots</td></tr><tr><td><code>Boomerang</code>, <code>Hookshot</code></td><td>stun enemies, turn switches, bring Link what lies there</td></tr><tr><td><code>Powder</code></td><td>lights torches, and does to enemies what the magic powder does</td></tr></tbody></table></div>
+<p>It is the game's own code that does it: the peg puzzles are solved by it, a dark room gets lighter, what is hidden comes out, a wall stays open. No picture is
+drawn: that is up to you (<a href="../mod/graphics.html">Particles</a>, <a href="../mod/actors.html">Actors</a>).</p>
+<p>The game cannot redraw everything in one frame, nor light two torches at once. What is left is done over the next frames by itself. <code>Use</code> returns a
+<a href="../api/ToolUse.html">ToolUse</a> that tells what was done so far (<code>Done</code>), and when nothing is left (<code>IsOver</code>). Leaving the room or loading a state ends it.</p>
+<p><code>Finds</code> tells what there would be to do, without doing it:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> near = <span class="k">new</span> <a class="t" href="../api/Box.html">Box</a>(<a class="t" href="../api/Game.html">Game</a>.Link.X - <span class="n">128</span>, <a class="t" href="../api/Game.html">Game</a>.Link.Y - <span class="n">128</span>, <span class="n">256</span>, <span class="n">256</span>);
+<span class="k">bool</span> pegsLeft = <a class="t" href="../api/Game.html">Game</a>.Tools.Hammer.<span class="f">Finds</span>(near).<span class="f">Any</span>(h =&gt; h.Work == <a class="t" href="../api/ToolWork.html">ToolWork</a>.Pegs);</code></pre></div>
+<h2 id="links-own-actions">Link's own actions<a class="anchor" href="#links-own-actions" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">Dash</span>();                      <span class="c">// the way he faces, at once</span>
+<a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">Dash</span>(<a class="t" href="../api/Facing.html">Facing</a>.Left, charge: <span class="n">29</span>);   <span class="c">// with the game's run on the spot first</span>
+<a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">StopDash</span>();
+<a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">SpinAttack</span>();
+<a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">SwingSword</span>();
+<a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">Use</span>(<a class="t" href="../api/ItemId.html">ItemId</a>.Hammer);          <span class="c">// whether he has it or not, at no cost</span>
+<a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">Use</span>(<a class="t" href="../api/ItemId.html">ItemId</a>.FireRod, free: <span class="k">false</span>);   <span class="c">// only if he has it, for its magic</span>
+<a class="t" href="../api/Game.html">Game</a>.Link.<span class="f">Dig</span>();</code></pre></div>
+<p>They are the game's own actions, so all that belongs to them happens: the hammer hits pegs and enemies, the hookshot pulls him over. The item on Y stays there.
+Each returns false when he cannot do it now (he is hurt, in the water, carrying something, a text is open); <a class="codelink" href="../api/PlayerCharacter.html#CanAct"><code>Game.Link.CanAct</code></a> tells it before.</p>
+<ul>
+<li>A dash needs no button. It ends at a wall, when the player presses another way, or with <code>StopDash</code>.</li>
+<li><code>SpinAttack</code> and <code>SwingSword</code> need a sword.</li>
+<li>The bottle, the cape and the Cane of Byrna cannot be used so.</li>
+</ul>
+<p>For moves the game does not have, see <a href="../mod/moves-for-link.html">Moves for Link</a>.</p>
+<h2 id="a-tool-of-your-own">A tool of your own<a class="anchor" href="#a-tool-of-your-own" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> stomp = context.<span class="f">AddTool</span>(<span class="s">"stomp"</span>, <span class="s">"Stomp"</span>);
+stomp.Works = <a class="t" href="../api/ToolWork.html">ToolWork</a>.Pegs | <a class="t" href="../api/ToolWork.html">ToolWork</a>.Pots | <a class="t" href="../api/ToolWork.html">ToolWork</a>.CrackedWalls | <a class="t" href="../api/ToolWork.html">ToolWork</a>.Enemies;
+stomp.Damage = <span class="n">4</span>;                              <span class="c">// or HitsAs = Weapon.Quake, or HitsAsHammer = true</span>
+stomp.Gives = <a class="t" href="../api/Game.html">Game</a>.Statuses.Slowed;
+stomp.Sound = <a class="t" href="../api/SoundEffect.html">SoundEffect</a>.HammerPound;
+stomp.CanDo = (use, hit) =&gt; hit.Work != <a class="t" href="../api/ToolWork.html">ToolWork</a>.CrackedWalls || <a class="t" href="../api/Game.html">Game</a>.Items[<a class="t" href="../api/ItemId.html">ItemId</a>.Hammer].Has;
+stomp.Used = use =&gt; <a class="t" href="../api/Game.html">Game</a>.Effects.<span class="f">Tremor</span>();     <span class="c">// your own code, for what no ToolWork does</span>
+stomp.Did = (use, hit) =&gt; <a class="t" href="../api/Game.html">Game</a>.Log.<span class="f">Write</span>(<span class="s">"Example"</span>, <span class="s">$"{hit.Work} at {hit.X}, {hit.Y}"</span>);
+
+stomp.<span class="f">Use</span>(<a class="t" href="../api/Game.html">Game</a>.Link.X + <span class="n">8</span>, <a class="t" href="../api/Game.html">Game</a>.Link.Y + <span class="n">16</span>, reach: <span class="n">40</span>, by: <a class="t" href="../api/Game.html">Game</a>.Link);</code></pre></div>
+<p><a class="codelink" href="../api/ToolWork.html"><code>ToolWork</code></a> is a set: put together what you need. <code>by</code> is who uses it: he never hits himself, and enemies are pushed away from him.</p>
+<p>The game's tools can be changed the same way, for every mod's use of them: <code>Game.Tools.Fire.Works |= ToolWork.Grass</code>. The items in Link's hand stay as they are.</p>
+<h2 id="on-weapons-and-companions">On weapons and companions<a class="anchor" href="#on-weapons-and-companions" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A <a href="../mod/weapons-of-your-own.html">weapon of your own</a> does to the world what a tool does, wherever its strokes go. The stroke hits the enemies, not the tool:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> maul = context.<span class="f">AddWeapon</span>(<span class="s">"maul"</span>, <span class="s">"Maul"</span>);
+maul.Tool = <a class="t" href="../api/Game.html">Game</a>.Tools.Hammer;                                                    <span class="c">// all its strokes drive in pegs</span>
+maul.Strokes.<span class="f">Add</span>(<a class="t" href="../api/WeaponStroke.html">WeaponStroke</a>.<span class="f">Slam</span>());
+maul.Strokes.<span class="f">Add</span>(<span class="k">new</span> <a class="t" href="../api/WeaponStroke.html">WeaponStroke</a>(<a class="t" href="../api/WeaponStroke.html">WeaponStroke</a>.<span class="f">Thrust</span>()) { <a class="t" href="../api/Tool.html">Tool</a> = <a class="t" href="../api/Game.html">Game</a>.Tools.Fire });   <span class="c">// this one lights torches</span></code></pre></div>
+<p>The same for what a <a href="../mod/companions.html">companion</a> does, blow or shot:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> bolt = <a class="t" href="../api/CompanionAttack.html">CompanionAttack</a>.<span class="f">Shoot</span>();
+bolt.Tool = <a class="t" href="../api/Game.html">Game</a>.Tools.Fire;                   <span class="c">// a mage whose shots light torches</span></code></pre></div>
+<p>Or have one do it whenever you like: <a class="codelink" href="../api/Tool.html#UseAhead"><code>Game.Tools.Fire.UseAhead(mage)</code></a>.</p>
+<h2 id="change-what-others-do">Change what others do<a class="anchor" href="#change-what-others-do" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">Event</th><th scope="col">When</th></tr></thead><tbody><tr><td><code>World.ToolUsing</code></td><td>a mod is about to use a tool: change its <code>Works</code>, or cancel it</td></tr><tr><td><code>World.ToolDid</code></td><td>a tool did something to one thing</td></tr><tr><td><code>World.PegPounded</code></td><td>a peg was driven in, by Link's hammer or a tool</td></tr><tr><td><code>World.TorchChanged</code></td><td>a torch was lit or went out, by anything</td></tr></tbody></table></div>
+<p><a class="codelink" href="../api/ToolRegistry.html#Find"><code>Game.Tools.Find("SomeMod.stomp")</code></a> gives another mod's tool, to use it or change it.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/weapons-of-your-own.html" rel="prev"><span>Previous</span><strong>Weapons of your own</strong></a><a class="next" href="../mod/texts.html" rel="next"><span>Next</span><strong>Texts</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#tools">Tools</a></li><li class="l2"><a href="#links-own-actions">Link&#x27;s own actions</a></li><li class="l2"><a href="#a-tool-of-your-own">A tool of your own</a></li><li class="l2"><a href="#on-weapons-and-companions">On weapons and companions</a></li><li class="l2"><a href="#change-what-others-do">Change what others do</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.11.0, modding API 14.41. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>
