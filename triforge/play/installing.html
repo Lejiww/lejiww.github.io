@@ -29,7 +29,7 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html" aria-current="true">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.11.0</span><span>Modding API 14.41</span></span>
+      <span class="versions"><span>Triforge 1.12.0</span><span>Modding API 14.41</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
@@ -42,7 +42,7 @@ Triforge: it asks for your ROM of the game.</p>
 <p>Download: <a href="https://github.com/Lejiww/Triforge/releases/latest" class="ext" rel="noopener">the latest release</a></p>
 <blockquote class="callout callout--note"><p><strong>Note:</strong> Paths in this guide are written with <code>\</code>, as on Windows. On Linux and macOS, read <code>/</code>.</p></blockquote>
 <h2 id="which-file">Which file<a class="anchor" href="#which-file" aria-label="Link to this section" title="Link to this section">#</a></h2>
-<div class="tablewrap"><table><thead><tr><th scope="col">System</th><th scope="col">File</th><th scope="col">What the system needs</th></tr></thead><tbody><tr><td>Windows 10 or 11 (64 bits)</td><td><code>Triforge-&lt;version&gt;-win-x64-setup.exe</code>, or the portable <code>Triforge-&lt;version&gt;-win-x64.zip</code></td><td>WebView2, the system's web view, for the launcher's window. The setup installs it if it is missing.</td></tr><tr><td>Only for an old PC whose Windows 10 is a 32-bit one</td><td><code>Triforge-&lt;version&gt;-win-x86-setup.exe</code>, or the portable <code>Triforge-&lt;version&gt;-win-x86.zip</code></td><td>The same.</td></tr><tr><td>Linux (x64), any distribution</td><td><code>Triforge-&lt;version&gt;-linux-x64.flatpak</code></td><td>Flatpak. The file brings the rest.</td></tr><tr><td>Linux (x64), one file to start, nothing to install</td><td><code>Triforge-&lt;version&gt;-linux-x64.AppImage</code></td><td>A system of 2022 or later (Ubuntu 22.04, Debian 12, Fedora 36, Arch...). The file brings the rest.</td></tr><tr><td>SteamOS (Steam Deck)</td><td><code>Triforge-&lt;version&gt;-linux-x64.flatpak</code>, or <code>Triforge-&lt;version&gt;-linux-x64.AppImage</code></td><td>Nothing: SteamOS has Flatpak, and starts an AppImage as it is.</td></tr><tr><td>Linux (x64), without Flatpak</td><td><code>Triforge-&lt;version&gt;-linux-x64.tar.gz</code></td><td>A recent system (Ubuntu 24.04, Debian 13, Fedora 39 or later), with WebKitGTK (<code>libwebkit2gtk-4.1-0</code>) and <code>libnotify4</code> for the launcher's window, and OpenSSL 3. Most desktops have them; the newest Arch has OpenSSL 4 only: take the AppImage there.</td></tr><tr><td>Linux on a 64-bit ARM processor</td><td><code>Triforge-&lt;version&gt;-linux-arm64.tar.gz</code></td><td>On trial. The same systems and libraries, for ARM. See <a href="#on-a-linux-arm-device">On a Linux ARM device</a>.</td></tr><tr><td>macOS, Apple silicon (M1 and later)</td><td><code>Triforge-&lt;version&gt;-osx-arm64.tar.gz</code></td><td>macOS 14 or later.</td></tr><tr><td>macOS, Intel</td><td><code>Triforge-&lt;version&gt;-osx-x64.tar.gz</code></td><td>macOS 14 or later.</td></tr><tr><td>Android 8 or later</td><td><code>Triforge-&lt;version&gt;-android.apk</code></td><td>A 64-bit phone or tablet. See <a href="#on-android">On Android</a>.</td></tr><tr><td>Only for a Fire TV Cube, or another device whose Android is a 32-bit one</td><td><code>Triforge-&lt;version&gt;-firetv-32bit.apk</code></td><td>On trial and slow. <strong>Not for phones.</strong> See <a href="#on-a-fire-tv-cube">On a Fire TV Cube</a>.</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">System</th><th scope="col">File</th><th scope="col">What the system needs</th></tr></thead><tbody><tr><td>Windows 10 or 11 (64 bits)</td><td><code>Triforge-&lt;version&gt;-win-x64-setup.exe</code>, or the portable <code>Triforge-&lt;version&gt;-win-x64.zip</code></td><td>WebView2, the system's web view, for the launcher's window. The setup installs it if it is missing.</td></tr><tr><td>Only for an old PC whose Windows 10 is a 32-bit one</td><td><code>Triforge-&lt;version&gt;-win-x86-setup.exe</code>, or the portable <code>Triforge-&lt;version&gt;-win-x86.zip</code></td><td>The same.</td></tr><tr><td>Linux (x64), any distribution</td><td><code>Triforge-&lt;version&gt;-linux-x64.flatpak</code></td><td>Flatpak. The file brings the rest.</td></tr><tr><td>Linux (x64), one file to start, nothing to install</td><td><code>Triforge-&lt;version&gt;-linux-x64.AppImage</code></td><td>A system of 2022 or later (Ubuntu 22.04, Debian 12, Fedora 36, Arch...). The file brings the rest.</td></tr><tr><td>SteamOS (Steam Deck)</td><td><code>Triforge-&lt;version&gt;-linux-x64.flatpak</code>, or <code>Triforge-&lt;version&gt;-linux-x64.AppImage</code></td><td>Nothing: SteamOS has Flatpak, and starts an AppImage as it is.</td></tr><tr><td>Linux (x64), without Flatpak</td><td><code>Triforge-&lt;version&gt;-linux-x64.tar.gz</code></td><td>A recent system (Ubuntu 24.04, Debian 13, Fedora 39 or later), with WebKitGTK (<code>libwebkit2gtk-4.1-0</code>) and <code>libnotify4</code> for the launcher's window, and OpenSSL 3. Most desktops have them; the newest Arch has OpenSSL 4 only: take the AppImage there.</td></tr><tr><td>Linux on a 64-bit ARM processor</td><td><code>Triforge-&lt;version&gt;-linux-arm64.flatpak</code></td><td>On trial. Flatpak. The file brings the rest. See <a href="#on-a-linux-arm-device">On a Linux ARM device</a>.</td></tr><tr><td>macOS, Apple silicon (M1 and later)</td><td><code>Triforge-&lt;version&gt;-osx-arm64.tar.gz</code></td><td>macOS 14 or later.</td></tr><tr><td>macOS, Intel</td><td><code>Triforge-&lt;version&gt;-osx-x64.tar.gz</code></td><td>macOS 14 or later.</td></tr><tr><td>Android 8 or later</td><td><code>Triforge-&lt;version&gt;-android.apk</code></td><td>A 64-bit phone or tablet. See <a href="#on-android">On Android</a>.</td></tr><tr><td>Only for a Fire TV Cube, or another device whose Android is a 32-bit one</td><td><code>Triforge-&lt;version&gt;-firetv-32bit.apk</code></td><td>On trial and slow. <strong>Not for phones.</strong> See <a href="#on-a-fire-tv-cube">On a Fire TV Cube</a>.</td></tr></tbody></table></div>
 <p>No .NET runtime has to be installed on any system: the programs carry their own.</p>
 <p><code>SHA256SUMS.txt</code>, beside the archives, holds the SHA-256 of each file (see
 <a href="#checking-the-download">Checking the download</a>).</p>
@@ -69,13 +69,11 @@ or the first line below), then open it:</p>
 <h3 id="on-a-linux-arm-device">On a Linux ARM device<a class="anchor" href="#on-a-linux-arm-device" aria-label="Link to this section" title="Link to this section">#</a></h3>
 <p>For a computer or a handheld whose <strong>Linux</strong> runs on a 64-bit ARM processor (<code>uname -m</code> says <code>aarch64</code>). It is on trial: it was only
 tried in a simulated ARM system, never on a real device, so nobody can say yet how fast it is. On Android, take the <code>.apk</code> instead.</p>
-<ol>
-<li>Install the launcher's libraries. On Ubuntu and Debian: <code>sudo apt install libwebkit2gtk-4.1-0 libnotify4</code>.</li>
-<li>Unpack the archive and start <code>Launcher/TriforgeLauncher</code>:
-<div class="code" data-lang="sh"><span class="code__lang">Shell</span><pre tabindex="0"><code>tar -xzf Triforge-&lt;version&gt;-linux-arm64.tar.gz
-./Triforge/Launcher/TriforgeLauncher</code></pre></div></li>
-<li>If the game is slow, take <strong>Fast</strong> in the options' picture presets.</li>
-</ol>
+<p>Open <code>Triforge-&lt;version&gt;-linux-arm64.flatpak</code> with the software center, or type:</p>
+<div class="code" data-lang="sh"><span class="code__lang">Shell</span><pre tabindex="0"><code>flatpak install --user Triforge-&lt;version&gt;-linux-arm64.flatpak</code></pre></div>
+<p>It brings everything the launcher needs. It takes the place of the archive of Triforge 1.11.0, which did not open on a handheld without
+WebKitGTK; if you play with that one, <a href="#where-your-files-are">your profiles and your saves</a> can be copied to the Flatpak's folder.</p>
+<p>If the game is slow, take <strong>Fast</strong> in the options' picture presets.</p>
 <p>Tell us how it goes, with the name of your device, in the Discord's <code>#bug-reports</code>: it is the best help there is for this one.</p>
 <h2 id="on-steamos">On SteamOS<a class="anchor" href="#on-steamos" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <ol>
@@ -128,10 +126,11 @@ or the phone's Back gesture, opens the game's menu, whose last line goes back to
 <p>Menus are used with a finger: tap a line, drag a page to scroll it.</p>
 <p><strong>In portrait, or on two screens.</strong> Under <strong>Video</strong>, set <strong>Screen orientation</strong> to <strong>Portrait</strong> (or <strong>Auto</strong>, which turns
 with the phone): the game is at the top, the buttons at the bottom. Between them are the hearts, the magic and the
-counters, and where the screen is long enough two pages. <strong>Items</strong> shows what you have: touch an item, or one of the
+counters, and where the screen is long enough three pages. <strong>Items</strong> shows what you have: touch an item, or one of the
 bottles, to put it on Y. When mods add more items than fit, the tall buttons on the sides turn the pages. <strong>Map</strong> is the world as the <strong>World map</strong> option has it, or the dungeon Link
 is in: its rooms in their own shapes as he finds them, the others dim once he has the dungeon's map. The golden triangles go up and
-down its floors. On a console with a
+down its floors. The third page holds the game's own <strong>Start menu</strong>, where a touch puts an item on Y too; touch its tab again to have the
+achievements there instead, or a menu of your mods. On a console with a
 second screen, such as the AYN Thor, the Ayaneo Pocket DS or the Retroid Pocket Duo, all this fills the lower screen and the game keeps the
 upper one to itself. If it does not show there, set <strong>Lower screen</strong> to <strong>Always</strong>. <strong>Show the HUD on</strong> chooses which of the two has the hearts
 and the counters.</p>
@@ -167,8 +166,8 @@ the few other devices in the same case.</p>
 <li>It is on trial: it has not been tried on every device, and what it is made with is no longer looked after for 32-bit systems. It may stop at a later
 version.</li>
 <li>It is slow. In the profile's options, choose the <strong>Fast</strong> graphics; the HD effects are too much for it. On a Fire TV Cube, a player measured 38 to 50 pictures a second that way.</li>
-<li><strong>What a player saw on other TVs and boxes</strong>, with version 1.10:
-<div class="tablewrap"><table><thead><tr><th scope="col">Device</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Sony Bravia TV of 2021 (Android 14), Chromecast HD</td><td>It installs and plays, very slowly, with everything at its lowest.</td></tr><tr><td>Toshiba Fire TV, Fire TV Stick (Fire OS 7)</td><td>Too slow to play.</td></tr></tbody></table></div></li>
+<li><strong>What a player saw on other TVs and boxes</strong>:
+<div class="tablewrap"><table><thead><tr><th scope="col">Device</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Toshiba Fire TV, 65 inches (Fire OS 8.1.8.5), version 1.11</td><td>The game plays, with no mod and no HD effect. The sound crackles at times.</td></tr><tr><td>Sony Bravia TV of 2022 (Android 14), Chromecast HD, version 1.10</td><td>It installs and plays, very slowly, with everything at its lowest.</td></tr><tr><td>Fire TV Stick (Fire OS 7), version 1.10</td><td>Too slow to play.</td></tr></tbody></table></div></li>
 <li><strong>On a TV that is too slow, stream the game instead</strong>: play on your computer, and show it on the TV with an app made for that, such as Steam Link. The same player had it
 working perfectly on their Fire TV, with a wired network.</li>
 <li><strong>To let the launcher bring Triforge up to date</strong>, allow it once in the Fire TV's <em>Settings</em>, <em>My Fire TV</em>, <em>Developer options</em>, <em>Install unknown apps</em>: turn
@@ -236,7 +235,7 @@ not asked for your ROM again.</li>
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.11.0, modding API 14.41. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.12.0, modding API 14.41. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">
