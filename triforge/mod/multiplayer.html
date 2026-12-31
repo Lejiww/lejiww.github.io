@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multiplayer · Triforge</title>
-<meta name="description" content="Triforge plays together in the manner of Minecraft: one game is the server, the others join it. Every mod has two parts, and the engine makes them talk whether the player is alone, hosting or joined.">
+<meta name="description" content="There are two ways of playing together, and a mod may care for one, the other, both or none:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#b28c57">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Triforge">
 <meta property="og:title" content="Multiplayer · Triforge">
-<meta property="og:description" content="Triforge plays together in the manner of Minecraft: one game is the server, the others join it. Every mod has two parts, and the engine makes them talk whether the player is alone, hosting or joined.">
+<meta property="og:description" content="There are two ways of playing together, and a mod may care for one, the other, both or none:">
 <meta property="og:url" content="https://lejiww.github.io/triforge/mod/multiplayer.html">
 <meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
 <link rel="icon" href="../img/favicon.png" type="image/png">
@@ -29,14 +29,62 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.12.1</span><span>Modding API 14.41</span></span>
+      <span class="versions"><span>Triforge 1.13.0</span><span>Modding API 14.42</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
 </header>
 <div class="layout">
-<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/weapons-of-your-own.html">Weapons of your own</a></li><li><a href="../mod/what-items-do.html">What items do, from anything</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/tiled-and-aseprite.html">Tiled and Aseprite</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/joined-rooms.html">Joined rooms</a></li><li><a href="../mod/puzzles-and-switches.html">Puzzles and switches</a></li><li><a href="../mod/random-floors.html">Random floors</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/loot-tables.html">Loot tables</a></li><li><a href="../mod/quests.html">Quests</a></li><li><a href="../mod/companions.html">Companions</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html" aria-current="page">Multiplayer</a></li><li><a href="../mod/other-players.html">Other players on this computer</a></li><li><a href="../mod/mods-working-together.html">Mods working together</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Enemies and fights</h2><ul><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/enemy-traits.html">Enemy traits</a></li><li><a href="../mod/elements-and-effects.html">Elements and effects</a></li><li><a href="../mod/waves-and-room-types.html">Waves and room types</a></li><li><a href="../mod/fight-scores.html">Fight scores</a></li><li><a href="../mod/fight-screens.html">Fight screens</a></li><li><a href="../mod/perks.html">Perks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
-<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Multiplayer</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-two-parts">The two parts</a></li><li class="l2"><a href="#messages">Messages</a></li><li class="l2"><a href="#the-players">The players</a></li><li class="l2"><a href="#the-rules-of-playing-together">The rules of playing together</a></li><li class="l2"><a href="#lower-down">Lower down</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Multiplayer</h1>
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/weapons-of-your-own.html">Weapons of your own</a></li><li><a href="../mod/what-items-do.html">What items do, from anything</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/tiled-and-aseprite.html">Tiled and Aseprite</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/joined-rooms.html">Joined rooms</a></li><li><a href="../mod/puzzles-and-switches.html">Puzzles and switches</a></li><li><a href="../mod/random-floors.html">Random floors</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/loot-tables.html">Loot tables</a></li><li><a href="../mod/quests.html">Quests</a></li><li><a href="../mod/companions.html">Companions</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html" aria-current="page">Multiplayer</a></li><li><a href="../mod/other-players.html">Other players on this computer</a></li><li><a href="../mod/mods-working-together.html">Mods working together</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/a-game-of-your-own.html">A game that is not Zelda&#x27;s</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Enemies and fights</h2><ul><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/enemy-traits.html">Enemy traits</a></li><li><a href="../mod/elements-and-effects.html">Elements and effects</a></li><li><a href="../mod/waves-and-room-types.html">Waves and room types</a></li><li><a href="../mod/fight-scores.html">Fight scores</a></li><li><a href="../mod/fight-screens.html">Fight screens</a></li><li><a href="../mod/perks.html">Perks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Multiplayer</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#several-players-in-one-file">Several players in one file</a></li><li class="l2"><a href="#each-in-their-own-file">Each in their own file</a></li><li class="l3"><a href="#the-two-parts">The two parts</a></li><li class="l3"><a href="#messages">Messages</a></li><li class="l3"><a href="#the-players">The players</a></li><li class="l3"><a href="#the-rules-of-playing-together">The rules of playing together</a></li><li class="l3"><a href="#lower-down">Lower down</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>Multiplayer</h1>
+<p>There are two ways of playing together, and a mod may care for one, the other, both or none:</p>
+<ul>
+<li><strong>Several players in one file</strong>: two to four Links in the same game, on one computer (a view each, or all on one screen) or each on
+their own device on the same network. See the next part. A mod that does nothing about it already works.</li>
+<li><strong>Each in their own file, joined to a server</strong>: the rest of this page.</li>
+</ul>
+<h2 id="several-players-in-one-file">Several players in one file<a class="anchor" href="#several-players-in-one-file" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><a class="codelink" href="../api/Game.html#Link"><code>Game.Link</code></a> is one Link at a time. In an event about Link (hurt, an item, a button...), and in what an enemy does with the Link it aims at,
+it is the one it happens to. The rest of the time it is the one the game follows, usually the first player. So a mod made for one player
+needs no change, unless it looks for Link by itself: a trap, an enemy of its own, a mark over his head.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Events.Frame.Ended.<span class="f">Subscribe</span>(_ =&gt;
+{
+    <span class="k">var</span> spikes = <span class="k">new</span> <a class="t" href="../api/Box.html">Box</a>(<span class="n">1200</span>, <span class="n">640</span>, <span class="n">32</span>, <span class="n">32</span>);
+    <span class="k">foreach</span> (<span class="k">var</span> player <span class="k">in</span> <a class="t" href="../api/Game.html">Game</a>.Players.Links)                 <span class="c">// one player alone: a list of one</span>
+        <span class="k">if</span> (!player.IsDown &amp;&amp; player.HitBox.<span class="f">Overlaps</span>(spikes))
+            player.<span class="f">Do</span>(link =&gt; link.<span class="f">Damage</span>(<span class="n">8</span>));                 <span class="c">// Game.Link is that one until it is over</span>
+});</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">In <a class="codelink" href="../api/Game.html#Players"><code>Game.Players</code></a></th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>Links</code></td><td>Every Link of the file (<a href="../api/LinkPlayer.html">LinkPlayer</a>): number, color, place, hearts, magic, whether they are down.</td></tr><tr><td><code>Current</code></td><td>The one <a class="codelink" href="../api/Game.html#Link"><code>Game.Link</code></a> is now.</td></tr><tr><td><code>Nearest(x, y)</code></td><td>The closest one standing: who an enemy of yours should go for.</td></tr></tbody></table></div>
+<p>What each one has of their own: their place, hearts, magic, item in hand, color. What belongs to all: the items found, rupees, bombs, arrows,
+keys, the hearts' number, the story. A player with no heart left lies there five seconds, then comes back beside another one.</p>
+<p>Nobody has to give a name: around one screen <code>Name</code> is empty, and the color says who is who. On several devices it is the name the player wrote, else
+their device's. Two players may have the same one, and it may change at any time: for what you show, never for what the game does.</p>
+<p>On several devices, the players talk with small pictures, phrases and a few words over their Links
+(<a href="../play/controls.html#talking-to-the-other-players">Controls</a>): a mod has nothing to do for it.</p>
+<p><code>Input.Read</code> is about the first player's buttons. The others' come one after the other in <code>Input.ReadOther</code>, and <code>Held</code> tells what one of them holds
+now. In both, <code>MapButton</code> is the button that opens the map for that player: X, or Select while X uses an item. The items (<code>Player.ItemUsing</code>) come for every player already:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Events.Input.ReadOther.<span class="f">Subscribe</span>(e =&gt;
+{
+    <span class="k">if</span> ((e.Held &amp; ~e.Previous &amp; <a class="t" href="../api/Buttons.html">Buttons</a>.L) != <span class="n">0</span>)
+    {
+        e.Player.<span class="f">Do</span>(link =&gt; link.<span class="f">Damage</span>(<span class="n">8</span>));
+        e.Held &amp;= ~<a class="t" href="../api/Buttons.html">Buttons</a>.L;                                  <span class="c">// the game does not see that button</span>
+    }
+});</code></pre></div>
+<p>The game's maps show every player, in their color, and so do the maps the engine draws for a mod's world or dungeon. A map your mod draws itself
+can do the same with <code>Head</code> (their head, 16 x 16) and <a class="codelink" href="../api/Room.html"><code>Room</code></a> (the room they are in; null outdoors):</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">void</span> <span class="f">DrawPlayers</span>(<span class="k">int</span> mapX, <span class="k">int</span> mapY)                          <span class="c">// a map at 1 pixel for 16 of the world</span>
+{
+    <span class="k">foreach</span> (<span class="k">var</span> player <span class="k">in</span> <a class="t" href="../api/Game.html">Game</a>.Players.Links)
+        <a class="t" href="../api/Game.html">Game</a>.Graphics.<span class="f">DrawScreen</span>(player.Head, <span class="n">0</span>, mapX + player.X / <span class="n">16</span> - <span class="n">8</span>, mapY + player.Y / <span class="n">16</span> - <span class="n">8</span>);
+}</code></pre></div>
+<p>With one screen for all, the camera stands back as the players spread out, up to about twice as far, and comes back as they gather. A mod has
+nothing to do; <a class="codelink" href="../api/GameCamera.html#Zoom"><code>Game.Camera.Zoom</code></a> says how far it is.</p>
+<p>What a mod draws in the world shows in each player's view, at its place there; what it puts on the HUD shows in each view too. Its cards and its
+screens show once, over the whole window.</p>
+<p>On the same network, every device runs the same game at the same time, mods too: a mod must do the same thing everywhere. Use <a class="codelink" href="../api/Game.html#Random"><code>Game.Random</code></a>,
+never the clock of the computer or a file of its own, to decide what happens in the game.</p>
+<h2 id="each-in-their-own-file">Each in their own file<a class="anchor" href="#each-in-their-own-file" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <p>Triforge plays together in the manner of Minecraft: one game is the <strong>server</strong>, the others join it. Every mod has
 two parts, and the engine makes them talk whether the player is alone, hosting or joined.</p>
 <ul>
@@ -45,7 +93,7 @@ two parts, and the engine makes them talk whether the player is alone, hosting o
 </ul>
 <p>Playing alone, the game is its own server and messages arrive at once: a mod written this way works alone and
 together with the same code.</p>
-<h2 id="the-two-parts">The two parts<a class="anchor" href="#the-two-parts" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<h3 id="the-two-parts">The two parts<a class="anchor" href="#the-two-parts" aria-label="Link to this section" title="Link to this section">#</a></h3>
 <div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">Tide</span> { <span class="k">public</span> <span class="k">bool</span> High { <span class="k">get</span>; <span class="k">set</span>; } }
 <span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="t">RaiseTide</span> { }
 
@@ -74,17 +122,17 @@ together with the same code.</p>
     }
 }</code></pre></div>
 <p><code>LoadServer</code> must be written by every mod. A mod with nothing to decide leaves it empty.</p>
-<h2 id="messages">Messages<a class="anchor" href="#messages" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<h3 id="messages">Messages<a class="anchor" href="#messages" aria-label="Link to this section" title="Link to this section">#</a></h3>
 <p>A message is any class with public properties. It is named by a key, the same on both sides.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">On the server (<a href="../api/ModServer.html">ModServer</a>)</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>Share(key, state, perSecond)</code></td><td>A state sent to every player while it changes, and whole to each player who comes.</td></tr><tr><td><code>Send(key, message)</code>, <code>Send(player, key, message)</code></td><td>A message to every player, or to one.</td></tr><tr><td><code>On&lt;T&gt;(key, (player, message) =&gt; ...)</code></td><td>A player's request.</td></tr><tr><td><code>Frame</code>, <code>PlayerJoined</code>, <code>PlayerLeft</code>, <code>Players</code></td><td>The server's time and its players.</td></tr></tbody></table></div>
 <div class="tablewrap"><table><thead><tr><th scope="col">On a player's PC (<a href="../api/ServerLink.html">ServerLink</a>, <a class="codelink" href="../api/ModContext.html#Server"><code>context.Server</code></a>)</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>OnShared&lt;T&gt;(key, apply)</code></td><td>The server's state, each time it changes.</td></tr><tr><td><code>On&lt;T&gt;(key, handler)</code></td><td>A message from the server.</td></tr><tr><td><code>Send(key, message)</code></td><td>A request to the server.</td></tr><tr><td><code>IsRemote</code></td><td>True when the server is another PC.</td></tr></tbody></table></div>
-<h2 id="the-players">The players<a class="anchor" href="#the-players" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<h3 id="the-players">The players<a class="anchor" href="#the-players" aria-label="Link to this section" title="Link to this section">#</a></h3>
 <div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">foreach</span> (<span class="k">var</span> player <span class="k">in</span> <a class="t" href="../api/Game.html">Game</a>.Players.All)
     context.<span class="f">Log</span>(<span class="s">$"{player.Name} ({player.Color}), ping {player.Ping} ms, here: {player.IsHere}"</span>);
 <a class="t" href="../api/Game.html">Game</a>.Players.Joined.<span class="f">Subscribe</span>(player =&gt; <a class="t" href="../api/Game.html">Game</a>.Texts.<span class="f">Show</span>(<span class="s">$"{player.Name} is here!"</span>));
 <a class="t" href="../api/Game.html">Game</a>.Players.ShowsLinks = <span class="k">true</span>;          <span class="c">// the other players' Links drawn where they play the same place</span></code></pre></div>
 <p><a class="codelink" href="../api/Game.html#Time"><code>Game.Time</code></a> and <a class="codelink" href="../api/Game.html#Weather"><code>Game.Weather</code></a> are the server's: the same for everyone.</p>
-<h2 id="the-rules-of-playing-together">The rules of playing together<a class="anchor" href="#the-rules-of-playing-together" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<h3 id="the-rules-of-playing-together">The rules of playing together<a class="anchor" href="#the-rules-of-playing-together" aria-label="Link to this section" title="Link to this section">#</a></h3>
 <ul>
 <li>Nothing but messages goes over the network: never a file. Each player has the game and the mods themselves.</li>
 <li>Joining needs the same game and exactly the same mods at the same versions; a difference is refused, with a
@@ -95,14 +143,14 @@ server part.</li>
 own: a server part must never need <a class="codelink" href="../api/Game.html#Link"><code>Game.Link</code></a> or the screen. <code>server.IsDedicated</code> says so; <code>server.Command</code>
 adds a command to its console.</li>
 </ul>
-<h2 id="lower-down">Lower down<a class="anchor" href="#lower-down" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<h3 id="lower-down">Lower down<a class="anchor" href="#lower-down" aria-label="Link to this section" title="Link to this section">#</a></h3>
 <p><a class="codelink" href="../api/Game.html#Net"><code>Game.Net</code></a> is the session itself, for the mods that need more: typed messages between players, actors shared with
 their look (<a href="../api/NetSession.html">NetSession</a>), the games heard on the local network, a transport of one's own.</p>
 <h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <ul>
 <li>Test alone first: the two parts run in the same game and talk at once.</li>
 </ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/data-files.html" rel="prev"><span>Previous</span><strong>Data files</strong></a><a class="next" href="../mod/other-players.html" rel="next"><span>Next</span><strong>Other players on this computer</strong></a></nav></main>
-<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#the-two-parts">The two parts</a></li><li class="l2"><a href="#messages">Messages</a></li><li class="l2"><a href="#the-players">The players</a></li><li class="l2"><a href="#the-rules-of-playing-together">The rules of playing together</a></li><li class="l2"><a href="#lower-down">Lower down</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#several-players-in-one-file">Several players in one file</a></li><li class="l2"><a href="#each-in-their-own-file">Each in their own file</a></li><li class="l3"><a href="#the-two-parts">The two parts</a></li><li class="l3"><a href="#messages">Messages</a></li><li class="l3"><a href="#the-players">The players</a></li><li class="l3"><a href="#the-rules-of-playing-together">The rules of playing together</a></li><li class="l3"><a href="#lower-down">Lower down</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
 </div>
 <footer class="foot">
   <nav aria-label="Site">
@@ -113,7 +161,7 @@ their look (<a href="../api/NetSession.html">NetSession</a>), the games heard on
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.12.1, modding API 14.41. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.13.0, modding API 14.42. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">

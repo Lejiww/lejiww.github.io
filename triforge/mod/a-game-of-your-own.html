@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A game that is not Zelda&#x27;s · Triforge</title>
+<meta name="description" content="A complete game is made of the game&#x27;s own pieces: Link, rooms, enemies. A mod can go further and play something else entirely, with its own rules, picture and sound: a puzzle, a card game, another adventure with its own engine. Triforge then gives it the window, the controllers, the sound, the save ">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/a-game-of-your-own.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="A game that is not Zelda&#x27;s · Triforge">
+<meta property="og:description" content="A complete game is made of the game&#x27;s own pieces: Link, rooms, enemies. A mod can go further and play something else entirely, with its own rules, picture and sound: a puzzle, a card game, another adventure with its own engine. Triforge then gives it the window, the controllers, the sound, the save ">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/a-game-of-your-own.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.13.0</span><span>Modding API 14.42</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/weapons-of-your-own.html">Weapons of your own</a></li><li><a href="../mod/what-items-do.html">What items do, from anything</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/tiled-and-aseprite.html">Tiled and Aseprite</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/joined-rooms.html">Joined rooms</a></li><li><a href="../mod/puzzles-and-switches.html">Puzzles and switches</a></li><li><a href="../mod/random-floors.html">Random floors</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/loot-tables.html">Loot tables</a></li><li><a href="../mod/quests.html">Quests</a></li><li><a href="../mod/companions.html">Companions</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/other-players.html">Other players on this computer</a></li><li><a href="../mod/mods-working-together.html">Mods working together</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/a-game-of-your-own.html" aria-current="page">A game that is not Zelda&#x27;s</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Enemies and fights</h2><ul><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/enemy-traits.html">Enemy traits</a></li><li><a href="../mod/elements-and-effects.html">Elements and effects</a></li><li><a href="../mod/waves-and-room-types.html">Waves and room types</a></li><li><a href="../mod/fight-scores.html">Fight scores</a></li><li><a href="../mod/fight-screens.html">Fight screens</a></li><li><a href="../mod/perks.html">Perks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">A game that is not Zelda&#x27;s</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#straight-into-the-game">Straight into the game</a></li><li class="l2"><a href="#the-picture-and-the-buttons">The picture and the buttons</a></li><li class="l2"><a href="#the-sound">The sound</a></li><li class="l2"><a href="#save-states-and-going-back-in-time">Save states and going back in time</a></li><li class="l2"><a href="#the-lower-screen">The lower screen</a></li><li class="l2"><a href="#what-to-try-before-you-share-it">What to try before you share it</a></li></ul></details><h1>A game that is not Zelda's</h1>
+<p><a href="../mod/a-complete-game.html">A complete game</a> is made of the game's own pieces: Link, rooms, enemies. A mod can go further and play something else
+entirely, with its own rules, picture and sound: a puzzle, a card game, another adventure with its own engine. Triforge then gives it the
+window, the controllers, the sound, the save states and the second screen. This page is about what such a mod asks for.</p>
+<p>The player still needs their own copy of A Link to the Past: Triforge starts with it, and that game runs quietly behind yours.</p>
+<blockquote><p>Never put anything from another game in your package: no ROM, no graphics, no music, no texts. A mod that plays another game reads the file
+of the player, which they put in the mod's folder themselves.</p></blockquote>
+<h2 id="straight-into-the-game">Straight into the game<a class="anchor" href="#straight-into-the-game" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Ui.Title.StraightToFile = <span class="n">1</span>;      <span class="c">// no title, no file select, no question</span>
+<a class="t" href="../api/Game.html">Game</a>.Sound.GameOff = <span class="k">true</span>;             <span class="c">// none of the original's music and sounds</span></code></pre></div>
+<p>Set as the mod loads. The screen stays black for a moment, then game file 1 plays, made if it was empty.
+<a href="../api/GameStory.html">Story.NewFile</a> says where a new one begins: choose a quiet room, with no enemy.</p>
+<p>For a title of your own, with its "Continue" and "New game", replace the game's title and leave it when the player has chosen:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><a class="t" href="../api/Game.html">Game</a>.Ui.Title.<span class="f">ReplaceWithName</span>(<span class="s">"My own game"</span>);
+<a class="t" href="../api/Game.html">Game</a>.Events.Input.Read.<span class="f">Subscribe</span>(e =&gt;
+{
+    <span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.Ui.Title.IsShown &amp;&amp; (e.Held &amp; ~e.Previous &amp; <a class="t" href="../api/Buttons.html">Buttons</a>.Start) != <span class="n">0</span>)
+        <a class="t" href="../api/Game.html">Game</a>.Ui.Title.<span class="f">ToFile</span>(<span class="n">1</span>);       <span class="c">// into game file 1, 2 or 3</span>
+});</code></pre></div>
+<p>A game file that was saved with other mods is not opened without a word: the player is asked first, as on the file select.</p>
+<h2 id="the-picture-and-the-buttons">The picture and the buttons<a class="anchor" href="#the-picture-and-the-buttons" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Draw over the whole game, and keep the buttons for yourself:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">using</span> Microsoft.Xna.Framework;
+
+<span class="k">var</span> held = <a class="t" href="../api/Buttons.html">Buttons</a>.None;
+<span class="k">var</span> ball = <span class="k">new</span> <span class="f">Vector2</span>(<span class="n">128</span>, <span class="n">112</span>);        <span class="c">// the whole game, for now</span>
+<a class="t" href="../api/Game.html">Game</a>.Events.Input.Read.<span class="f">Subscribe</span>(e =&gt;
+{
+    <span class="k">if</span> (!<a class="t" href="../api/Game.html">Game</a>.World.IsPlaying)
+        <span class="k">return</span>;
+    held = e.Held;                     <span class="c">// yours</span>
+    e.Held = <a class="t" href="../api/Buttons.html">Buttons</a>.None;             <span class="c">// Link gets none</span>
+});
+<a class="t" href="../api/Game.html">Game</a>.Events.Frame.Ended.<span class="f">Subscribe</span>(_ =&gt;
+{
+    <span class="k">if</span> (<a class="t" href="../api/Game.html">Game</a>.World.IsPlaying &amp;&amp; (held &amp; <a class="t" href="../api/Buttons.html">Buttons</a>.Right) != <span class="n">0</span>)
+        ball.X += <span class="n">2</span>;                   <span class="c">// one step of your game, 60 times a second</span>
+});
+<a class="t" href="../api/Game.html">Game</a>.Ui.Hud.<span class="f">AddFixed</span>(p =&gt;
+{
+    <span class="k">if</span> (!<a class="t" href="../api/Game.html">Game</a>.World.IsPlaying)
+        <span class="k">return</span>;
+    p.<span class="f">Fill</span>(p.GameView, <span class="k">new</span> <span class="f">Color</span>(<span class="n">18</span>, <span class="n">40</span>, <span class="n">60</span>));       <span class="c">// nothing of the original is seen any more</span>
+    p.<span class="f">Disc</span>(p.<span class="f">GamePoint</span>((<span class="k">int</span>)ball.X, (<span class="k">int</span>)ball.Y), <span class="n">12</span> * p.GameScale, Color.Gold);
+});</code></pre></div>
+<p><code>Frame.Ended</code> is the place for one step of your game: it stops with the pause menu, and goes on frame by frame in a replay.</p>
+<h2 id="the-sound">The sound<a class="anchor" href="#the-sound" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>With <a class="codelink" href="../api/GameSound.html#GameOff"><code>Game.Sound.GameOff</code></a>, nothing of the original is heard any more: its music, its effects, its thunder, and the files other mods put
+in their place. What your mod plays is: <code>PlayMusicFile</code>, <code>PlayEffectFile</code>, <code>PlayLoop</code>, and the sound buses. A bus is also how a mod makes its
+sound by itself, sample by sample: nothing has to be sent to it.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> bus = <a class="t" href="../api/Game.html">Game</a>.Sound.<span class="f">CreateBus</span>(context, <span class="s">"my own sound"</span>);
+<span class="k">double</span> phase = <span class="n">0</span>;
+bus.Process = block =&gt;
+{
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i + <span class="n">1</span> &lt; block.Output.Length; i += <span class="n">2</span>)      <span class="c">// left, right</span>
+    {
+        block.Output[i] = block.Output[i + <span class="n">1</span>] = (<span class="k">float</span>)Math.<span class="f">Sin</span>(phase) * <span class="n">0.1f</span>;
+        phase += <span class="n">2</span> * Math.PI * <span class="n">440</span> / block.SampleRate;
+    }
+};</code></pre></div>
+<p><code>Process</code> is called about 60 times a second, on the thread of the sound: be quick there, and let it read what your step has left for it.</p>
+<h2 id="save-states-and-going-back-in-time">Save states and going back in time<a class="anchor" href="#save-states-and-going-back-in-time" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Give the whole state of your game as one block of bytes. Triforge keeps it with each save state and each moment of the rewind, and gives it
+back when one is loaded.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> state = <span class="k">new</span> <span class="k">byte</span>[<span class="n">4096</span>];            <span class="c">// everything your game must remember</span>
+context.<span class="f">KeepState</span>(
+    save: () =&gt; (<span class="k">byte</span>[])state.<span class="f">Clone</span>(),
+    load: bytes =&gt;
+    {
+        <span class="k">if</span> (bytes != <span class="k">null</span>)             <span class="c">// null: a state made without your mod</span>
+            bytes.<span class="f">CopyTo</span>(state, <span class="n">0</span>);
+    });</code></pre></div>
+<p>The rewind asks for it ten times a second. Keep <code>save</code> quick, and the block the same length: what did not change is then kept only once.
+What must stay when the game is closed belongs in the game file: <a class="codelink" href="../api/ModContext.html#FileData"><code>context.FileData</code></a> (<a href="../mod/items-and-the-game-file.html">Items and the game file</a>).</p>
+<h2 id="the-lower-screen">The lower screen<a class="anchor" href="#the-lower-screen" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Some devices have a second screen, and a phone held upright has room under the picture. Its Items page, its Map page and its counters are
+the original's until your mod draws them:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">using</span> Microsoft.Xna.Framework;
+<span class="k">using</span> Triforge.Presentation.Ui;
+
+<span class="k">var</span> lower = <a class="t" href="../api/Game.html">Game</a>.Ui.LowerScreen;
+lower.Items.<span class="f">Replace</span>(page =&gt;
+{
+    <span class="k">var</span> p = page.Painter;
+    p.<span class="f">Fill</span>(page.Place, <a class="t" href="../api/UiTheme.html">UiTheme</a>.Value);
+    <span class="k">var</span> candle = <span class="k">new</span> <span class="f">Rectangle</span>(page.Place.X + (<span class="k">int</span>)(<span class="n">20</span> * p.S), page.Place.Y + (<span class="k">int</span>)(<span class="n">30</span> * p.S), (<span class="k">int</span>)(<span class="n">110</span> * p.S), (<span class="k">int</span>)(<span class="n">110</span> * p.S));
+    p.<span class="f">Fill</span>(candle, <a class="t" href="../api/UiTheme.html">UiTheme</a>.Bar);
+    page.<span class="f">OnTouch</span>(candle, () =&gt; context.<span class="f">Log</span>(<span class="s">"the candle is chosen"</span>));
+}, <span class="s">"Spells"</span>);                           <span class="c">// the name on its tab</span>
+lower.Map.<span class="f">Replace</span>(page =&gt; page.Painter.<span class="f">Fill</span>(page.Place, <span class="k">new</span> <span class="f">Color</span>(<span class="n">30</span>, <span class="n">90</span>, <span class="n">50</span>)));
+lower.Status.<span class="f">Replace</span>(page =&gt;
+    page.Painter.<span class="f">Text</span>(<span class="s">"Lives 3"</span>, page.Place.X, page.Place.Y, <a class="t" href="../api/UiTheme.html">UiTheme</a>.Text, <a class="t" href="../api/UiTextSize.html">UiTextSize</a>.Large));</code></pre></div>
+<ul>
+<li><code>OnTouch</code> counts until the next drawing: say it again each time.</li>
+<li><code>IsShown</code> tells whether there is a lower screen now. The player may keep the counters over the picture: <code>HasStatus</code> tells it, and your mod
+draws its own on one of the two.</li>
+<li>The third tab is the list of the mods' menus: <a class="codelink" href="../api/ModContext.html#AddMenu"><code>context.AddMenu</code></a> adds yours.</li>
+</ul>
+<h2 id="what-to-try-before-you-share-it">What to try before you share it<a class="anchor" href="#what-to-try-before-you-share-it" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<ul>
+<li>Start, Reset from the pause menu, then Start again.</li>
+<li>A save state in the middle of your game, loaded after something has changed; a few seconds back in time.</li>
+<li>The Music and Sound effects options off, then on.</li>
+<li>A controller alone, then the keyboard alone.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/a-complete-game.html" rel="prev"><span>Previous</span><strong>A complete game</strong></a><a class="next" href="../mod/debug-tools.html" rel="next"><span>Next</span><strong>Debug tools</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#straight-into-the-game">Straight into the game</a></li><li class="l2"><a href="#the-picture-and-the-buttons">The picture and the buttons</a></li><li class="l2"><a href="#the-sound">The sound</a></li><li class="l2"><a href="#save-states-and-going-back-in-time">Save states and going back in time</a></li><li class="l2"><a href="#the-lower-screen">The lower screen</a></li><li class="l2"><a href="#what-to-try-before-you-share-it">What to try before you share it</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.13.0, modding API 14.42. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>
