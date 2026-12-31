@@ -29,7 +29,7 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.13.1</span><span>Modding API 14.42</span></span>
+      <span class="versions"><span>Triforge 1.13.2</span><span>Modding API 14.44</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
@@ -54,7 +54,7 @@ needs no change, unless it looks for Link by itself: a trap, an enemy of its own
         <span class="k">if</span> (!player.IsDown &amp;&amp; player.HitBox.<span class="f">Overlaps</span>(spikes))
             player.<span class="f">Do</span>(link =&gt; link.<span class="f">Damage</span>(<span class="n">8</span>));                 <span class="c">// Game.Link is that one until it is over</span>
 });</code></pre></div>
-<div class="tablewrap"><table><thead><tr><th scope="col">In <a class="codelink" href="../api/Game.html#Players"><code>Game.Players</code></a></th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>Links</code></td><td>Every Link of the file (<a href="../api/LinkPlayer.html">LinkPlayer</a>): number, color, place, hearts, magic, whether they are down.</td></tr><tr><td><code>Current</code></td><td>The one <a class="codelink" href="../api/Game.html#Link"><code>Game.Link</code></a> is now.</td></tr><tr><td><code>Nearest(x, y)</code></td><td>The closest one standing: who an enemy of yours should go for.</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">In <a class="codelink" href="../api/Game.html#Players"><code>Game.Players</code></a></th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>Links</code></td><td>Every Link of the file (<a href="../api/LinkPlayer.html">LinkPlayer</a>): number, color, place, hearts, magic, whether they are down.</td></tr><tr><td><code>Current</code></td><td>The one <a class="codelink" href="../api/Game.html#Link"><code>Game.Link</code></a> is now.</td></tr><tr><td><code>Elsewhere</code></td><td>The players who are in another place of the world, for a map or a card: number, color, name, head, hearts, magic, room or area, place on the world's map.</td></tr><tr><td><code>GoTo(number)</code>, <code>CanGoTo(number)</code></td><td>Takes this device's player to another one, wherever they are; whether he can now, or why not.</td></tr><tr><td><code>Nearest(x, y)</code></td><td>The closest one standing: who an enemy of yours should go for.</td></tr></tbody></table></div>
 <p>What each one has of their own: their place, hearts, magic, item in hand, color. What belongs to all: the items found, rupees, bombs, arrows,
 keys, the hearts' number, the story. A player with no heart left lies there five seconds, then comes back beside another one.</p>
 <p>Nobody has to give a name: around one screen <code>Name</code> is empty, and the color says who is who. On several devices it is the name the player wrote, else
@@ -161,7 +161,7 @@ their look (<a href="../api/NetSession.html">NetSession</a>), the games heard on
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.13.1, modding API 14.42. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.13.2, modding API 14.44. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">
