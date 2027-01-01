@@ -29,7 +29,7 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html" aria-current="true">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.14.0</span><span>Modding API 14.45</span></span>
+      <span class="versions"><span>Triforge 1.15.0</span><span>Modding API 14.47</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
@@ -51,7 +51,8 @@ What Link has at the start is set in the database's <strong>Game start</strong> 
 <p>The test checks the start before making anything, and says why it cannot begin:</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the editor says</th></tr></thead><tbody><tr><td>An empty project with no start tile</td><td>No map of the project holds Link's start</td></tr><tr><td>The start tile's map was deleted</td><td>Link's start is on a map that is no longer in the project</td></tr><tr><td>The map was made smaller than the start tile's place</td><td>Link's start is off the map, with the map's size</td></tr></tbody></table></div>
 <p>In each case, set the start tile again. Once the game runs, the status bar says when Link is there. If the game
-closes or stalls before that, the editor says so and gives its last step.</p>
+closes or stalls before that, the editor says so and gives its last step. If it stops on an error later, the editor
+shows the error and where its report is.</p>
 <h3 id="your-saves-are-never-touched">Your saves are never touched<a class="anchor" href="#your-saves-are-never-touched" aria-label="Link to this section" title="Link to this section">#</a></h3>
 <p>The test plays a copy of the game data, written apart with your unsaved changes, on a profile of its own. That
 profile's saves are made fresh for each test, and it has no mods. Your profiles, your saves and the game data open
@@ -75,7 +76,7 @@ game's own do: it falls when Link dashes into the tree with the Pegasus Boots. I
 <h2 id="check-my-game">Check my game<a class="anchor" href="#check-my-game" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <p><strong>Tools › Check my game...</strong> lists what would go wrong when the game is played. Each line is one click from its
 map, and what the original game already has is not listed.</p>
-<div class="tablewrap"><table><thead><tr><th scope="col">Group</th><th scope="col">What is checked</th></tr></thead><tbody><tr><td>Doors and exits</td><td>A door that leads nowhere; an entrance to a room that is not there; a way out of a room that is not there; a way out to no place; a room you made that no way leads to</td></tr><tr><td>Chests and keys</td><td>A chest with nothing in it; a dungeon with fewer small keys (chests, pots, enemies) than locked doors; a big key door or a big chest with no big key</td></tr><tr><td>Sprites</td><td>More than 16 sprites in one room; sprites whose pictures the room's graphics set lacks, with <strong>Fix</strong> when one set has them all</td></tr><tr><td>Events</td><td>An Autorun page that nothing stops, which would hold Link for ever</td></tr><tr><td>The game's tables</td><td>Few pushable blocks or torches left free</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Group</th><th scope="col">What is checked</th></tr></thead><tbody><tr><td>Doors and exits</td><td>A door that leads nowhere; an entrance to a room that is not there; a way out of a room that is not there; a way out to no place; a room you made that no way leads to; an event that leads to a room or a map that is not there</td></tr><tr><td>Chests and keys</td><td>A chest with nothing in it; a dungeon with fewer small keys (chests, pots, enemies) than locked doors; a big key door or a big chest with no big key; a small key outside a dungeon, where the game counts none</td></tr><tr><td>Sprites</td><td>More than 16 sprites in one room; sprites whose pictures the room's graphics set lacks, with <strong>Fix</strong> when one set has them all</td></tr><tr><td>Events</td><td>An Autorun page that nothing stops, which would hold Link for ever</td></tr><tr><td>The game's tables</td><td>Few pushable blocks or torches left free</td></tr></tbody></table></div>
 <h2 id="find-on-the-maps">Find on the maps<a class="anchor" href="#find-on-the-maps" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <p><strong>Edit › Find on the maps...</strong> (Ctrl+F) searches every map. Type a name or some words: a map, an enemy, a person,
 an item in a chest or under a pot, what hides under a bush or a rock, the words of a message (the signs, the
@@ -153,7 +154,7 @@ the game data of a profile that has them, and press <strong>Play</strong> in the
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.14.0, modding API 14.45. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.15.0, modding API 14.47. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">
