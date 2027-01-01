@@ -29,14 +29,14 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html" aria-current="true">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.15.0</span><span>Modding API 14.47</span></span>
+      <span class="versions"><span>Triforge 1.15.1</span><span>Modding API 14.49</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
 </header>
 <div class="layout">
 <nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../create/index.html">GD Editor</a></li></ul><h2>The GD Editor</h2><ul><li><a href="../create/gd-editor-maps.html">GD Editor: Maps</a></li><li><a href="../create/gd-editor-paint-and-generate.html" aria-current="page">GD Editor: Paint, Build, Generate</a></li><li><a href="../create/gd-editor-events.html">GD Editor: Events</a></li><li><a href="../create/gd-editor-database.html">GD Editor: Database</a></li><li><a href="../create/gd-editor-testing-and-sharing.html">GD Editor: Testing and Sharing</a></li><li><a href="../create/gd-editor-keys.html">GD Editor: Keys</a></li></ul></nav>
-<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../create/index.html">Create</a></li><li aria-current="page">GD Editor: Paint, Build, Generate</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-row-of-buttons">The row of buttons</a></li><li class="l3"><a href="#vanilla-or-expanded">Vanilla or Expanded</a></li><li class="l2"><a href="#paint">Paint</a></li><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#generate">Generate</a></li><li class="l3"><a href="#a-whole-world">A whole world</a></li><li class="l2"><a href="#world-overview">World Overview</a></li><li class="l3"><a href="#draw-on-the-whole-world">Draw on the whole world</a></li><li class="l3"><a href="#put-your-maps-side-by-side">Put your maps side by side</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>GD Editor: Paint, Build, Generate</h1>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../create/index.html">Create</a></li><li aria-current="page">GD Editor: Paint, Build, Generate</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-row-of-buttons">The row of buttons</a></li><li class="l3"><a href="#vanilla-native-or-expanded">Vanilla, Native+ or Expanded</a></li><li class="l2"><a href="#paint">Paint</a></li><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#generate">Generate</a></li><li class="l3"><a href="#a-whole-world">A whole world</a></li><li class="l2"><a href="#world-overview">World Overview</a></li><li class="l3"><a href="#draw-on-the-whole-world">Draw on the whole world</a></li><li class="l3"><a href="#put-your-maps-side-by-side">Put your maps side by side</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></details><h1>GD Editor: Paint, Build, Generate</h1>
 <p>Draw a landscape, put up buildings, or have a whole place made for you, in the <a href="../create/index.html">GD Editor</a>. You choose what
 you want, a lake or a village, and the editor puts the right tiles, borders included. Everything is drawn from your own
 copy of the game. These tools are the work of SageAzakaela.</p>
@@ -48,9 +48,9 @@ groves, meadows, shrubs and plain ground. In a room, <strong>T</strong> draws fl
 <p>The settings of the brush chosen are in a bar over the map. <strong>Side panel</strong> and <strong>Bar below</strong>, at the right, choose where the brushes
 themselves are: in a panel at the left, or under the map. <strong>Map focus</strong> (Tab) hides every panel and leaves the map and its tools;
 <strong>Panels</strong> shows or hides them one by one. A panel's edge is dragged to give it more or less room.</p>
-<h3 id="vanilla-or-expanded">Vanilla or Expanded<a class="anchor" href="#vanilla-or-expanded" aria-label="Link to this section" title="Link to this section">#</a></h3>
+<h3 id="vanilla-native-or-expanded">Vanilla, Native+ or Expanded<a class="anchor" href="#vanilla-native-or-expanded" aria-label="Link to this section" title="Link to this section">#</a></h3>
 <p><strong>Tiles</strong>, in the same row, says what you draw with. The choice is kept with the project, and Ctrl+Z takes it back.</p>
-<div class="tablewrap"><table><thead><tr><th scope="col">Choice</th><th scope="col">What you draw with</th></tr></thead><tbody><tr><td><strong>Vanilla</strong></td><td>The game's own tiles only. Some corners have no tile of their own: a seam can show there</td></tr><tr><td><strong>Expanded</strong></td><td>The game's tiles, and the grounds, blends and buildings the editor makes from them</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Choice</th><th scope="col">What you draw with</th></tr></thead><tbody><tr><td><strong>Vanilla</strong></td><td>The game's own tiles only. Lakes and cliffs are shaped so that their borders close with them, and a path is at least 2 tiles wide</td></tr><tr><td><strong>Native+</strong></td><td>The same artwork, and new tiles put together from the game's small squares where a narrow path has no corner of its own</td></tr><tr><td><strong>Expanded</strong></td><td>The game's tiles, and the grounds, blends and buildings the editor makes from them</td></tr></tbody></table></div>
 <p>What is already on your maps stays as it is when you change. Most brushes work in both.</p>
 <p>Don't want these tools? <strong>Tools › Paint and Generate workflows</strong> turns them off; what they made stays.</p>
 <h2 id="paint">Paint<a class="anchor" href="#paint" aria-label="Link to this section" title="Link to this section">#</a></h2>
@@ -66,6 +66,9 @@ drag with the right button takes away, <strong>Apply</strong> (Enter) puts it on
 <li><strong>[</strong> and <strong>]</strong> make the brush thinner or wider. A path needs 3 tiles to have both its borders.</li>
 <li>A lake or a cliff is not drawn over an event or Link's start: the map shows the squares in the way. <strong>Clear obstructions</strong> takes
 away the trees and rocks under the brush; <strong>Keep existing scenery</strong> draws around them.</li>
+<li><strong>Match the ground's colour</strong> gives the grass at the edge of a path, a lake or a cliff the colour of the ground you paint on: dead grass,
+the desert's sand or dirt. It uses the game's own pictures and colours; where the game has no such tile, one of the free tiles is used for it.
+It is off in <strong>Vanilla</strong>, until you turn it on. To change what you painted before, turn on <strong>Refine existing terrain</strong> with it.</li>
 <li><strong>Pin brush</strong> keeps a brush in the bar below.</li>
 <li><strong>Hills / ramps</strong> makes hills on several levels, with ramps to climb them, up to level 7. A path drawn from one hill to another becomes a bridge.
 <strong>Raise one level</strong> and <strong>Lower one level</strong> change a hill without making it flat. A cliff stops at the map's edge or goes on past it:
@@ -155,7 +158,7 @@ Otherwise it closes and opens again between them. <strong>Make them match</stron
 <li>The grounds they blend are kept as changes to your own copy of the game, never as pictures of its tiles. They go with
 <a href="../create/gd-editor-testing-and-sharing.html"><strong>Share my game</strong></a>, like the rest.</li>
 </ul></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../create/gd-editor-maps.html" rel="prev"><span>Previous</span><strong>GD Editor: Maps</strong></a><a class="next" href="../create/gd-editor-events.html" rel="next"><span>Next</span><strong>GD Editor: Events</strong></a></nav></main>
-<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#the-row-of-buttons">The row of buttons</a></li><li class="l3"><a href="#vanilla-or-expanded">Vanilla or Expanded</a></li><li class="l2"><a href="#paint">Paint</a></li><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#generate">Generate</a></li><li class="l3"><a href="#a-whole-world">A whole world</a></li><li class="l2"><a href="#world-overview">World Overview</a></li><li class="l3"><a href="#draw-on-the-whole-world">Draw on the whole world</a></li><li class="l3"><a href="#put-your-maps-side-by-side">Put your maps side by side</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#the-row-of-buttons">The row of buttons</a></li><li class="l3"><a href="#vanilla-native-or-expanded">Vanilla, Native+ or Expanded</a></li><li class="l2"><a href="#paint">Paint</a></li><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#generate">Generate</a></li><li class="l3"><a href="#a-whole-world">A whole world</a></li><li class="l2"><a href="#world-overview">World Overview</a></li><li class="l3"><a href="#draw-on-the-whole-world">Draw on the whole world</a></li><li class="l3"><a href="#put-your-maps-side-by-side">Put your maps side by side</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
 </div>
 <footer class="foot">
   <nav aria-label="Site">
@@ -166,7 +169,7 @@ Otherwise it closes and opens again between them. <strong>Make them match</stron
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.15.0, modding API 14.47. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.15.1, modding API 14.49. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">

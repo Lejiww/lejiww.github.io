@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enemy materials · Triforge</title>
+<meta name="description" content="A material changes how an actor&#x27;s own pictures are drawn: see-through, in another hue, glowing. It changes nothing else: no palette, no picture file, no other actor and no behavior. It works on the game&#x27;s sprites, on ancillas and on a mod&#x27;s own.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b28c57">
+<link rel="canonical" href="https://lejiww.github.io/triforge/mod/enemy-materials.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triforge">
+<meta property="og:title" content="Enemy materials · Triforge">
+<meta property="og:description" content="A material changes how an actor&#x27;s own pictures are drawn: see-through, in another hue, glowing. It changes nothing else: no palette, no picture file, no other actor and no behavior. It works on the game&#x27;s sprites, on ancillas and on a mod&#x27;s own.">
+<meta property="og:url" content="https://lejiww.github.io/triforge/mod/enemy-materials.html">
+<meta property="og:image" content="https://lejiww.github.io/triforge/img/og.png">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <input type="checkbox" id="navtoggle" class="navtoggle sr" aria-label="Show the menu"><label class="navtoggle__btn" for="navtoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>Menu</span></label>
+    <a class="brand" href="../index.html" aria-label="Triforge, home"><img src="../img/mark.png" width="34" height="34" alt=""><span>Triforge</span></a>
+    <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html">Create</a><a href="../mod/index.html" aria-current="true">Mod</a><a href="../api/index.html">API</a></nav>
+    <div class="top__end">
+      <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
+      <span class="versions"><span>Triforge 1.15.1</span><span>Modding API 14.49</span></span>
+      <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Pages"><ul><li><a class="home" href="../mod/index.html">Modding Triforge</a></li></ul><h2>Start</h2><ul><li><a href="../mod/getting-started.html">Getting started</a></li><li><a href="../mod/your-first-mod.html">Your first mod</a></li><li><a href="../mod/how-a-mod-works.html">How a mod works</a></li></ul><h2>Guides</h2><ul><li><a href="../mod/events.html">Events</a></li><li><a href="../mod/actors.html">Actors</a></li><li><a href="../mod/writing-behaviors.html">Behaviors</a></li><li><a href="../mod/moves-for-link.html">New moves for Link</a></li><li><a href="../mod/weapons-of-your-own.html">Weapons of your own</a></li><li><a href="../mod/what-items-do.html">What items do, from anything</a></li><li><a href="../mod/texts.html">Texts</a></li><li><a href="../mod/graphics.html">Graphics</a></li><li><a href="../mod/shaders.html">Shaders</a></li><li><a href="../mod/tiled-and-aseprite.html">Tiled and Aseprite</a></li><li><a href="../mod/sound.html">Sound</a></li><li><a href="../mod/the-world.html">The world</a></li><li><a href="../mod/joined-rooms.html">Joined rooms</a></li><li><a href="../mod/puzzles-and-switches.html">Puzzles and switches</a></li><li><a href="../mod/random-floors.html">Random floors</a></li><li><a href="../mod/items-and-the-game-file.html">Items and the game file</a></li><li><a href="../mod/save-editor-for-mods.html">The save editor and your mod</a></li><li><a href="../mod/loot-tables.html">Loot tables</a></li><li><a href="../mod/quests.html">Quests</a></li><li><a href="../mod/companions.html">Companions</a></li><li><a href="../mod/story-and-cutscenes.html">Story and cutscenes</a></li><li><a href="../mod/events-with-commands.html">Events with commands</a></li><li><a href="../mod/screens-and-menus.html">Screens and menus</a></li><li><a href="../mod/data-files.html">Data files</a></li><li><a href="../mod/multiplayer.html">Multiplayer</a></li><li><a href="../mod/other-players.html">Other players on this computer</a></li><li><a href="../mod/mods-working-together.html">Mods working together</a></li><li><a href="../mod/a-complete-game.html">A complete game</a></li><li><a href="../mod/a-game-of-your-own.html">A game that is not Zelda&#x27;s</a></li><li><a href="../mod/debug-tools.html">Debug tools</a></li><li><a href="../mod/bug-reports-and-replays.html">Bug reports and replays</a></li><li><a href="../mod/benchmarks.html">Benchmarks</a></li></ul><h2>Enemies and fights</h2><ul><li><a href="../mod/new-enemies-and-bosses.html">New enemies and bosses</a></li><li><a href="../mod/enemies-that-think.html">Enemies that think</a></li><li><a href="../mod/enemy-traits.html">Enemy traits</a></li><li><a href="../mod/enemy-materials.html" aria-current="page">Enemy materials</a></li><li><a href="../mod/elements-and-effects.html">Elements and effects</a></li><li><a href="../mod/waves-and-room-types.html">Waves and room types</a></li><li><a href="../mod/fight-scores.html">Fight scores</a></li><li><a href="../mod/fight-screens.html">Fight screens</a></li><li><a href="../mod/perks.html">Perks</a></li></ul><h2>Sharing</h2><ul><li><a href="../mod/publishing-a-mod.html">Publishing a mod</a></li><li><a href="../mod/compatibility-and-versioning.html">Compatibility and versioning</a></li><li><a href="../mod/rules-and-limits.html">Rules and limits</a></li></ul><h2>Reference</h2><ul><li><a href="../api/index.html">API reference</a></li><li><a href="../api/all-events.html">Every event</a></li><li><a href="../api/all-enums.html">Every enum</a></li><li><a href="../api/all-members-a.html">Index A–Z</a></li></ul></nav>
+<main class="main" id="main" tabindex="-1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../docs/index.html">Documentation</a></li><li><a href="../mod/index.html">Mod</a></li><li aria-current="page">Enemy materials</li></ol></nav><article><details class="toc toc--inline"><summary>On this page</summary><ul><li class="l2"><a href="#a-formula-for-the-colors">A formula for the colors</a></li><li class="l2"><a href="#in-the-gd-editor">In the GD Editor</a></li><li class="l2"><a href="#the-behavior-of-another-enemy">The behavior of another enemy</a></li></ul></details><h1>Enemy materials</h1>
+<p>A material changes how an actor's own pictures are drawn: see-through, in another hue, glowing. It changes nothing else: no palette, no picture file, no other actor and no behavior. It works on the game's
+sprites, on ancillas and on a mod's own.</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> enemy = <a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Moblin].<span class="f">Spawn</span>(<a class="t" href="../api/Game.html">Game</a>.Link.X + <span class="n">48</span>, <a class="t" href="../api/Game.html">Game</a>.Link.Y);
+enemy.Material = <span class="k">new</span> <a class="t" href="../api/EntityMaterial.html">EntityMaterial</a> {
+    Opacity = <span class="n">55</span>, Hue = <span class="n">120</span>, Saturation = -<span class="n">25</span>, Contrast = <span class="n">15</span>,
+    Effect = <a class="t" href="../api/EntityPixelEffect.html">EntityPixelEffect</a>.Pulse, Strength = <span class="n">40</span>
+};
+enemy.Material = <span class="k">null</span>;    <span class="c">// its type's again (none, as a rule)</span>
+<a class="t" href="../api/Game.html">Game</a>.Enemies[<a class="t" href="../api/EnemyId.html">EnemyId</a>.Octorok].Material = <span class="k">new</span> <a class="t" href="../api/EntityMaterial.html">EntityMaterial</a> { Opacity = <span class="n">75</span> };    <span class="c">// every Octorok</span></code></pre></div>
+<p>The values do not add up: each is what you see.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Value</th><th scope="col">Goes from</th></tr></thead><tbody><tr><td><code>Opacity</code></td><td>0 to 100 percent</td></tr><tr><td><code>Hue</code></td><td>-360 to 360 degrees</td></tr><tr><td><code>Saturation</code>, <code>Contrast</code>, <code>Brightness</code></td><td>-100 to 100 percent</td></tr><tr><td><code>Strength</code> (of the effect)</td><td>0 to 100 percent</td></tr></tbody></table></div>
+<p><code>Effect</code> is one of <code>None</code>, <code>Pulse</code>, <code>Spectral</code> and <code>Silhouette</code>. Only the pixels the picture has are changed; the shadow stays as it is.</p>
+<h2 id="a-formula-for-the-colors">A formula for the colors<a class="anchor" href="#a-formula-for-the-colors" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p><code>Shader</code> takes a formula: <code>rgb(r, g, b)</code> (or <code>vec3</code>), sums, <code>min</code>, <code>max</code>, <code>clamp</code>, <code>mix</code>, <code>sin</code>, <code>cos</code>, <code>abs</code> and <code>time</code> (0 to 1, again and again). <code>rgb(b, g, r)</code> swaps red and blue. It is a formula and
+nothing more: it runs no code. <a class="codelink" href="../api/EntityShader.html#Problem"><code>EntityShader.Problem(text)</code></a> says what is wrong with one.</p>
+<h2 id="in-the-gd-editor">In the GD Editor<a class="anchor" href="#in-the-gd-editor" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>Duplicate an enemy and use its Entity material card; the picture beside it changes as the game will. Each page of an event can have a material of its own, a plain one included, which takes an inherited one
+away; without "Override" it has its enemy's. The event command "Set enemy pixel material" changes it for a while, and opacity -1 puts the one before back.</p>
+<h2 id="the-behavior-of-another-enemy">The behavior of another enemy<a class="anchor" href="#the-behavior-of-another-enemy" aria-label="Link to this section" title="Link to this section">#</a></h2>
+<p>A variant can look like one enemy and act like another:</p>
+<div class="code" data-lang="csharp"><span class="code__lang">C#</span><pre tabindex="0"><code><span class="k">var</span> variant = <span class="k">new</span> <a class="t" href="../api/SpriteVariant.html">SpriteVariant</a>((<a class="t" href="../api/SpriteId.html">SpriteId</a>)<a class="t" href="../api/EnemyId.html">EnemyId</a>.GreenSwordSoldier) { BehaviorType = (<a class="t" href="../api/SpriteId.html">SpriteId</a>)<a class="t" href="../api/EnemyId.html">EnemyId</a>.Stalfos };
+variant.<span class="f">Spawn</span>(<a class="t" href="../api/Game.html">Game</a>.Link.X + <span class="n">48</span>, <a class="t" href="../api/Game.html">Game</a>.Link.Y);    <span class="c">// a soldier that jumps back from the sword</span></code></pre></div>
+<p><code>Base</code> stays what it looks like and where it is placed, <code>NativeType</code> is the enemy the game runs. What the other enemy can do comes with it: how it is hit, which weapons hurt it, its special moves. The
+variant's own health, colors, look, traits and attack plan stay. Every ordinary enemy can look so; the behaviors to take are those of enemies that stand alone, not bosses or enemies made of parts
+(<a class="codelink" href="../api/SpriteVariant.html#CanBorrowBehavior"><code>SpriteVariant.CanBorrowBehavior</code></a>). <code>GiveTo</code> works only on an actor that is of the right type already.</p></article><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../mod/enemy-traits.html" rel="prev"><span>Previous</span><strong>Enemy traits</strong></a><a class="next" href="../mod/elements-and-effects.html" rel="next"><span>Next</span><strong>Elements and effects</strong></a></nav></main>
+<nav class="toc toc--side" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#a-formula-for-the-colors">A formula for the colors</a></li><li class="l2"><a href="#in-the-gd-editor">In the GD Editor</a></li><li class="l2"><a href="#the-behavior-of-another-enemy">The behavior of another enemy</a></li></ul></nav>
+</div>
+<footer class="foot">
+  <nav aria-label="Site">
+    <span>© 2026 <a href="https://github.com/Lejiww">Lejiww</a></span>
+    <a href="../docs/index.html">Documentation</a>
+    <a href="https://github.com/Lejiww/Triforge">GitHub</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
+  </nav>
+  <p>Triforge 1.15.1, modding API 14.49. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+</footer>
+<dialog class="search" id="search" aria-label="Search the documentation">
+  <div class="search__bar">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="search-list" aria-autocomplete="list" aria-label="Search" placeholder="Search types, members, guides" autocomplete="off" spellcheck="false">
+    <button type="button" class="search__close">Close</button>
+  </div>
+  <div class="search__status" role="status" aria-live="polite"></div>
+  <ul class="search__list" id="search-list" role="listbox" aria-label="Results"></ul>
+  <div class="search__keys"><span><kbd>↑</kbd> <kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+</body>
+</html>

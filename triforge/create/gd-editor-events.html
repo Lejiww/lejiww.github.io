@@ -29,7 +29,7 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html" aria-current="true">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.15.0</span><span>Modding API 14.47</span></span>
+      <span class="versions"><span>Triforge 1.15.1</span><span>Modding API 14.49</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
@@ -158,7 +158,9 @@ item; Rupees at least; Health at least (eighths); The answer chosen; Link faces;
 opened; A room's boss is beaten; The story's step is at least; Link has a dungeon's map, compass or big key; Link
 has a pendant or a crystal; Pendants or crystals counted, at least; Enemies left in the map, at least; A button is
 held; The timer; Link's equipment at least; Link has at least (bombs, arrows, keys, magic, hearts, heart
-containers); An event faces.</p>
+containers); An event faces; An enemy's health at most (in percent of its full health).</p>
+<p><em>An enemy's health at most</em> asks about this event's own enemy, the selected one, or another event's. It is never true
+for an enemy that is not there. With it a boss can speak, call others or start another attack plan once it is hurt.</p>
 <h2 id="switches-variables-and-self-switches">Switches, variables and self switches<a class="anchor" href="#switches-variables-and-self-switches" aria-label="Link to this section" title="Link to this section">#</a></h2>
 <ul>
 <li>A <em>switch</em> is a named on/off mark, kept with the game file. Events turn switches on and off and test them, to
@@ -202,7 +204,7 @@ Link's form in the Dark World) are set in the database's <strong>Story</strong> 
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.15.0, modding API 14.47. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.15.1, modding API 14.49. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">

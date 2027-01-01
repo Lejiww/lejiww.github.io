@@ -29,7 +29,7 @@
     <nav class="sections" aria-label="Sections"><a href="../play/index.html">Play</a><a href="../create/index.html" aria-current="true">Create</a><a href="../mod/index.html">Mod</a><a href="../api/index.html">API</a></nav>
     <div class="top__end">
       <button type="button" class="searchbtn" id="searchbtn" hidden aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span><kbd>/</kbd></button>
-      <span class="versions"><span>Triforge 1.15.0</span><span>Modding API 14.47</span></span>
+      <span class="versions"><span>Triforge 1.15.1</span><span>Modding API 14.49</span></span>
       <a class="toplink" href="https://github.com/Lejiww/Triforge">GitHub</a>
     </div>
   </div>
@@ -119,6 +119,10 @@ button <strong>Attacks &amp; AI…</strong> of the page does the same for that o
 <li><strong>Pixel FX</strong> chooses the picture of an attack: slash, bite, claw, impact, spark, fire, ice, orb, blade, rock or seed. Small gold sparks warn Link
 before it can hurt.</li>
 <li><strong>Shield during active phase</strong>: nothing hurts the enemy during that phase.</li>
+<li><strong>Begins at health at most</strong> and <strong>Only while health is above</strong>, in percent of its full health, make it fight another way once it is hurt. An attack
+with 50 in the first begins only at half its health or less; an attack with 50 in the second is left out from then on. 0: whatever its health.
+An attack that has begun goes to its end. When no phase may begin, the plan waits; with <strong>Replace native AI</strong> the enemy stands still meanwhile.
+<strong>Enemy health</strong>, under the picture, shows the plan at any health.</li>
 <li><strong>Replace native AI</strong>, off, keeps the enemy's own way of moving and fighting, and adds the plan to it. On, only the plan moves it.</li>
 <li>The picture at the right plays the plan: drag the green target to try to dodge. It shows no walls: <strong>Test play</strong> (F9) shows the fight as it is.</li>
 </ul>
@@ -171,7 +175,7 @@ Enemies. <strong>Export all...</strong> copies every file of yours into a folder
     <a href="https://github.com/Lejiww/Triforge/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/Lejiww/Triforge/issues">Report a problem</a>
   </nav>
-  <p>Triforge 1.15.0, modding API 14.47. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
+  <p>Triforge 1.15.1, modding API 14.49. Triforge is not affiliated with Nintendo and holds nothing of the original game: no ROM, no data made from one. Players give their own ROM, and the launcher makes the game's data from it on their computer.</p>
 </footer>
 <dialog class="search" id="search" aria-label="Search the documentation">
   <div class="search__bar">
